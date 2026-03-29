@@ -37,8 +37,9 @@ public class SpellCaster : MonoBehaviour
     {
         if (bloodSlashPrefab != null)
         {
-            Vector3 spawnPos = pos + dir.normalized * 0.5f;
-            GameObject obj = GameObject.Instantiate(
+            Vector3 spawnPos = pos + dir.normalized * 0.1f;
+
+            GameObject obj = Instantiate(
                 bloodSlashPrefab,
                 spawnPos,
                 Quaternion.LookRotation(dir)
