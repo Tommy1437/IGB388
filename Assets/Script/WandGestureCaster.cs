@@ -19,6 +19,8 @@ public class WandGestureCaster : MonoBehaviour
     public int maxPoints = 200;
     public float clearDelay = 0.5f;
 
+    public SpellDisplayUI spellUI;
+
     private List<Vector3> worldPoints = new List<Vector3>();
     private bool isDrawing = false;
     private bool castButtonHeld = false;
@@ -84,6 +86,11 @@ public class WandGestureCaster : MonoBehaviour
 
                 Debug.Log("Cast Stored Gesture: " + lastRecognizedGesture);
 
+                if (spellUI != null)
+                {
+                    spellUI.Clear();
+                }
+
                 hasStoredGesture = false;
                 lastRecognizedGesture = GestureType.None;
             }
@@ -132,6 +139,11 @@ public class WandGestureCaster : MonoBehaviour
 
         List<Vector2> points2D = ConvertTo2D(worldPoints);
         GestureType gesture = GestureRecognizer.Recognize(points2D);
+
+        if (spellUI != null)
+        {
+            spellUI.ShowGesture(gesture);
+        }
 
         lastRecognizedGesture = gesture;
         hasStoredGesture = gesture != GestureType.None;
