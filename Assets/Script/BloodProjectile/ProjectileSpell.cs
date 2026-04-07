@@ -4,8 +4,7 @@ public class ProjectileSpell : MonoBehaviour
 {
     public float speed = 12f;
     public float lifetime = 3f;
-    public int damage = 10;
-    public GameObject hitEffectPrefab;
+    public GameObject bloodImpactEffect;
 
     private Vector3 moveDirection;
 
@@ -15,22 +14,26 @@ public class ProjectileSpell : MonoBehaviour
         Destroy(gameObject, lifetime);
     }
 
-    private void Update()
+    void Update()
     {
         transform.position += moveDirection * speed * Time.deltaTime;
     }
 
-    private void OnTriggerEnter(Collider other)
+    void OnTriggerEnter(Collider other)
     {
-        Debug.Log("Projectile hit: " + other.name);
+        EnemyTarget enemy = other.GetComponentInParent<EnemyTarget>();
 
-        if (hitEffectPrefab != null)
+        if (bloodImpactEffect != null)
         {
-            Instantiate(hitEffectPrefab, transform.position, Quaternion.identity);
+            Instantiate(bloodImpactEffect, transform.position, Quaternion.identity);
         }
 
-        // need enemy Injury Script
-        // other.GetComponent<EnemyHealth>()?.TakeDamage(damage);
+        if (enemy != null)
+        {
+            enemy.OnHit();
+            Destroy(gameObject);
+            return;
+        }
 
         Destroy(gameObject);
     }

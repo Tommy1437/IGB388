@@ -4910,5 +4910,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileSpell
   speed: 12
   lifetime: 3
-  damage: 10
-  hitEffectPrefab: {fileID: 4557523189600554052, guid: 835f8728c7612f447b978bd0c5a62941, type: 3}
+  bloodImpactEffect: {fileID: 4557523189600554052, guid: 835f8728c7612f447b978bd0c5a62941, type: 3}
