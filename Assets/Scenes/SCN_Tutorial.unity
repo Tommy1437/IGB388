@@ -5085,18 +5085,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1946378084525027991, guid: c8f7401ca0ee5334298740a273bfb118, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
-    - target: {fileID: 6212515140601981740, guid: 552693b6acd1b6346ba8c2bb3a6d144d, type: 3}
-      propertyPath: m_Name
-      value: LineRendererObject
-      objectReference: {fileID: 0}
-    - target: {fileID: 6212515140601981740, guid: 552693b6acd1b6346ba8c2bb3a6d144d, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 3679200904985246041, guid: 552693b6acd1b6346ba8c2bb3a6d144d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.29562
@@ -5137,6 +5125,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6212515140601981740, guid: 552693b6acd1b6346ba8c2bb3a6d144d, type: 3}
+      propertyPath: m_Name
+      value: LineRendererObject
+      objectReference: {fileID: 0}
+    - target: {fileID: 6212515140601981740, guid: 552693b6acd1b6346ba8c2bb3a6d144d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1946378084525027991, guid: c8f7401ca0ee5334298740a273bfb118, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7974,7 +7974,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1150541235}
-  m_VersionIndex: 1057
+  m_VersionIndex: 1060
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -9345,18 +9345,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1733946444645084494, guid: f54c44f622548d24e8446b8f5fbfb01b, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1733946444645084494, guid: f54c44f622548d24e8446b8f5fbfb01b, type: 3}
-      propertyPath: m_UseWorldSpace
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1733946444645084494, guid: f54c44f622548d24e8446b8f5fbfb01b, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: c5ee729e802776a49b1a42b26bb8b03f, type: 2}
     - target: {fileID: 4617163872736384814, guid: 7402d164384726244b5d27200cc7d237, type: 3}
       propertyPath: m_Name
       value: WandRay
@@ -9405,6 +9393,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1733946444645084494, guid: f54c44f622548d24e8446b8f5fbfb01b, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1733946444645084494, guid: f54c44f622548d24e8446b8f5fbfb01b, type: 3}
+      propertyPath: m_UseWorldSpace
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1733946444645084494, guid: f54c44f622548d24e8446b8f5fbfb01b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c5ee729e802776a49b1a42b26bb8b03f, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9761,7 +9761,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 569546083}
-  m_VersionIndex: 1211
+  m_VersionIndex: 1214
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -10571,7 +10571,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1955158691}
-  m_VersionIndex: 1057
+  m_VersionIndex: 1060
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -11189,7 +11189,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 569546083}
+  m_Mesh: {fileID: 837547448}
 --- !u!33 &867883447
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -11483,7 +11483,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 837547448}
-  m_VersionIndex: 1211
+  m_VersionIndex: 1214
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -20015,6 +20015,22 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5069162193086219980, guid: bf647a2667fc8a3439f6107d5e219593, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5069162193086219980, guid: bf647a2667fc8a3439f6107d5e219593, type: 3}
+      propertyPath: m_Size.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5069162193086219980, guid: bf647a2667fc8a3439f6107d5e219593, type: 3}
+      propertyPath: m_Size.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9189242112952508079, guid: bf647a2667fc8a3439f6107d5e219593, type: 3}
+      propertyPath: bloodOrbPrefab
+      value: 
+      objectReference: {fileID: 5191632513556785954, guid: b6705549ef9ffdd41a3200884148e01c, type: 3}
     - target: {fileID: 1203675807103950150, guid: cf7f781b6e248464f939e92ff9389cd3, type: 3}
       propertyPath: m_Name
       value: EnemyCollider
@@ -20063,22 +20079,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5069162193086219980, guid: bf647a2667fc8a3439f6107d5e219593, type: 3}
-      propertyPath: m_Size.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5069162193086219980, guid: bf647a2667fc8a3439f6107d5e219593, type: 3}
-      propertyPath: m_Size.y
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 5069162193086219980, guid: bf647a2667fc8a3439f6107d5e219593, type: 3}
-      propertyPath: m_Size.z
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9189242112952508079, guid: bf647a2667fc8a3439f6107d5e219593, type: 3}
-      propertyPath: bloodOrbPrefab
-      value: 
-      objectReference: {fileID: 5191632513556785954, guid: b6705549ef9ffdd41a3200884148e01c, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20230,26 +20230,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4651256948979258023, guid: cf906781cafb0c4418b4f0cae9e984f6, type: 3}
-      propertyPath: m_Name
-      value: AimSystem
-      objectReference: {fileID: 0}
-    - target: {fileID: 4651256948979258023, guid: cf906781cafb0c4418b4f0cae9e984f6, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5880708971310321071, guid: 9bec04b12dc92e24683f9eb0a547e8b9, type: 3}
-      propertyPath: wandTip
-      value: 
-      objectReference: {fileID: 444573987}
-    - target: {fileID: 5880708971310321071, guid: 9bec04b12dc92e24683f9eb0a547e8b9, type: 3}
-      propertyPath: lineRenderer
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 7769098334729951488, guid: 9bec04b12dc92e24683f9eb0a547e8b9, type: 3}
-      propertyPath: wandTip
-      value: 
-      objectReference: {fileID: 444573987}
     - target: {fileID: 2579252210724839106, guid: cf906781cafb0c4418b4f0cae9e984f6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.29562
@@ -20290,6 +20270,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4651256948979258023, guid: cf906781cafb0c4418b4f0cae9e984f6, type: 3}
+      propertyPath: m_Name
+      value: AimSystem
+      objectReference: {fileID: 0}
+    - target: {fileID: 4651256948979258023, guid: cf906781cafb0c4418b4f0cae9e984f6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5880708971310321071, guid: 9bec04b12dc92e24683f9eb0a547e8b9, type: 3}
+      propertyPath: wandTip
+      value: 
+      objectReference: {fileID: 444573987}
+    - target: {fileID: 5880708971310321071, guid: 9bec04b12dc92e24683f9eb0a547e8b9, type: 3}
+      propertyPath: lineRenderer
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7769098334729951488, guid: 9bec04b12dc92e24683f9eb0a547e8b9, type: 3}
+      propertyPath: wandTip
+      value: 
+      objectReference: {fileID: 444573987}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -27231,10 +27231,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1629816693645159279, guid: e6cc1448ba3d35b4494a93afe1ebe5e6, type: 3}
-      propertyPath: bloodSlashPrefab
-      value: 
-      objectReference: {fileID: 4862777658642177734, guid: 408a5a97c70d83949ba3d1cae638ebb5, type: 3}
     - target: {fileID: 1303225836170166261, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.29562
@@ -27283,6 +27279,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1629816693645159279, guid: e6cc1448ba3d35b4494a93afe1ebe5e6, type: 3}
+      propertyPath: bloodSlashPrefab
+      value: 
+      objectReference: {fileID: 4862777658642177734, guid: 408a5a97c70d83949ba3d1cae638ebb5, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -28581,7 +28581,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 920010021}
-  m_VersionIndex: 1211
+  m_VersionIndex: 1214
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -28947,7 +28947,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1150541235}
+  m_Mesh: {fileID: 1878862971}
 --- !u!33 &1519510474
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -29241,7 +29241,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1878862971}
-  m_VersionIndex: 1057
+  m_VersionIndex: 1060
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -30945,7 +30945,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1150541235}
+  m_Mesh: {fileID: 170820669}
 --- !u!33 &1686567715
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -31239,7 +31239,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 170820669}
-  m_VersionIndex: 1057
+  m_VersionIndex: 1060
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -33146,7 +33146,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1878862971}
+  m_Mesh: {fileID: 18146767}
 --- !u!33 &1880193299
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -33440,7 +33440,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 18146767}
-  m_VersionIndex: 1057
+  m_VersionIndex: 1060
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -33876,7 +33876,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1306619227}
-  m_VersionIndex: 1211
+  m_VersionIndex: 1214
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -34701,7 +34701,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1962812385}
-  m_VersionIndex: 1057
+  m_VersionIndex: 1060
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -35936,7 +35936,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 1587177281}
+  m_Mesh: {fileID: 1543876139}
 --- !u!33 &1974895031
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -36230,7 +36230,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1543876139}
-  m_VersionIndex: 1211
+  m_VersionIndex: 1214
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -37050,7 +37050,7 @@ MeshCollider:
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
-  m_Mesh: {fileID: 569546083}
+  m_Mesh: {fileID: 1587177281}
 --- !u!33 &2041684894
 MeshFilter:
   m_ObjectHideFlags: 10
@@ -37344,7 +37344,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1587177281}
-  m_VersionIndex: 1211
+  m_VersionIndex: 1214
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -38720,10 +38720,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 978002104788814233, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 7fb3aeddffc88fc469b3599c51671dc1, type: 3}
     - target: {fileID: 1229167368521370819, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
       propertyPath: m_Name
       value: Wand
       objectReference: {fileID: 0}
+    - target: {fileID: 1547028637225767026, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1547028637225767026, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 7fb3aeddffc88fc469b3599c51671dc1, type: 3}
     - target: {fileID: 1674411445112110960, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
       propertyPath: m_text
       value: SpellDisplay
@@ -38740,6 +38752,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4422849356223611723, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 7fb3aeddffc88fc469b3599c51671dc1, type: 3}
     - target: {fileID: 5051363254708206399, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
       propertyPath: m_Name
       value: SpellDisplayUI
@@ -38820,6 +38836,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7878582823805589858, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7900420359867653743, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -38868,9 +38888,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -31.372
       objectReference: {fileID: 0}
+    - target: {fileID: 8851864408595888529, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 7fb3aeddffc88fc469b3599c51671dc1, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 7324239361924593577, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+    - {fileID: 7878582823805589858, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5351106238029495835, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
       insertIndex: -1
@@ -39066,7 +39091,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2739531999677469574}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d410eaa40bbbbc45b93c2402a686fff, type: 3}
+  m_Script: {fileID: 11500000, guid: 7879984f995119741a1a5c540f181e9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExamplePanelLogic
 --- !u!4 &4972857491721895257 stripped
@@ -39563,10 +39588,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 2739531999677469574}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: daf8ae901a973914394f1edd2f5f4622, type: 3}
+  m_Script: {fileID: 11500000, guid: 1a60299706b27674f84b64a80deaa672, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShowCanvasOnLook
-  requiredSimularity: 0.5
+  requiredSimilarity: 0.5
 --- !u!1001 &8918086450474574948
 PrefabInstance:
   m_ObjectHideFlags: 0
