@@ -1,5 +1,7 @@
 using UnityEngine;
-
+/// <summary>
+/// Draws a laser ray from wand using LineRenderer.
+/// </summary>
 public class WandRayAim : MonoBehaviour
 {
     public Transform wandTip;
@@ -14,7 +16,7 @@ public class WandRayAim : MonoBehaviour
 
         Vector3 start = wandTip.position;
         Vector3 direction = wandTip.forward;
-
+        // Start point
         lineRenderer.SetPosition(0, start);
 
         if (Physics.Raycast(start, direction, out RaycastHit hit, maxDistance, hitLayers))
