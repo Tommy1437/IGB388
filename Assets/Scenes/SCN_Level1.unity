@@ -2395,7 +2395,7 @@ Transform:
   m_GameObject: {fileID: 471456960}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 6.43, y: 0, z: -6.25}
+  m_LocalPosition: {x: -3.72, y: 0, z: -3.69}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2415,6 +2415,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeAttacker
   moveSpeed: 3
+  xMoveSpeed: 1.5
   damage: 10
   health: 100
   player: {fileID: 1265427789}
@@ -2624,7 +2625,7 @@ Transform:
   m_GameObject: {fileID: 489898746}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.027, y: -0.000000055269, z: 0.267}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.31463, y: 0.1107562, z: 0.39141}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4134,8 +4135,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 1.11, z: 0}
   m_LocalScale: {x: 1, y: 2.1569, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 979453613}
+  m_Children: []
   m_Father: {fileID: 1749379631}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &682511737
@@ -6328,13 +6328,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 979453612}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 1.525, z: 0}
+  m_LocalScale: {x: 1, y: 2.1569, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 489898747}
-  m_Father: {fileID: 682511736}
+  m_Father: {fileID: 1749379631}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1045203965
 GameObject:
@@ -10688,6 +10688,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1749379631}
+  - component: {fileID: 1749379632}
   m_Layer: 0
   m_Name: Ranged
   m_TagString: Untagged
@@ -10704,13 +10705,32 @@ Transform:
   m_GameObject: {fileID: 1749379630}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.14, y: 0, z: 0}
+  m_LocalPosition: {x: 6.34, y: 0, z: -4.46}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 682511736}
+  - {fileID: 979453613}
   m_Father: {fileID: 1373335586}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1749379632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1749379630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71badf534f44df54895cb30cbc10fb00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RangedAttacker
+  moveSpeed: 3
+  damage: 10
+  health: 100
+  player: {fileID: 1265427789}
+  projectilePrefab: {fileID: 979453612}
+  projectileSpeed: 5
 --- !u!1 &1810079754
 GameObject:
   m_ObjectHideFlags: 0
