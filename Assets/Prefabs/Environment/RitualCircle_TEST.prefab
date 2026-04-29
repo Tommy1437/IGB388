@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4407310833208062945}
   - component: {fileID: 6413309687218841805}
   m_Layer: 0
-  m_Name: RitualCircle
+  m_Name: RitualCircle_TEST
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
