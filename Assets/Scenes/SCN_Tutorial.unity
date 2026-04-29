@@ -9685,7 +9685,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3716489428298716365, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
   m_PrefabInstance: {fileID: 3985034137068930209}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3985034137068930212}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5091017d9fdfb0441bc15ac00af376a9, type: 3}
@@ -13170,6 +13170,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   healTextPrefab: {fileID: 0}
+  bloodMana: {fileID: 3985034137068930213}
 --- !u!1 &1025298842
 GameObject:
   m_ObjectHideFlags: 0
@@ -27544,6 +27545,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7793493159384794896, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
+      propertyPath: bloodMana
+      value: 
+      objectReference: {fileID: 3985034137068930213}
+    - target: {fileID: 7793493159384794896, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
       propertyPath: bloodSlashPrefab
       value: 
       objectReference: {fileID: 4862777658642177734, guid: f1623110b02ec684bbaeedb53ed3e4ae, type: 3}
@@ -39130,6 +39135,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 485290751162616913, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 537765146271433718, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -39315,6 +39324,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 849491402170969268}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6743459121363920708, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3985034137068930213}
     - targetCorrespondingSourceObject: {fileID: 5351106238619131494, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1015214176}
@@ -39329,6 +39341,25 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5912877907412288834, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
   m_PrefabInstance: {fileID: 3985034137068930209}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3985034137068930212 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6743459121363920708, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+  m_PrefabInstance: {fileID: 3985034137068930209}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3985034137068930213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3985034137068930212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 729f5ba95405d8f4490e84f33f8264a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BloodMana
+  maxMana: 100
+  currentMana: 100
 --- !u!114 &4118407622300442935
 MonoBehaviour:
   m_ObjectHideFlags: 0
