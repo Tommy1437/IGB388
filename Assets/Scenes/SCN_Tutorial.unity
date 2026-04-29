@@ -3450,6 +3450,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!120 &211491452 stripped
+LineRenderer:
+  m_CorrespondingSourceObject: {fileID: 4208334044691383727, guid: 552693b6acd1b6346ba8c2bb3a6d144d, type: 3}
+  m_PrefabInstance: {fileID: 314818381}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &227180350
 Mesh:
   m_ObjectHideFlags: 0
@@ -5221,7 +5226,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TutorialHurtPlayer
   activeOnStart: 1
   damageAmount: 2
-  playerHealth: {fileID: 0}
+  playerHealth: {fileID: 762921484}
 --- !u!114 &312378173
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7178,6 +7183,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2211660154796823157, guid: 09d9d1f606d0cc943b60871855ef523b, type: 3}
+      propertyPath: wandTip
+      value: 
+      objectReference: {fileID: 754158744}
     - target: {fileID: 4855297553617313271, guid: 09d9d1f606d0cc943b60871855ef523b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.29562
@@ -8649,6 +8658,11 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!4 &699122388 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1360544114498554228, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+  m_PrefabInstance: {fileID: 3985034137068930209}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &707792032
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9666,6 +9680,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7402d164384726244b5d27200cc7d237, type: 3}
+--- !u!114 &762921484 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3716489428298716365, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+  m_PrefabInstance: {fileID: 3985034137068930209}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5091017d9fdfb0441bc15ac00af376a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerBloodHealth
 --- !u!1 &776478958
 GameObject:
   m_ObjectHideFlags: 0
@@ -20335,6 +20360,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6254187044501736034, guid: cf7f781b6e248464f939e92ff9389cd3, type: 3}
+      propertyPath: bloodOrbPrefab
+      value: 
+      objectReference: {fileID: 4862777658642177734, guid: f1623110b02ec684bbaeedb53ed3e4ae, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20534,6 +20563,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8613910544726835517, guid: cf906781cafb0c4418b4f0cae9e984f6, type: 3}
+      propertyPath: wandTip
+      value: 
+      objectReference: {fileID: 444573987}
+    - target: {fileID: 8613910544726835517, guid: cf906781cafb0c4418b4f0cae9e984f6, type: 3}
+      propertyPath: lineRenderer
+      value: 
+      objectReference: {fileID: 1375660623}
     - target: {fileID: 5880708971310321071, guid: 9bec04b12dc92e24683f9eb0a547e8b9, type: 3}
       propertyPath: wandTip
       value: 
@@ -20551,11 +20588,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cf906781cafb0c4418b4f0cae9e984f6, type: 3}
---- !u!4 &1223953970 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6070346642116813840, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
-  m_PrefabInstance: {fileID: 3985034137068930209}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1249617917
 GameObject:
   m_ObjectHideFlags: 0
@@ -27194,6 +27226,16 @@ MonoBehaviour:
   showDelay: 12
   isActive: 1
   showObject: 1
+--- !u!1 &1375660622 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4617163872736384814, guid: 7402d164384726244b5d27200cc7d237, type: 3}
+  m_PrefabInstance: {fileID: 762064273}
+  m_PrefabAsset: {fileID: 0}
+--- !u!120 &1375660623 stripped
+LineRenderer:
+  m_CorrespondingSourceObject: {fileID: 89087397486491370, guid: 7402d164384726244b5d27200cc7d237, type: 3}
+  m_PrefabInstance: {fileID: 762064273}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1392543320
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -32838,9 +32880,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 67613966}
     - target: {fileID: 8188250104030599291, guid: 4da2122185290d84abe3f0d52c14c7a9, type: 3}
+      propertyPath: aimRayObject
+      value: 
+      objectReference: {fileID: 1375660622}
+    - target: {fileID: 8188250104030599291, guid: 4da2122185290d84abe3f0d52c14c7a9, type: 3}
+      propertyPath: lineRenderer
+      value: 
+      objectReference: {fileID: 211491452}
+    - target: {fileID: 8188250104030599291, guid: 4da2122185290d84abe3f0d52c14c7a9, type: 3}
       propertyPath: drawingPlaneReference
       value: 
-      objectReference: {fileID: 1223953970}
+      objectReference: {fileID: 699122388}
     - target: {fileID: 5065605272995109787, guid: 3acf2bd1ee1965948abdd52176fd45f0, type: 3}
       propertyPath: spellCaster
       value: 
