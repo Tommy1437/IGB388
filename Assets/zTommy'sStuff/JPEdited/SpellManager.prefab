@@ -16,7 +16,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1303225836170166261
 Transform:
   m_ObjectHideFlags: 0
@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8eefc3647b7c93e43af8cbe63c52ba68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpellCaster
-  bloodSlashPrefab: {fileID: 4862777658642177734, guid: f1623110b02ec684bbaeedb53ed3e4ae, type: 3}
+  bloodSlashPrefab: {fileID: 4862777658642177734, guid: 408a5a97c70d83949ba3d1cae638ebb5, type: 3}
   bloodOrbPrefab: {fileID: 0}
   shieldPrefab: {fileID: 0}
   healEffectPrefab: {fileID: 0}

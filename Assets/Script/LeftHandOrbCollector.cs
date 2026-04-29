@@ -24,8 +24,6 @@ public class LeftHandOrbCollector : MonoBehaviour
     private BloodOrb heldOrb;
     private bool collectPressedLastFrame = false;
 
-    public BloodMana bloodMana;
-
     void OnEnable()
     {
         if (collectAction.action != null)
@@ -115,16 +113,11 @@ public class LeftHandOrbCollector : MonoBehaviour
                 playerHealth.Heal(healAmount);
             }
 
-            if (bloodMana != null)
-            {
-                bloodMana.RestoreMana(heldOrb.manaRestoreAmount);
-            }
+            
 
             Destroy(heldOrb.gameObject);
             heldOrb = null;
         }
-
-        
     }
 
     void ClearCurrentTarget()

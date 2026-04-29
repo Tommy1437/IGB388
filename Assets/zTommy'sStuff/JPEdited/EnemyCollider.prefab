@@ -19,7 +19,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6085797470124825233
 Transform:
   m_ObjectHideFlags: 0
@@ -125,6 +125,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b6e7bf63ae826149975500500d156f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
-  bloodOrbPrefab: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+  bloodOrbPrefab: {fileID: 5191632513556785954, guid: b6705549ef9ffdd41a3200884148e01c, type: 3}
   spawnPoint: {fileID: 0}
-  orbHealAmount: 1
+  orbHealAmount: 20
