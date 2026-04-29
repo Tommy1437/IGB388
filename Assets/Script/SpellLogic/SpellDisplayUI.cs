@@ -1,10 +1,12 @@
 using TMPro;
 using UnityEngine;
-
+/// <summary>
+/// Displays current recognized gesture on UI.
+/// </summary>
 public class SpellDisplayUI : MonoBehaviour
 {
     public TextMeshPro textUI;
-
+    /// Show gesture name on screen.
     public void ShowGesture(GestureType gesture)
     {
         if (textUI == null) return;
@@ -28,7 +30,7 @@ public class SpellDisplayUI : MonoBehaviour
                 break;
         }
     }
-
+    /// Clear UI text.
     public void Clear()
     {
         if (textUI != null)

@@ -2,84 +2,113 @@ using UnityEngine;
 
 public class SpellCaster : MonoBehaviour
 {
+    [Header("Prefabs")]
     public GameObject bloodSlashPrefab;
     public GameObject bloodOrbPrefab;
     public GameObject shieldPrefab;
     public GameObject healEffectPrefab;
 
-    public void CastSpell(GestureType gesture, Vector3 castPosition, Vector3 forwardDirection)
+    [Header("Mana")]
+    public BloodMana bloodMana;
+    public int bloodSlashCost = 20;
+    public int bloodOrbCost = 30;
+    public int shieldCost = 25;
+    public int healCost = 15;
+
+    public void CastSpell(GestureType gesture, Vector3 position, Vector3 direction)
     {
         switch (gesture)
         {
             case GestureType.HorizontalLine:
-                CastBloodSlash(castPosition, forwardDirection);
-                break;
-
-            case GestureType.VerticalLine:
-                CastBloodSpike(castPosition, forwardDirection);
-                break;
-
-            case GestureType.VShape:
-                CastShield(castPosition);
+                CastBloodSlash(position, direction);
                 break;
 
             case GestureType.Circle:
-                CastHeal(castPosition);
+                CastBloodOrb(position, direction);
+                break;
+
+            case GestureType.VShape:
+                CastShield(position, direction);
+                break;
+
+            case GestureType.VerticalLine:
+                CastHeal(position);
                 break;
 
             default:
-                Debug.Log("No valid spell.");
+                Debug.Log("Unknown spell.");
                 break;
         }
     }
 
-    void CastBloodSlash(Vector3 pos, Vector3 dir)
+    void CastBloodSlash(Vector3 position, Vector3 direction)
     {
-        if (bloodSlashPrefab != null)
+        if (bloodMana != null && !bloodMana.SpendMana(bloodSlashCost))
+            return;
+
+        if (bloodSlashPrefab == null) return;
+
+        Vector3 spawnPos = position + direction.normalized * 0.1f;
+
+        GameObject obj = Instantiate(
+            bloodSlashPrefab,
+            spawnPos,
+            Quaternion.LookRotation(direction)
+        );
+
+        ProjectileSpell projectile = obj.GetComponent<ProjectileSpell>();
+        if (projectile != null)
         {
-            Vector3 spawnPos = pos + dir.normalized * 0.1f;
-
-            GameObject obj = Instantiate(
-                bloodSlashPrefab,
-                spawnPos,
-                Quaternion.LookRotation(dir)
-            );
-
-            ProjectileSpell projectile = obj.GetComponent<ProjectileSpell>();
-            if (projectile != null)
-            {
-                projectile.Initialize(dir);
-            }
+            projectile.Initialize(direction);
         }
 
         Debug.Log("Cast Blood Slash");
     }
 
-    void CastBloodSpike(Vector3 pos, Vector3 dir)
+    void CastBloodOrb(Vector3 position, Vector3 direction)
     {
-        if (bloodOrbPrefab != null)
-        {
-            GameObject.Instantiate(bloodOrbPrefab, pos + dir * 1.5f, Quaternion.identity);
-        }
+        if (bloodMana != null && !bloodMana.SpendMana(bloodOrbCost))
+            return;
 
-        Debug.Log("Cast Blood Spike");
+        if (bloodOrbPrefab == null) return;
+
+        Vector3 spawnPos = position + direction.normalized * 0.1f;
+
+        Instantiate(
+            bloodOrbPrefab,
+            spawnPos,
+            Quaternion.LookRotation(direction)
+        );
+
+        Debug.Log("Cast Blood Orb");
     }
 
-    void CastShield(Vector3 pos)
+    void CastShield(Vector3 position, Vector3 direction)
     {
-        if (shieldPrefab != null)
-        {
-            GameObject.Instantiate(shieldPrefab, pos + Vector3.forward * 1f, Quaternion.identity);
-        }
+        if (bloodMana != null && !bloodMana.SpendMana(shieldCost))
+            return;
 
-        Debug.Log("Cast Blood Shield");
+        if (shieldPrefab == null) return;
+
+        Vector3 spawnPos = position + direction.normalized * 0.5f;
+
+        Instantiate(
+            shieldPrefab,
+            spawnPos,
+            Quaternion.LookRotation(direction)
+        );
+
+        Debug.Log("Cast Shield");
     }
 
-    void CastHeal(Vector3 pos)
+    void CastHeal(Vector3 position)
     {
+        if (bloodMana != null && !bloodMana.SpendMana(healCost))
+            return;
+
         if (healEffectPrefab != null)
         {
-            GameObject.Instantiate(healEffectPrefab, pos, Quaternion.identity);
+            Instantiate(healEffectPrefab, position, Quaternion.identity);
         }
 
         Debug.Log("Cast Heal");
