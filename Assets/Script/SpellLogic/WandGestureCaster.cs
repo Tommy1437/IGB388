@@ -1,10 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-/// <summary>
-/// Advanced gesture system:
-/// Draw ¡ú recognize ¡ú store ¡ú press button to cast.
-/// </summary>
+
 public class WandGestureCaster : MonoBehaviour
 {
     [Header("References")]
@@ -12,6 +9,8 @@ public class WandGestureCaster : MonoBehaviour
     public Transform drawingPlaneReference;
     public LineRenderer lineRenderer;
     public SpellCaster spellCaster;
+    public SpellDisplayUI spellUI;
+    public GameObject aimRayObject;
 
     [Header("Input")]
     public InputActionProperty drawAction;
@@ -21,8 +20,6 @@ public class WandGestureCaster : MonoBehaviour
     public float minPointDistance = 0.01f;
     public int maxPoints = 200;
     public float clearDelay = 0.5f;
-
-    public SpellDisplayUI spellUI;
 
     private List<Vector3> worldPoints = new List<Vector3>();
     private bool isDrawing = false;
@@ -35,6 +32,9 @@ public class WandGestureCaster : MonoBehaviour
     {
         if (drawAction.action != null) drawAction.action.Enable();
         if (castAction.action != null) castAction.action.Enable();
+
+        if (aimRayObject != null)
+            aimRayObject.SetActive(false);
     }
 
     private void OnDisable()
@@ -48,7 +48,7 @@ public class WandGestureCaster : MonoBehaviour
         HandleDrawing();
         HandleCasting();
     }
-    /// Handle drawing input.
+
     void HandleDrawing()
     {
         if (drawAction.action == null || drawPoint == null) return;
@@ -68,7 +68,7 @@ public class WandGestureCaster : MonoBehaviour
             StopDrawingAndRecognize();
         }
     }
-    /// Handle casting input.
+
     void HandleCasting()
     {
         if (castAction.action == null || spellCaster == null || drawPoint == null) return;
@@ -78,7 +78,7 @@ public class WandGestureCaster : MonoBehaviour
         if (castValue > 0.5f && !castButtonHeld)
         {
             castButtonHeld = true;
-            // Cast stored gesture
+
             if (hasStoredGesture && lastRecognizedGesture != GestureType.None)
             {
                 spellCaster.CastSpell(
@@ -90,9 +90,10 @@ public class WandGestureCaster : MonoBehaviour
                 Debug.Log("Cast Stored Gesture: " + lastRecognizedGesture);
 
                 if (spellUI != null)
-                {
                     spellUI.Clear();
-                }
+
+                if (aimRayObject != null)
+                    aimRayObject.SetActive(false);
 
                 hasStoredGesture = false;
                 lastRecognizedGesture = GestureType.None;
@@ -110,10 +111,16 @@ public class WandGestureCaster : MonoBehaviour
         worldPoints.Clear();
         lineRenderer.positionCount = 0;
 
-        AddPoint(drawPoint.position);
-
         hasStoredGesture = false;
         lastRecognizedGesture = GestureType.None;
+
+        if (spellUI != null)
+            spellUI.Clear();
+
+        if (aimRayObject != null)
+            aimRayObject.SetActive(false);
+
+        AddPoint(drawPoint.position);
 
         Debug.Log("Start Drawing");
     }
@@ -127,7 +134,7 @@ public class WandGestureCaster : MonoBehaviour
             AddPoint(currentPos);
         }
     }
-    /// Recognize and store gesture.
+
     void StopDrawingAndRecognize()
     {
         isDrawing = false;
@@ -136,6 +143,13 @@ public class WandGestureCaster : MonoBehaviour
         {
             lastRecognizedGesture = GestureType.None;
             hasStoredGesture = false;
+
+            if (spellUI != null)
+                spellUI.ShowGesture(GestureType.None);
+
+            if (aimRayObject != null)
+                aimRayObject.SetActive(false);
+
             Invoke(nameof(ClearLine), clearDelay);
             return;
         }
@@ -143,13 +157,14 @@ public class WandGestureCaster : MonoBehaviour
         List<Vector2> points2D = ConvertTo2D(worldPoints);
         GestureType gesture = GestureRecognizer.Recognize(points2D);
 
-        if (spellUI != null)
-        {
-            spellUI.ShowGesture(gesture);
-        }
-
         lastRecognizedGesture = gesture;
         hasStoredGesture = gesture != GestureType.None;
+
+        if (spellUI != null)
+            spellUI.ShowGesture(gesture);
+
+        if (aimRayObject != null)
+            aimRayObject.SetActive(hasStoredGesture);
 
         Debug.Log("Stored Gesture: " + gesture);
 

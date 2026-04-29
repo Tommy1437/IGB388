@@ -1146,6 +1146,17 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &67613966 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7793493159384794896, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
+  m_PrefabInstance: {fileID: 1416621881}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8eefc3647b7c93e43af8cbe63c52ba68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpellCaster
 --- !u!1 &69596288
 GameObject:
   m_ObjectHideFlags: 0
@@ -20540,6 +20551,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: cf906781cafb0c4418b4f0cae9e984f6, type: 3}
+--- !u!4 &1223953970 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6070346642116813840, guid: c9ceae41d200b1040afe8dc2ea217f11, type: 3}
+  m_PrefabInstance: {fileID: 3985034137068930209}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1249617917
 GameObject:
   m_ObjectHideFlags: 0
@@ -27485,6 +27501,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7793493159384794896, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
+      propertyPath: bloodSlashPrefab
+      value: 
+      objectReference: {fileID: 4862777658642177734, guid: f1623110b02ec684bbaeedb53ed3e4ae, type: 3}
     - target: {fileID: 8478963754354097958, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
       propertyPath: m_Name
       value: SpellManager
@@ -32809,6 +32829,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8188250104030599291, guid: 4da2122185290d84abe3f0d52c14c7a9, type: 3}
+      propertyPath: drawPoint
+      value: 
+      objectReference: {fileID: 444573987}
+    - target: {fileID: 8188250104030599291, guid: 4da2122185290d84abe3f0d52c14c7a9, type: 3}
+      propertyPath: spellCaster
+      value: 
+      objectReference: {fileID: 67613966}
+    - target: {fileID: 8188250104030599291, guid: 4da2122185290d84abe3f0d52c14c7a9, type: 3}
+      propertyPath: drawingPlaneReference
+      value: 
+      objectReference: {fileID: 1223953970}
     - target: {fileID: 5065605272995109787, guid: 3acf2bd1ee1965948abdd52176fd45f0, type: 3}
       propertyPath: spellCaster
       value: 
