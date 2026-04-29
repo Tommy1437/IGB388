@@ -1,7 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+/// <summary>
+/// Advanced gesture system:
+/// Draw ¡ú recognize ¡ú store ¡ú press button to cast.
+/// </summary>
 public class WandGestureCaster : MonoBehaviour
 {
     [Header("References")]
@@ -45,7 +48,7 @@ public class WandGestureCaster : MonoBehaviour
         HandleDrawing();
         HandleCasting();
     }
-
+    /// Handle drawing input.
     void HandleDrawing()
     {
         if (drawAction.action == null || drawPoint == null) return;
@@ -65,7 +68,7 @@ public class WandGestureCaster : MonoBehaviour
             StopDrawingAndRecognize();
         }
     }
-
+    /// Handle casting input.
     void HandleCasting()
     {
         if (castAction.action == null || spellCaster == null || drawPoint == null) return;
@@ -75,7 +78,7 @@ public class WandGestureCaster : MonoBehaviour
         if (castValue > 0.5f && !castButtonHeld)
         {
             castButtonHeld = true;
-
+            // Cast stored gesture
             if (hasStoredGesture && lastRecognizedGesture != GestureType.None)
             {
                 spellCaster.CastSpell(
@@ -124,7 +127,7 @@ public class WandGestureCaster : MonoBehaviour
             AddPoint(currentPos);
         }
     }
-
+    /// Recognize and store gesture.
     void StopDrawingAndRecognize()
     {
         isDrawing = false;

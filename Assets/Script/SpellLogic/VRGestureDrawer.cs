@@ -3,7 +3,10 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.XR;
 using UnityEngine.XR.Interaction.Toolkit.AR;
-
+/// <summary>
+/// Handles VR gesture drawing using controller movement,
+/// converts to 2D points and directly casts spell.
+/// </summary>
 public class VRGestureDrawer : MonoBehaviour
 {
     [Header("References")]
@@ -13,7 +16,7 @@ public class VRGestureDrawer : MonoBehaviour
     public SpellCaster spellCaster;
 
     [Header("Input")]
-    public InputActionProperty drawAction; // °ó¶¨ÓÒÊÖ trigger »ò grip
+    public InputActionProperty drawAction; 
 
     [Header("Drawing Settings")]
     public float minPointDistance = 0.01f;
@@ -49,7 +52,7 @@ public class VRGestureDrawer : MonoBehaviour
             StopDrawing();
         }
     }
-
+    /// Begin drawing gesture.
     void StartDrawing()
     {
         isDrawing = true;
@@ -58,7 +61,7 @@ public class VRGestureDrawer : MonoBehaviour
 
         AddPoint(controllerTransform.position);
     }
-
+    /// Add new points while drawing.
     void UpdateDrawing()
     {
         Vector3 currentPos = controllerTransform.position;
@@ -68,7 +71,7 @@ public class VRGestureDrawer : MonoBehaviour
             AddPoint(currentPos);
         }
     }
-
+    /// Stop drawing and recognize gesture.
     void StopDrawing()
     {
         isDrawing = false;
@@ -91,7 +94,7 @@ public class VRGestureDrawer : MonoBehaviour
 
         Invoke(nameof(ClearLine), 0.5f);
     }
-
+    /// Add a point to line renderer.
     void AddPoint(Vector3 point)
     {
         if (worldPoints.Count >= maxPoints) return;
@@ -100,13 +103,13 @@ public class VRGestureDrawer : MonoBehaviour
         lineRenderer.positionCount = worldPoints.Count;
         lineRenderer.SetPosition(worldPoints.Count - 1, point);
     }
-
+    /// Clear drawn line.
     void ClearLine()
     {
         worldPoints.Clear();
         lineRenderer.positionCount = 0;
     }
-
+    /// Convert 3D points to 2D plane coordinates.
     List<Vector2> ConvertTo2D(List<Vector3> points)
     {
         List<Vector2> result = new List<Vector2>();
