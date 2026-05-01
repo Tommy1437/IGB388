@@ -23,6 +23,8 @@ public class LeftHandOrbCollector : MonoBehaviour
     public GameObject healTextPrefab;       // Floating text prefab used to show healing feedback
     public Transform healTextPoint;         // Custom position where the floating heal text will appear
 
+    public WandRayAim leftHandRayAim;
+
     private BloodOrb currentTargetOrb;      // The Blood Orb currently selected by the left hand ray
     private BloodOrb heldOrb;               // The Blood Orb currently moving to or held by the left hand
     private bool collectPressedLastFrame = false; // Prevents repeated input while holding the trigger
@@ -47,9 +49,19 @@ public class LeftHandOrbCollector : MonoBehaviour
 
     void Update()
     {
-        UpdateSelection();      // Detect and highlight Blood Orbs
-        HandleCollectInput();   // Pull selected Blood Orb to the left hand
-        HandleConsume();        // Consume Blood Orb when it reaches the mouth area
+        UpdateLeftHandRay();
+        UpdateSelection();
+        HandleCollectInput();
+        HandleConsume();
+    }
+
+    void UpdateLeftHandRay()
+    {
+        if (leftHandRayAim == null || collectAction.action == null)
+            return;
+
+        bool isPressed = collectAction.action.ReadValue<float>() > 0.5f;
+        leftHandRayAim.SetRayVisible(isPressed);
     }
 
     void UpdateSelection()

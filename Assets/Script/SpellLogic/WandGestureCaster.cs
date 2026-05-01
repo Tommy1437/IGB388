@@ -40,6 +40,7 @@ public class WandGestureCaster : MonoBehaviour
     private GestureType lastRecognizedGesture = GestureType.None; // Last detected gesture
     private bool hasStoredGesture = false;                        // Whether a valid gesture is stored
 
+    public WandRayAim wandRayAim;
     // =========================
     // ENABLE INPUT
     // =========================
@@ -102,16 +103,27 @@ public class WandGestureCaster : MonoBehaviour
     // =========================
     void HandleCasting()
     {
-        if (castAction.action == null || spellCaster == null || drawPoint == null) return;
+        if (castAction.action == null || spellCaster == null || drawPoint == null)
+            return;
 
         float castValue = castAction.action.ReadValue<float>();
+        bool pressed = castValue > 0.5f;
 
-        // Trigger casting only once per press
-        if (castValue > 0.5f && !castButtonHeld)
+        if (pressed && !castButtonHeld)
         {
             castButtonHeld = true;
 
-            // Only cast if a valid gesture is stored
+            if (hasStoredGesture && lastRecognizedGesture != GestureType.None)
+            {
+                if (wandRayAim != null)
+                    wandRayAim.SetRayVisible(true);
+            }
+        }
+
+        if (!pressed && castButtonHeld)
+        {
+            castButtonHeld = false;
+
             if (hasStoredGesture && lastRecognizedGesture != GestureType.None)
             {
                 spellCaster.CastSpell(
@@ -120,24 +132,15 @@ public class WandGestureCaster : MonoBehaviour
                     drawPoint.forward
                 );
 
-                Debug.Log("Cast Stored Gesture: " + lastRecognizedGesture);
-
-                // Clear UI after casting
                 if (spellUI != null)
                     spellUI.Clear();
 
-                // Hide aim ray after casting
-                if (aimRayObject != null)
-                    aimRayObject.SetActive(false);
-
-                // Reset gesture state
                 hasStoredGesture = false;
                 lastRecognizedGesture = GestureType.None;
             }
-        }
-        else if (castValue <= 0.5f)
-        {
-            castButtonHeld = false;
+
+            if (wandRayAim != null)
+                wandRayAim.SetRayVisible(false);
         }
     }
 
@@ -161,6 +164,9 @@ public class WandGestureCaster : MonoBehaviour
         // Hide aim ray while drawing (improves focus)
         if (aimRayObject != null)
             aimRayObject.SetActive(false);
+
+        if (wandRayAim != null)
+            wandRayAim.SetRayVisible(false);
 
         AddPoint(drawPoint.position);
 
@@ -219,7 +225,7 @@ public class WandGestureCaster : MonoBehaviour
 
         // Only show aim ray when a valid gesture exists
         if (aimRayObject != null)
-            aimRayObject.SetActive(hasStoredGesture);
+            //aimRayObject.SetActive(hasStoredGesture);
 
         Debug.Log("Stored Gesture: " + gesture);
 
