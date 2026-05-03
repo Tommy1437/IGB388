@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class DiscordWebhooks : MonoBehaviour
 {
-    public static string WEBHOOK_URL = "https://discord.com/api/webhooks/1500379635203182693/BDfUiW-XIylUFNL2XK1sTLYB9tsvmUWelCe2_yP16d8Ac3jPX1e8iLB3_0Xq_gq3Axa1";
+    public static string WEBHOOK_URL = "https://discord.com/api/webhooks/1500415214565462077/u51P7TXksVksxd-VK_JFBXSgTGRRotKrOYOGO_0TbeopSWbq01rcF2oggExUegcoKN2o";
 
     public static void SendMessage(string message, string username = "", string avatar_url = "")
     {
