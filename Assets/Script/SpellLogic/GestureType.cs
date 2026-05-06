@@ -1,12 +1,10 @@
-
-/// <summary>
-/// Enum representing all supported gesture types.
-/// </summary>
 public enum GestureType
 {
     None,
-    HorizontalLine,
-    VerticalLine,
-    VShape,
-    Circle
+
+    Circle,          // Blood Ball
+    WShape,          // Blood Wave
+    VerticalLine,    // Sanguine Spike
+    HorizontalLine,  // Blood Slashes
+    UpsideDownU      // Pulsing Blood
 }
