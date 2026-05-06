@@ -10102,7 +10102,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Everyone fades black as you are transported into a dream world. Mysterious
+  m_text: Everything fades black as you are transported into a dream world. Mysterious
     symbols and runes of deep red follow you wherever you look.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4d6f1f417b3b4d44b8864d91f8e373be, type: 2}
