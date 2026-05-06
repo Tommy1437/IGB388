@@ -908,7 +908,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &8131513963989119305
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2934,12 +2934,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09e8dffb73ebdb549933d27b67509575, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WandRayAim
-  wandTip: {fileID: 857917574452012005}
+  rayOrigin: {fileID: 0}
   lineRenderer: {fileID: 853547173680484052, guid: 09d9d1f606d0cc943b60871855ef523b, type: 3}
+  hitPointVisual: {fileID: 0}
   maxDistance: 10
   hitLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  rayColor: {r: 1, g: 0, b: 0, a: 0.35}
+  rayWidth: 0.01
 --- !u!4 &8801330036263248470 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2579252210724839106, guid: cf906781cafb0c4418b4f0cae9e984f6, type: 3}
@@ -2975,15 +2978,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.07846
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5
+      value: 0.363
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.0946
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1717954561962503726, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3089,6 +3092,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5033801203051696737, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5563199296126487199, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -3109,6 +3116,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6520291404937146767, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
+      propertyPath: 'm_ActionAssets.Array.data[0]'
+      value: 
+      objectReference: {fileID: -944628639613478452, guid: 74aa0dfb05a686f4b8351682d9177f62, type: 3}
     - target: {fileID: 7537250554189092429, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_RenderPostProcessing
       value: 1
@@ -3257,6 +3268,7 @@ MonoBehaviour:
   mouthPoint: {fileID: 4116353936980920778}
   mouthTrigger: {fileID: 8950474639491643162}
   playerHealth: {fileID: 0}
+  bloodMana: {fileID: 0}
   collectAction:
     m_UseReference: 0
     m_Action:
@@ -3281,7 +3293,10 @@ MonoBehaviour:
   orbLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  consumeDistance: 0.05
   healTextPrefab: {fileID: 0}
+  healTextPoint: {fileID: 0}
+  leftHandRayAim: {fileID: 0}
 --- !u!114 &1960396644719240086
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3299,6 +3314,7 @@ MonoBehaviour:
   mouthPoint: {fileID: 4116353936980920778}
   mouthTrigger: {fileID: 8950474639491643162}
   playerHealth: {fileID: 0}
+  bloodMana: {fileID: 0}
   collectAction:
     m_UseReference: 0
     m_Action:
@@ -3323,7 +3339,10 @@ MonoBehaviour:
   orbLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
+  consumeDistance: 0.05
   healTextPrefab: {fileID: 0}
+  healTextPoint: {fileID: 0}
+  leftHandRayAim: {fileID: 0}
 --- !u!4 &6642690788573711414 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 202364688, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
