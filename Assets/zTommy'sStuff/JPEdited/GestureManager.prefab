@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5307527648370451932}
-  - component: {fileID: 7549557304354420592}
   - component: {fileID: 8188250104030599291}
   m_Layer: 0
   m_Name: GestureManager
@@ -33,44 +32,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7549557304354420592
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 814847088594617506}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 61af5422167b016418be638628a7876e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VRGestureDrawer
-  controllerTransform: {fileID: 0}
-  drawingPlaneReference: {fileID: 0}
-  lineRenderer: {fileID: 0}
-  spellCaster: {fileID: 0}
-  drawAction:
-    m_UseReference: 0
-    m_Action:
-      m_Name: Draw
-      m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: 9442a93f-cc2e-4f14-9c6a-aec173d72a32
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings:
-      - m_Name: 
-        m_Id: b8bc0da8-d942-4167-8d53-e621fb5e6643
-        m_Path: <XRController>{RightHand}/{Trigger}
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Draw
-        m_Flags: 0
-      m_Flags: 0
-    m_Reference: {fileID: 0}
-  minPointDistance: 0.01
-  maxPoints: 200
 --- !u!114 &8188250104030599291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87,6 +48,8 @@ MonoBehaviour:
   drawingPlaneReference: {fileID: 0}
   lineRenderer: {fileID: 0}
   spellCaster: {fileID: 0}
+  spellUI: {fileID: 0}
+  aimRayObject: {fileID: 0}
   drawAction:
     m_UseReference: 0
     m_Action:
@@ -130,4 +93,3 @@ MonoBehaviour:
   minPointDistance: 0.01
   maxPoints: 200
   clearDelay: 0.5
-  spellUI: {fileID: 0}

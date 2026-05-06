@@ -1,93 +1,118 @@
 using UnityEngine;
-/// <summary>
-/// Handles spawning and executing spells based on gesture input.
-/// </summary>
+
 public class SpellCaster : MonoBehaviour
 {
-    public GameObject bloodSlashPrefab;
-    public GameObject bloodOrbPrefab;
-    public GameObject shieldPrefab;
-    public GameObject healEffectPrefab;
-    /// <summary>
-    /// Main entry: cast spell based on gesture type.
-    /// </summary>
-    public void CastSpell(GestureType gesture, Vector3 castPosition, Vector3 forwardDirection)
+    [Header("Spell Prefabs")]
+    public GameObject bloodBallPrefab;
+    public GameObject bloodWavePrefab;
+    public GameObject sanguineSpikePrefab;
+    public GameObject bloodSlashesPrefab;
+    public GameObject pulsingBloodPrefab;
+
+    [Header("Blood Mana")]
+    public BloodMana bloodMana;
+
+    public int bloodBallCost = 30;
+    public int bloodWaveCost = 20;
+    public int sanguineSpikeCost = 35;
+    public int bloodSlashesCost = 25;
+    public int pulsingBloodCost = 40;
+
+    // Cast spell based on recognized gesture
+    public void CastSpell(GestureType gesture, Vector3 position, Vector3 direction)
     {
         switch (gesture)
         {
-            case GestureType.HorizontalLine:
-                CastBloodSlash(castPosition, forwardDirection);
+            case GestureType.Circle:
+                CastBloodBall(position, direction);
+                break;
+
+            case GestureType.WShape:
+                CastBloodWave(position, direction);
                 break;
 
             case GestureType.VerticalLine:
-                CastBloodSpike(castPosition, forwardDirection);
+                CastSanguineSpike(position, direction);
                 break;
 
-            case GestureType.VShape:
-                CastShield(castPosition);
+            case GestureType.HorizontalLine:
+                CastBloodSlashes(position, direction);
                 break;
 
-            case GestureType.Circle:
-                CastHeal(castPosition);
+            case GestureType.UpsideDownU:
+                CastPulsingBlood(position, direction);
                 break;
 
             default:
-                Debug.Log("No valid spell.");
+                Debug.Log("Unknown spell.");
                 break;
         }
     }
-    /// <summary>
-    /// Spawn forward projectile slash.
-    /// </summary>
-    void CastBloodSlash(Vector3 pos, Vector3 dir)
+
+    void CastBloodBall(Vector3 position, Vector3 direction)
     {
-        if (bloodSlashPrefab != null)
-        {
-            Vector3 spawnPos = pos + dir.normalized * 0.1f;
-
-            GameObject obj = Instantiate(
-                bloodSlashPrefab,
-                spawnPos,
-                Quaternion.LookRotation(dir)
-            );
-
-            ProjectileSpell projectile = obj.GetComponent<ProjectileSpell>();
-            if (projectile != null)
-            {
-                projectile.Initialize(dir);
-            }
-        }
-
-        Debug.Log("Cast Blood Slash");
+        if (!SpendMana(bloodBallCost)) return;
+        SpawnProjectile(bloodBallPrefab, position, direction);
+        Debug.Log("Cast Blood Ball");
     }
-    /// Spawn spike attack.
-    void CastBloodSpike(Vector3 pos, Vector3 dir)
-    {
-        if (bloodOrbPrefab != null)
-        {
-            GameObject.Instantiate(bloodOrbPrefab, pos + dir * 1.5f, Quaternion.identity);
-        }
 
-        Debug.Log("Cast Blood Spike");
+    void CastBloodWave(Vector3 position, Vector3 direction)
+    {
+        if (!SpendMana(bloodWaveCost)) return;
+        SpawnProjectile(bloodWavePrefab, position, direction);
+        Debug.Log("Cast Blood Wave");
     }
-    /// Spawn shield in front of player.
-    void CastShield(Vector3 pos)
-    {
-        if (shieldPrefab != null)
-        {
-            GameObject.Instantiate(shieldPrefab, pos + Vector3.forward * 1f, Quaternion.identity);
-        }
 
-        Debug.Log("Cast Blood Shield");
+    void CastSanguineSpike(Vector3 position, Vector3 direction)
+    {
+        if (!SpendMana(sanguineSpikeCost)) return;
+        SpawnProjectile(sanguineSpikePrefab, position, direction);
+        Debug.Log("Cast Sanguine Spike");
     }
-    /// Spawn healing effect.
-    void CastHeal(Vector3 pos)
+
+    void CastBloodSlashes(Vector3 position, Vector3 direction)
     {
-        if (healEffectPrefab != null)
+        if (!SpendMana(bloodSlashesCost)) return;
+        SpawnProjectile(bloodSlashesPrefab, position, direction);
+        Debug.Log("Cast Blood Slashes");
+    }
+
+    void CastPulsingBlood(Vector3 position, Vector3 direction)
+    {
+        if (!SpendMana(pulsingBloodCost)) return;
+        SpawnProjectile(pulsingBloodPrefab, position, direction);
+        Debug.Log("Cast Pulsing Blood");
+    }
+
+    bool SpendMana(int cost)
+    {
+        if (bloodMana == null)
+            return true;
+
+        return bloodMana.SpendMana(cost);
+    }
+
+    void SpawnProjectile(GameObject prefab, Vector3 position, Vector3 direction)
+    {
+        if (prefab == null)
         {
-            GameObject.Instantiate(healEffectPrefab, pos, Quaternion.identity);
+            Debug.LogWarning("Spell prefab is missing.");
+            return;
         }
 
-        Debug.Log("Cast Heal");
+        Vector3 spawnPos = position + direction.normalized * 0.15f;
+
+        GameObject obj = Instantiate(
+            prefab,
+            spawnPos,
+            Quaternion.LookRotation(direction)
+        );
+
+        ProjectileSpell projectile = obj.GetComponent<ProjectileSpell>();
+
+        if (projectile != null)
+        {
+            projectile.Initialize(direction);
+        }
     }
 }
