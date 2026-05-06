@@ -1,30 +1,41 @@
-using TMPro;
 using UnityEngine;
+using TMPro;
 
 public class FloatingHealText : MonoBehaviour
 {
-    public TextMeshPro textMesh;
-    public float moveSpeed = 0.5f;
-    public float lifeTime = 1.2f;
+    public TextMeshPro textMesh;   // Text component
 
-    public void SetText(string value)
-    {
-        if (textMesh != null)
-            textMesh.text = value;
-    }
+    public float moveSpeed = 3f; // Upward movement speed
+    public float lifeTime = 1.2f;  // Time before destroy
+
+    private float timer;
 
     void Start()
     {
-        Destroy(gameObject, lifeTime);
+        timer = lifeTime;
     }
 
     void Update()
     {
+        // Move upward
         transform.position += Vector3.up * moveSpeed * Time.deltaTime;
 
-        if (Camera.main != null)
+        // Countdown
+        timer -= Time.deltaTime;
+
+        // Destroy when time is up
+        if (timer <= 0f)
         {
-            transform.forward = Camera.main.transform.forward;
+            Destroy(gameObject);
+        }
+    }
+
+    // Set displayed text
+    public void SetText(string text)
+    {
+        if (textMesh != null)
+        {
+            textMesh.text = text;
         }
     }
 }
