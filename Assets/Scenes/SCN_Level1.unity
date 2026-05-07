@@ -809,6 +809,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2149332935408233931, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: normalMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
     - target: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
       propertyPath: m_Name
       value: BloodOrb (8)
@@ -1461,6 +1465,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2149332935408233931, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: normalMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
     - target: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
       propertyPath: m_Name
       value: BloodOrb
@@ -6257,7 +6265,7 @@ MonoBehaviour:
   rayOrigin: {fileID: 2422133806679913842}
   lineRenderer: {fileID: 972522150}
   hitPointVisual: {fileID: 320047062}
-  maxDistance: 5
+  maxDistance: 15
   hitLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -6978,7 +6986,7 @@ MonoBehaviour:
   rayOrigin: {fileID: 2422133806679913841}
   lineRenderer: {fileID: 1065192953}
   hitPointVisual: {fileID: 1261730624}
-  maxDistance: 5
+  maxDistance: 15
   hitLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -7444,7 +7452,7 @@ MonoBehaviour:
         m_Flags: 0
       m_Flags: 0
     m_Reference: {fileID: 0}
-  maxSelectDistance: 8
+  maxSelectDistance: 100
   orbLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -8546,6 +8554,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2149332935408233931, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: normalMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
     - target: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
       propertyPath: m_Name
       value: BloodOrb (5)
@@ -9675,6 +9687,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2149332935408233931, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: normalMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
     - target: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
       propertyPath: m_Name
       value: BloodOrb (6)
@@ -9683,6 +9699,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
+    - target: {fileID: 6233311011892862628, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_Radius
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.0949633
@@ -10092,6 +10112,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2149332935408233931, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: normalMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
     - target: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
       propertyPath: m_Name
       value: BloodOrb (7)
@@ -10243,7 +10267,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3254207567210361516, guid: aa784b1a522bf534aaa15d276c98522f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1813153387}
   m_SourcePrefab: {fileID: 100100000, guid: aa784b1a522bf534aaa15d276c98522f, type: 3}
 --- !u!1001 &1549652337
 PrefabInstance:
@@ -11534,6 +11561,26 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1813153385 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3254207567210361516, guid: aa784b1a522bf534aaa15d276c98522f, type: 3}
+  m_PrefabInstance: {fileID: 1473971197}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1813153387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1813153385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6e7bf63ae826149975500500d156f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
+  bloodOrbPrefab: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+  spawnPoint: {fileID: 0}
+  orbHealAmount: 1
 --- !u!1001 &1845026080
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14056,6 +14103,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2149332935408233931, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: normalMaterial
+      value: 
+      objectReference: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
     - target: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
       propertyPath: m_Name
       value: BloodOrb (1)
