@@ -14157,11 +14157,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1825391384783020357, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.2841
+      value: 0.317
       objectReference: {fileID: 0}
     - target: {fileID: 1825391384783020357, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.0015
+      value: 0.004
       objectReference: {fileID: 0}
     - target: {fileID: 1960396644719240086, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodMana
@@ -14195,6 +14195,10 @@ PrefabInstance:
       propertyPath: lineRenderer
       value: 
       objectReference: {fileID: 972522150}
+    - target: {fileID: 3465434615755732875, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodMana
       value: 
