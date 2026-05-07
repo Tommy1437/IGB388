@@ -388,6 +388,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &107184250
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_Name
+      value: BloodOrb (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.681
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.206403
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
 --- !u!43 &111887709
 Mesh:
   m_ObjectHideFlags: 0
@@ -922,6 +979,63 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1001 &235054426
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_Name
+      value: BloodOrb (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.681
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.206403
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
 --- !u!43 &257568025
 Mesh:
   m_ObjectHideFlags: 0
@@ -1278,6 +1392,63 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1001 &287502611
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_Name
+      value: BloodOrb
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.0949633
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.681
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.206403
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
 --- !u!43 &297739997
 Mesh:
   m_ObjectHideFlags: 0
@@ -2127,6 +2298,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &409253892 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4626226765988938673, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+  m_PrefabInstance: {fileID: 2422133806679913839}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &452169164
 Mesh:
   m_ObjectHideFlags: 0
@@ -10561,6 +10737,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1786096367 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 774492798397376948, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+  m_PrefabInstance: {fileID: 2422133806679913839}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1810079754
 GameObject:
   m_ObjectHideFlags: 0
@@ -11564,6 +11745,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1951623686
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_Name
+      value: BloodOrb (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.079
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.681
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.206403
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
 --- !u!1 &1958197784
 GameObject:
   m_ObjectHideFlags: 0
@@ -13317,6 +13555,63 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1001 &2127476630
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_Name
+      value: BloodOrb (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.256
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.681
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.206403
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8517845413911331221, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
 --- !u!1 &2137927410
 GameObject:
   m_ObjectHideFlags: 0
@@ -13408,25 +13703,45 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1127579485}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: bloodBallCost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: bloodWaveCost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodBallPrefab
       value: 
       objectReference: {fileID: 4862777658642177734, guid: f1623110b02ec684bbaeedb53ed3e4ae, type: 3}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodWavePrefab
       value: 
+      objectReference: {fileID: 7666611877484744202, guid: ecbf6d1d3a7091b4bbdbc934b3c89fb9, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: bloodSlashesCost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: pulsingBloodCost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: sanguineSpikeCost
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodSlashesPrefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 409253892}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: pulsingBloodPrefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 7601446227866951603, guid: a172555ee9192d6409ef25cb3f65ae3b, type: 3}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: sanguineSpikePrefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1786096367}
     - target: {fileID: 5279652030798308789, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: wandRayAim
       value: 
@@ -13947,3 +14262,8 @@ SceneRoots:
   - {fileID: 1065192952}
   - {fileID: 1261730624}
   - {fileID: 320047062}
+  - {fileID: 287502611}
+  - {fileID: 2127476630}
+  - {fileID: 107184250}
+  - {fileID: 235054426}
+  - {fileID: 1951623686}
