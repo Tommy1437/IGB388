@@ -30,9 +30,18 @@ public class BloodSlime : MonoBehaviour
 
     private Animator anim;
 
-    // CONFIRM WITH TEAM AND ADJUST
+    //adjustable varis for bloodslime
+
     void Start()
     {
+        if (player == null)
+        {
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+        }
+
         anim = GetComponentInChildren<Animator>();
 
         if (anim != null)
@@ -52,7 +61,7 @@ public class BloodSlime : MonoBehaviour
 
         float distanceToTarget = Vector3.Distance(transform.position, targetPosition);
 
-        // JUMP TOWARDS PLAYER
+        // moving towards player (jumping rather than slime walking)
         if (distanceToTarget > stopDistance)
         {
             hasReachedPlayer = false;
@@ -65,7 +74,7 @@ public class BloodSlime : MonoBehaviour
             return;
         }
 
-        // CHANGE VARIABLES READY TO ATTACK
+        // attack timer setup / set to idle
         if (!hasReachedPlayer)
         {
             hasReachedPlayer = true;
@@ -76,7 +85,7 @@ public class BloodSlime : MonoBehaviour
                 anim.Play("IdleNormal", 0, 0f);
         }
 
-        // TIMER BEFORE FIRST ATTACK
+        // delay for attacks (adjustable)
         if (waitingToAttack)
         {
             attackTimer += Time.deltaTime;
@@ -90,7 +99,7 @@ public class BloodSlime : MonoBehaviour
             return;
         }
 
-        // ATTACKING LOGIC
+        // Attacking logic
         attackTimer += Time.deltaTime;
 
         if (attackTimer >= attackCooldown)

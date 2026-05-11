@@ -27,9 +27,20 @@ public class BoneSlime : MonoBehaviour
     private Animator anim;
     private string currentAnim = "";
 
-    // CONFIRM WITH TEAM THAT THESE STATS ARE GOOD
+
+//variables set... can adjust.
+
+
     void Start()
     {
+        if (player == null)
+        {
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+        }
+
         anim = GetComponentInChildren<Animator>();
 
         if (movementAudioSource != null)
@@ -54,7 +65,7 @@ public class BoneSlime : MonoBehaviour
 
         float distanceToTarget = Vector3.Distance(transform.position, targetPosition);
 
-        // WALKING TO PLAYER
+        // walking / slime moving to player (across floor)
         if (distanceToTarget > stopDistance)
         {
             hasReachedPlayer = false;
@@ -78,13 +89,13 @@ public class BoneSlime : MonoBehaviour
             return;
         }
 
-        // STOP MOVEMENT SOUND WHEN SLIME STOPS
+        // stopping audio when movement stops.
         if (movementAudioSource != null && movementAudioSource.isPlaying)
         {
             movementAudioSource.Stop();
         }
 
-        // FIRST TIME IT REACHES PLAYER
+        // starting attack delay
         if (!hasReachedPlayer)
         {
             hasReachedPlayer = true;
@@ -96,15 +107,15 @@ public class BoneSlime : MonoBehaviour
             return;
         }
 
-        // WAIT UNTIL WALK ANIMATION FINISHES
+        // finish walk logic
         if (finishingWalk)
             return;
 
-        // CHECK ATTACKING STATE
+        // attack is valid
         if (isAttacking)
             return;
 
-        // IDLE
+        // idle anim now not moving >> attack
         PlayAnim("IdleBattle");
 
         attackTimer += Time.deltaTime;

@@ -27,6 +27,7 @@ public class RangedAttacker : MonoBehaviour
 
 
     //ADJUST WITH TEAM 
+    //Sounds havent been added.. Pausing this until easy wave (slimes) is 100% complete...
 
     void Start()
     {
@@ -56,7 +57,7 @@ public class RangedAttacker : MonoBehaviour
             -13f
         );
 
-        // MOVING STAGE
+        // MOVING STAGE ()
         if (!reachedPosition)
         {
             PlayAnim("BattleWalkForward");
@@ -77,7 +78,7 @@ public class RangedAttacker : MonoBehaviour
             return;
         }
 
-        // DON'T INTERRUPT ATTACK ANIMATION
+        // DON'TT INTERRUPT ATTACK ANIMATION (ensure it finishes with hard coding cos ??? animations not my forte )
         if (isAttacking)
             return;
 
@@ -110,7 +111,7 @@ public class RangedAttacker : MonoBehaviour
 
         yield return new WaitForSeconds(attackMaintainTime);
 
-        // IDLE
+        // IDLE ANIM HER3
         PlayAnim("Idle01");
 
         isAttacking = false;
