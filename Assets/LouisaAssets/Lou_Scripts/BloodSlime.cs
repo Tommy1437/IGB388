@@ -16,21 +16,24 @@ public class BloodSlime : MonoBehaviour
     public float waitBeforeFirstAttack = 1.5f;
     public float attackCooldown = 2f;
 
+    public AudioSource bounceAudioSource;
+    public AudioSource attackAudioSource;
+
+    public AudioClip SlimeBounce;
+    public AudioClip SlimeAttack;
+    public AudioClip Dodge;
+
     private float attackTimer = 0f;
     private bool isJumping = false;
     private bool hasReachedPlayer = false;
     private bool waitingToAttack = false;
 
-//CONFIRM WITH TEAM AND ADJUST 
-
-
     private Animator anim;
 
-
-
+    // CONFIRM WITH TEAM AND ADJUST
     void Start()
     {
-        anim = GetComponentInChildren<Animator>(); //for duplicates 
+        anim = GetComponentInChildren<Animator>();
 
         if (anim != null)
             anim.Play("IdleNormal", 0, 0f);
@@ -62,7 +65,7 @@ public class BloodSlime : MonoBehaviour
             return;
         }
 
-        // change variables ready 2attack
+        // CHANGE VARIABLES READY TO ATTACK
         if (!hasReachedPlayer)
         {
             hasReachedPlayer = true;
@@ -73,7 +76,7 @@ public class BloodSlime : MonoBehaviour
                 anim.Play("IdleNormal", 0, 0f);
         }
 
-        // timer in between attacking
+        // TIMER BEFORE FIRST ATTACK
         if (waitingToAttack)
         {
             attackTimer += Time.deltaTime;
@@ -87,7 +90,7 @@ public class BloodSlime : MonoBehaviour
             return;
         }
 
-        // attacking logic !!
+        // ATTACKING LOGIC
         attackTimer += Time.deltaTime;
 
         if (attackTimer >= attackCooldown)
@@ -98,15 +101,28 @@ public class BloodSlime : MonoBehaviour
                 anim.Play("Base Layer.Attack01", 0, 0f);
 
             if (DodgeProvider.Dodge)
+            {
+                if (attackAudioSource != null && Dodge != null)
+                    attackAudioSource.PlayOneShot(Dodge);
+
                 Debug.Log("damage blocked from melee");
+            }
             else
+            {
+                if (attackAudioSource != null && SlimeAttack != null)
+                    attackAudioSource.PlayOneShot(SlimeAttack);
+
                 Debug.Log("damage taken from melee");
+            }
         }
     }
 
     IEnumerator JumpTowardsTarget(Vector3 targetPosition)
     {
         isJumping = true;
+
+        if (bounceAudioSource != null && SlimeBounce != null)
+            bounceAudioSource.PlayOneShot(SlimeBounce);
 
         Vector3 startPos = transform.position;
         Vector3 direction = (targetPosition - startPos).normalized;
@@ -136,6 +152,6 @@ public class BloodSlime : MonoBehaviour
 
         yield return new WaitForSeconds(waitBetweenJumps);
 
-        isJumping = false; //reset here (debugged and fixed)
+        isJumping = false;
     }
 }
