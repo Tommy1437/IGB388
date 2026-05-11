@@ -262,7 +262,7 @@ GameObject:
   - component: {fileID: 6940631505406760276}
   - component: {fileID: 8387331491542723886}
   m_Layer: 0
-  m_Name: ArmouredSlimeEdited
+  m_Name: ArmouredBlood
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

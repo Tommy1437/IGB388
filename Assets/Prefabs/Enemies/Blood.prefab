@@ -277,7 +277,7 @@ GameObject:
   - component: {fileID: 6836834605625522150}
   - component: {fileID: 7685459508945013543}
   m_Layer: 0
-  m_Name: BloodSlimeEdited
+  m_Name: Blood
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
