@@ -1,45 +1,36 @@
 using TMPro;
 using UnityEngine;
-
+/// <summary>
+/// Displays current recognized gesture on UI.
+/// </summary>
 public class SpellDisplayUI : MonoBehaviour
 {
     public TextMeshPro textUI;
-
-    // Display the recognized spell name
+    /// Show gesture name on screen.
     public void ShowGesture(GestureType gesture)
     {
-        if (textUI == null)
-            return;
+        if (textUI == null) return;
 
         switch (gesture)
         {
-            case GestureType.Circle:
-                textUI.text = "Blood Ball";
-                break;
-
-            case GestureType.WShape:
-                textUI.text = "Blood Wave";
-                break;
-
-            case GestureType.VerticalLine:
-                textUI.text = "Sanguine Spike";
-                break;
-
             case GestureType.HorizontalLine:
-                textUI.text = "Blood Slashes";
+                textUI.text = "BloodSlash";
                 break;
 
-            case GestureType.UpsideDownU:
-                textUI.text = "Pulsing Blood";
+            case GestureType.Circle:
+                textUI.text = "BloodOrb";
+                break;
+
+            case GestureType.VShape:
+                textUI.text = "Shield";
                 break;
 
             default:
-                textUI.text = "Invalid Spell";
+                textUI.text = "healEffect";
                 break;
         }
     }
-
-    // Clear spell display
+    /// Clear UI text.
     public void Clear()
     {
         if (textUI != null)
