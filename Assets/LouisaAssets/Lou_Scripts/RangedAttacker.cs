@@ -25,17 +25,25 @@ public class RangedAttacker : MonoBehaviour
     private Animator anim;
     private string currentAnim = "";
 
-
-    //ADJUST WITH TEAM 
-    //Sounds havent been added.. Pausing this until easy wave (slimes) is 100% complete...
-
     void Start()
     {
+        if (player == null)
+        {
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+        }
+
         anim = GetComponentInChildren<Animator>();
 
         if (player != null)
         {
             targetX = Mathf.Lerp(transform.position.x, player.position.x, 0.25f);
+        }
+        else
+        {
+            targetX = transform.position.x;
         }
 
         if (projectilePrefab != null)
@@ -49,7 +57,14 @@ public class RangedAttacker : MonoBehaviour
     void Update()
     {
         if (player == null)
-            return;
+        {
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+            else
+                return;
+        }
 
         Vector3 targetPosition = new Vector3(
             targetX,
@@ -57,7 +72,7 @@ public class RangedAttacker : MonoBehaviour
             -13f
         );
 
-        // MOVING STAGE ()
+        // MOVING STAGE
         if (!reachedPosition)
         {
             PlayAnim("BattleWalkForward");
@@ -78,11 +93,9 @@ public class RangedAttacker : MonoBehaviour
             return;
         }
 
-        // DON'TT INTERRUPT ATTACK ANIMATION (ensure it finishes with hard coding cos ??? animations not my forte )
         if (isAttacking)
             return;
 
-        // IDLE BETWEEN ATTACKS
         PlayAnim("Idle01");
 
         attackTimer += Time.deltaTime;
@@ -98,20 +111,16 @@ public class RangedAttacker : MonoBehaviour
     {
         isAttacking = true;
 
-        // start attack anims
         PlayAnim("Attack03Start");
 
         yield return new WaitForSeconds(attackStartTime);
 
-        // shoot projectile 
         ShootProjectile();
 
-        // Attack03Maintain 
         PlayAnim("Attack03Maintain");
 
         yield return new WaitForSeconds(attackMaintainTime);
 
-        // IDLE ANIM HER3
         PlayAnim("Idle01");
 
         isAttacking = false;
@@ -153,12 +162,30 @@ public class ProjectileAttack : MonoBehaviour
     public Transform player;
     public float speed = 5f;
 
+    void Start()
+    {
+        if (player == null)
+        {
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+        }
+    }
+
     void Update()
     {
         if (player == null)
         {
-            Destroy(gameObject);
-            return;
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+            else
+            {
+                Destroy(gameObject);
+                return;
+            }
         }
 
         Vector3 targetPosition = new Vector3(

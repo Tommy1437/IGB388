@@ -1311,6 +1311,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6189359092472091888}
   - component: {fileID: 4816908960743273360}
+  - component: {fileID: 8583591420416489435}
   m_Layer: 0
   m_Name: BoneSlime
   m_TagString: Untagged
@@ -1359,6 +1360,27 @@ MonoBehaviour:
   SlimeMoving: {fileID: 8300000, guid: 8b61792230a5f604783a2c4d8b21bea5, type: 3}
   SlimeAttack: {fileID: 8300000, guid: 1eda4a87525d61942a025e70c003ed1c, type: 3}
   Dodge: {fileID: 8300000, guid: bc311a896b4166048bfacaa1aecc7116, type: 3}
+--- !u!65 &8583591420416489435
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7884715988444485360}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0.4, z: 0}
 --- !u!1 &7906108262012561674
 GameObject:
   m_ObjectHideFlags: 0
