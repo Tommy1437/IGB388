@@ -16,6 +16,12 @@ public class RangedAttacker : MonoBehaviour
     public float attackStartTime = 0.8f;
     public float attackMaintainTime = 1f;
 
+    public AudioSource movementAudioSource;
+    public AudioSource attackAudioSource;
+
+    public AudioClip Footsteps;
+    public AudioClip MagicSpell;
+
     private float targetX;
     private float attackTimer = 0f;
 
@@ -25,16 +31,31 @@ public class RangedAttacker : MonoBehaviour
     private Animator anim;
     private string currentAnim = "";
 
-
-    //ADJUST WITH TEAM 
-
     void Start()
     {
+        if (player == null)
+        {
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+        }
+
         anim = GetComponentInChildren<Animator>();
+
+        if (movementAudioSource != null)
+        {
+            movementAudioSource.clip = Footsteps;
+            movementAudioSource.loop = true;
+        }
 
         if (player != null)
         {
             targetX = Mathf.Lerp(transform.position.x, player.position.x, 0.25f);
+        }
+        else
+        {
+            targetX = transform.position.x;
         }
 
         if (projectilePrefab != null)
@@ -48,7 +69,14 @@ public class RangedAttacker : MonoBehaviour
     void Update()
     {
         if (player == null)
-            return;
+        {
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+            else
+                return;
+        }
 
         Vector3 targetPosition = new Vector3(
             targetX,
@@ -61,6 +89,11 @@ public class RangedAttacker : MonoBehaviour
         {
             PlayAnim("BattleWalkForward");
 
+            if (movementAudioSource != null && !movementAudioSource.isPlaying)
+            {
+                movementAudioSource.Play();
+            }
+
             transform.position = Vector3.MoveTowards(
                 transform.position,
                 targetPosition,
@@ -71,17 +104,21 @@ public class RangedAttacker : MonoBehaviour
             {
                 reachedPosition = true;
                 attackTimer = 0f;
+
+                if (movementAudioSource != null && movementAudioSource.isPlaying)
+                {
+                    movementAudioSource.Stop();
+                }
+
                 PlayAnim("Idle01");
             }
 
             return;
         }
 
-        // DON'T INTERRUPT ATTACK ANIMATION
         if (isAttacking)
             return;
 
-        // IDLE BETWEEN ATTACKS
         PlayAnim("Idle01");
 
         attackTimer += Time.deltaTime;
@@ -97,20 +134,21 @@ public class RangedAttacker : MonoBehaviour
     {
         isAttacking = true;
 
-        // start attack anims
         PlayAnim("Attack03Start");
 
         yield return new WaitForSeconds(attackStartTime);
 
-        // shoot projectile 
+        if (attackAudioSource != null && MagicSpell != null)
+        {
+            attackAudioSource.PlayOneShot(MagicSpell);
+        }
+
         ShootProjectile();
 
-        // Attack03Maintain 
         PlayAnim("Attack03Maintain");
 
         yield return new WaitForSeconds(attackMaintainTime);
 
-        // IDLE
         PlayAnim("Idle01");
 
         isAttacking = false;
@@ -152,12 +190,30 @@ public class ProjectileAttack : MonoBehaviour
     public Transform player;
     public float speed = 5f;
 
+    void Start()
+    {
+        if (player == null)
+        {
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+        }
+    }
+
     void Update()
     {
         if (player == null)
         {
-            Destroy(gameObject);
-            return;
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+            else
+            {
+                Destroy(gameObject);
+                return;
+            }
         }
 
         Vector3 targetPosition = new Vector3(

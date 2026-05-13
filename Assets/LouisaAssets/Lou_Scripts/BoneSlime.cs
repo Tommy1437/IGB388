@@ -12,6 +12,13 @@ public class BoneSlime : MonoBehaviour
     public float attackDelay = 1.3f;
     public float attackAnimationTime = 1f;
 
+    public AudioSource movementAudioSource;
+    public AudioSource attackAudioSource;
+
+    public AudioClip SlimeMoving;
+    public AudioClip SlimeAttack;
+    public AudioClip Dodge;
+
     private float attackTimer = 0f;
     private bool hasReachedPlayer = false;
     private bool isAttacking = false;
@@ -21,10 +28,27 @@ public class BoneSlime : MonoBehaviour
     private string currentAnim = "";
 
 
-//CONFIRM WITH TEAM THAT THESE STATS ARE GOOD 
+//variables set... can adjust.
+
+
     void Start()
     {
+        if (player == null)
+        {
+            GameObject foundPlayer = GameObject.FindWithTag("Player");
+
+            if (foundPlayer != null)
+                player = foundPlayer.transform;
+        }
+
         anim = GetComponentInChildren<Animator>();
+
+        if (movementAudioSource != null)
+        {
+            movementAudioSource.clip = SlimeMoving;
+            movementAudioSource.loop = true;
+        }
+
         PlayAnim("WalkFWD");
     }
 
@@ -41,7 +65,7 @@ public class BoneSlime : MonoBehaviour
 
         float distanceToTarget = Vector3.Distance(transform.position, targetPosition);
 
-        // WALKING TO PLAYER
+        // walking / slime moving to player (across floor)
         if (distanceToTarget > stopDistance)
         {
             hasReachedPlayer = false;
@@ -50,6 +74,11 @@ public class BoneSlime : MonoBehaviour
             finishingWalk = false;
 
             PlayAnim("WalkFWD");
+
+            if (movementAudioSource != null && !movementAudioSource.isPlaying)
+            {
+                movementAudioSource.Play();
+            }
 
             transform.position = Vector3.MoveTowards(
                 transform.position,
@@ -60,7 +89,13 @@ public class BoneSlime : MonoBehaviour
             return;
         }
 
-        // FIRST TIME IT REACHES PLAYER
+        // stopping audio when movement stops.
+        if (movementAudioSource != null && movementAudioSource.isPlaying)
+        {
+            movementAudioSource.Stop();
+        }
+
+        // starting attack delay
         if (!hasReachedPlayer)
         {
             hasReachedPlayer = true;
@@ -72,15 +107,15 @@ public class BoneSlime : MonoBehaviour
             return;
         }
 
-        // wait until  WalkFWDanimation  finishes
+        // finish walk logic
         if (finishingWalk)
             return;
 
-        //  checkattacking state
+        // attack is valid
         if (isAttacking)
             return;
 
-        // Idle
+        // idle anim now not moving >> attack
         PlayAnim("IdleBattle");
 
         attackTimer += Time.deltaTime;
@@ -118,17 +153,30 @@ public class BoneSlime : MonoBehaviour
         PlayAnim("Attack01");
 
         if (DodgeProvider.Dodge)
+        {
+            if (attackAudioSource != null && Dodge != null)
+            {
+                attackAudioSource.PlayOneShot(Dodge);
+            }
+
             Debug.Log("damage blocked from bone slime");
+        }
         else
+        {
+            if (attackAudioSource != null && SlimeAttack != null)
+            {
+                attackAudioSource.PlayOneShot(SlimeAttack);
+            }
+
             Debug.Log("damage taken from bone slime");
+        }
 
         yield return new WaitForSeconds(attackAnimationTime);
 
         isAttacking = false;
+
         PlayAnim("IdleBattle");
     }
-
-    
 
     void PlayAnim(string animName)
     {
