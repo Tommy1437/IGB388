@@ -16,6 +16,12 @@ public class RangedAttacker : MonoBehaviour
     public float attackStartTime = 0.8f;
     public float attackMaintainTime = 1f;
 
+    public AudioSource movementAudioSource;
+    public AudioSource attackAudioSource;
+
+    public AudioClip Footsteps;
+    public AudioClip MagicSpell;
+
     private float targetX;
     private float attackTimer = 0f;
 
@@ -36,6 +42,12 @@ public class RangedAttacker : MonoBehaviour
         }
 
         anim = GetComponentInChildren<Animator>();
+
+        if (movementAudioSource != null)
+        {
+            movementAudioSource.clip = Footsteps;
+            movementAudioSource.loop = true;
+        }
 
         if (player != null)
         {
@@ -77,6 +89,11 @@ public class RangedAttacker : MonoBehaviour
         {
             PlayAnim("BattleWalkForward");
 
+            if (movementAudioSource != null && !movementAudioSource.isPlaying)
+            {
+                movementAudioSource.Play();
+            }
+
             transform.position = Vector3.MoveTowards(
                 transform.position,
                 targetPosition,
@@ -87,6 +104,12 @@ public class RangedAttacker : MonoBehaviour
             {
                 reachedPosition = true;
                 attackTimer = 0f;
+
+                if (movementAudioSource != null && movementAudioSource.isPlaying)
+                {
+                    movementAudioSource.Stop();
+                }
+
                 PlayAnim("Idle01");
             }
 
@@ -114,6 +137,11 @@ public class RangedAttacker : MonoBehaviour
         PlayAnim("Attack03Start");
 
         yield return new WaitForSeconds(attackStartTime);
+
+        if (attackAudioSource != null && MagicSpell != null)
+        {
+            attackAudioSource.PlayOneShot(MagicSpell);
+        }
 
         ShootProjectile();
 

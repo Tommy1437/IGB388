@@ -1312,6 +1312,7 @@ GameObject:
   - component: {fileID: 6189359092472091888}
   - component: {fileID: 4816908960743273360}
   - component: {fileID: 8583591420416489435}
+  - component: {fileID: 8607764280674389898}
   m_Layer: 0
   m_Name: BoneSlime
   m_TagString: Untagged
@@ -1381,6 +1382,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0.4, z: 0}
+--- !u!114 &8607764280674389898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7884715988444485360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6e7bf63ae826149975500500d156f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
+  bloodOrbPrefab: {fileID: 0}
+  spawnPoint: {fileID: 0}
+  orbHealAmount: 20
 --- !u!1 &7906108262012561674
 GameObject:
   m_ObjectHideFlags: 0
