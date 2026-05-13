@@ -21,7 +21,7 @@ RenderSettings:
   m_LinearFogStart: 0
   m_LinearFogEnd: 60
   m_AmbientSkyColor: {r: 0.14150941, g: 0.014017441, b: 0.015291722, a: 1}
-  m_AmbientEquatorColor: {r: 0.048039004, g: 0.02830188, b: 0.11320752, a: 1}
+  m_AmbientEquatorColor: {r: 0.17100978, g: 0.13932894, b: 0.2924528, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 0.1
   m_AmbientMode: 1
