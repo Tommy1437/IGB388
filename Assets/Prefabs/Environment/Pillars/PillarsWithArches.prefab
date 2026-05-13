@@ -1363,7 +1363,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3568
+  m_VersionIndex: 3574
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -1422,7 +1422,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: f3385963565a24b4ebea0cd512878dd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2804,7 +2804,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3532
+  m_VersionIndex: 3538
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -2863,7 +2863,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: f3385963565a24b4ebea0cd512878dd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4245,7 +4245,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 4156
+  m_VersionIndex: 4162
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -4304,7 +4304,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: f3385963565a24b4ebea0cd512878dd3, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4418,13 +4418,21 @@ PrefabInstance:
       propertyPath: m_SelectedEditorRenderState
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 3124067358260856465, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b7c836b7bfd49a5448e771a6365b41a7, type: 2}
+    - target: {fileID: 3264575241477275078, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b7c836b7bfd49a5448e771a6365b41a7, type: 2}
     - target: {fileID: 3409816946067016328, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
       propertyPath: m_UnmodifiedMeshVersion
       value: 512
       objectReference: {fileID: 0}
     - target: {fileID: 3437517610316896024, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
       propertyPath: m_VersionIndex
-      value: 652
+      value: 658
       objectReference: {fileID: 0}
     - target: {fileID: 3437517610316896024, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -6312,7 +6320,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3523796083319932925, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
       propertyPath: m_VersionIndex
-      value: 650
+      value: 610
       objectReference: {fileID: 0}
     - target: {fileID: 3523796083319932925, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -8408,7 +8416,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4512887184870425004, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
       propertyPath: m_VersionIndex
-      value: 378
+      value: 384
       objectReference: {fileID: 0}
     - target: {fileID: 4512887184870425004, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -10164,7 +10172,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5994000793083057546, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
       propertyPath: m_VersionIndex
-      value: 518
+      value: 524
       objectReference: {fileID: 0}
     - target: {fileID: 5994000793083057546, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
       propertyPath: m_SelectedEdges.Array.size
@@ -13686,6 +13694,10 @@ PrefabInstance:
       propertyPath: managedReferences[8980239514853703690].m_Smooth
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8024100981839004016, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b7c836b7bfd49a5448e771a6365b41a7, type: 2}
     - target: {fileID: 8176312606125103409, guid: dd14de929a0506b4a920d72f0ebe6c99, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.4699993
