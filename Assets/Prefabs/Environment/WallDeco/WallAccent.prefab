@@ -59,7 +59,7 @@ MonoBehaviour:
       m_SwapUV: 0
       m_Fill: 1
       m_Scale: {x: 1, y: 1}
-      m_Offset: {x: 0, y: 0}
+      m_Offset: {x: -378.35733, y: 6.714813}
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
@@ -92,8 +92,8 @@ MonoBehaviour:
       m_FlipV: 0
       m_SwapUV: 0
       m_Fill: 1
-      m_Scale: {x: 1, y: 1}
-      m_Offset: {x: 0, y: 0}
+      m_Scale: {x: 0.3, y: 0.3}
+      m_Offset: {x: 0.0000009536743, y: -0.15}
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
@@ -188,18 +188,18 @@ MonoBehaviour:
   - {x: -13, y: -0.5, z: 0.25}
   - {x: 13, y: -0.5, z: 0.25}
   m_Textures0:
-  - {x: 26, y: 0}
-  - {x: 0, y: 0}
-  - {x: 26, y: 1}
-  - {x: 0, y: 1}
+  - {x: 404.35733, y: -6.714813}
+  - {x: 378.35733, y: -6.714813}
+  - {x: 404.35733, y: -5.714813}
+  - {x: 378.35733, y: -5.714813}
   - {x: 0.5, y: 0}
   - {x: 0, y: 0}
   - {x: 0.5, y: 1}
   - {x: 0, y: 1}
-  - {x: 26, y: 0}
-  - {x: 0, y: 0}
-  - {x: 26, y: 1}
-  - {x: 0, y: 1}
+  - {x: 7.799999, y: 0.85}
+  - {x: -0.0000009536743, y: 0.85}
+  - {x: 7.799999, y: 1.15}
+  - {x: -0.0000009536743, y: 1.15}
   - {x: 0.5, y: 0}
   - {x: 0, y: 0}
   - {x: 0.5, y: 1}
@@ -248,7 +248,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 811
+  m_VersionIndex: 901
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -268,7 +268,7 @@ MonoBehaviour:
   m_Shape:
     rid: 8980239527953826077
   m_ShapeRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_UnmodifiedMeshVersion: 727
+  m_UnmodifiedMeshVersion: 825
   m_Size: {x: 26, y: 1, z: 0.5}
   m_LocalCenter: {x: 0, y: 0, z: 0}
   references:
