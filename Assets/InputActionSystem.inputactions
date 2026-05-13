@@ -1,0 +1,35 @@
+{
+    "version": 1,
+    "name": "InputActionSystem",
+    "maps": [
+        {
+            "name": "XRI LeftHand Interaction",
+            "id": "7a194363-1f07-46fb-9334-db0b4db60f15",
+            "actions": [
+                {
+                    "name": "Settings",
+                    "type": "Button",
+                    "id": "b80ff15f-762a-412f-8834-44a3e1d1a3a4",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "3a7aa255-af12-4a99-824a-f77bad0d3def",
+                    "path": "<XRController>{LeftHand}/{MenuButton}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Settings",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
