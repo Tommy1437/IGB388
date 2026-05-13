@@ -4,59 +4,102 @@ using UnityEngine.InputSystem;
 public class LeftHandOrbCollector : MonoBehaviour
 {
     [Header("References")]
-    public Transform leftHandAimPoint;
-    public Transform leftHandHoldPoint;
-    public Transform mouthPoint;
-    public Collider mouthTrigger;
-    public PlayerHealth playerHealth;
-    public InputActionProperty collectAction;
+    public Transform leftHandAimPoint;          // The point used for aiming at Blood Orbs
+    public Transform leftHandHoldPoint;         // The point where the Blood Orb moves after being collected
+    public Transform mouthPoint;                // The player's mouth position
+    public Collider mouthTrigger;               // Trigger area used to detect when the orb reaches the mouth
+    public PlayerBloodHealth playerHealth;      // Player health system
+    public BloodMana bloodMana;                 // Player blood mana system
+    public InputActionProperty collectAction;   // Left hand trigger input
+
+    [Header("Ray")]
+    public WandRayAim leftHandRayAim;           // Left hand aiming ray
+    public bool showRayOnlyWhenTargetingOrb = true;
 
     [Header("Detection")]
-    public float maxSelectDistance = 8f;
-    public LayerMask orbLayerMask = ~0;
+    public float maxSelectDistance = 8f;        // Maximum distance for detecting Blood Orbs
+    public LayerMask orbLayerMask = ~0;         // Layer mask used for Blood Orb detection
 
-   
+    [Header("Consume Settings")]
+    public float consumeDistance = 0.05f;       // Distance required to consume the orb near the mouth
+    public float heldOrbReadyDistance = 0.08f;  // Distance required before the orb is considered held in hand
 
     [Header("UI")]
-    public GameObject healTextPrefab;
+    public GameObject healTextPrefab;           // Floating text prefab used to show healing feedback
+    public GameObject manaTextPrefab;           // Optional floating text prefab used to show mana feedback
+    public Transform healTextPoint;             // Position where healing text appears
+    public Transform manaTextPoint;             // Position where mana text appears
 
-    private BloodOrb currentTargetOrb;
-    private BloodOrb heldOrb;
+    [Header("Effects")]
+    public GameObject crushManaEffectPrefab;    // Particle effect played when orb is crushed for mana
+    public Transform crushEffectPoint;          // Position where the crush effect appears
+
+    private BloodOrb currentTargetOrb;          // The Blood Orb currently aimed at by the left hand
+    private BloodOrb heldOrb;                   // The Blood Orb currently moving to or held by the left hand
     private bool collectPressedLastFrame = false;
 
     void OnEnable()
     {
+        // Enable input action when this script becomes active
         if (collectAction.action != null)
+        {
             collectAction.action.Enable();
+        }
+
+        // Hide the ray at the start
+        if (leftHandRayAim != null)
+        {
+            leftHandRayAim.SetRayVisible(false);
+        }
     }
 
     void OnDisable()
     {
+        // Disable input action when this script becomes inactive
         if (collectAction.action != null)
+        {
             collectAction.action.Disable();
+        }
+
+        // Hide the ray when disabled
+        if (leftHandRayAim != null)
+        {
+            leftHandRayAim.SetRayVisible(false);
+        }
     }
 
     void Update()
     {
         UpdateSelection();
-        HandleCollectInput();
-        HandleConsume();
+        HandleCollectOrCrushInput();
+        HandleMouthConsume();
     }
 
     void UpdateSelection()
     {
+        // If the player is already holding an orb, do not select another orb
         if (heldOrb != null)
         {
             ClearCurrentTarget();
+            SetLeftHandRay(false);
+            return;
+        }
+
+        // Stop if the aim point is missing
+        if (leftHandAimPoint == null)
+        {
+            SetLeftHandRay(false);
             return;
         }
 
         Ray ray = new Ray(leftHandAimPoint.position, leftHandAimPoint.forward);
 
+        // Raycast from the left hand aim point
         if (Physics.Raycast(ray, out RaycastHit hit, maxSelectDistance, orbLayerMask))
         {
             BloodOrb orb = hit.collider.GetComponent<BloodOrb>();
 
+            // If the ray hits a Blood Orb, highlight it and show the ray
             if (orb != null)
             {
                 if (currentTargetOrb != orb)
@@ -65,63 +108,229 @@ public class LeftHandOrbCollector : MonoBehaviour
                     currentTargetOrb = orb;
                     currentTargetOrb.SetHighlight(true);
                 }
+
+                SetLeftHandRay(true);
                 return;
             }
         }
 
+        // If no Blood Orb is aimed at, clear highlight and hide ray
         ClearCurrentTarget();
+        SetLeftHandRay(false);
     }
 
-    void HandleCollectInput()
+    void HandleCollectOrCrushInput()
     {
-        if (collectAction.action == null) return;
+        if (collectAction.action == null)
+        {
+            return;
+        }
 
         float value = collectAction.action.ReadValue<float>();
         bool pressed = value > 0.5f;
 
+        // Only trigger once per button press
         if (pressed && !collectPressedLastFrame)
         {
-            if (currentTargetOrb != null && heldOrb == null)
+            // If the player is already holding an orb, pressing trigger crushes it for mana
+            if (heldOrb != null)
             {
-                heldOrb = currentTargetOrb;
-                heldOrb.SetHighlight(false);
-                heldOrb.MoveToHand(leftHandHoldPoint);
-                currentTargetOrb = null;
+                if (IsHeldOrbReady())
+                {
+                    CrushHeldOrbForMana();
+                }
+            }
+            // If the player is aiming at an orb, pressing trigger pulls it to the hand
+            else if (currentTargetOrb != null)
+            {
+                CollectTargetOrb();
             }
         }
 
         collectPressedLastFrame = pressed;
     }
 
-    void HandleConsume()
+    void CollectTargetOrb()
     {
-        if (heldOrb == null || mouthTrigger == null) return;
+        if (currentTargetOrb == null || leftHandHoldPoint == null)
+        {
+            return;
+        }
 
-        Collider orbCollider = heldOrb.GetComponent<Collider>();
-        if (orbCollider == null) return;
+        heldOrb = currentTargetOrb;
 
+        // Remove highlight after collection
+        heldOrb.SetHighlight(false);
+
+        // Move the orb to the left hand
+        heldOrb.MoveToHand(leftHandHoldPoint);
+
+        currentTargetOrb = null;
+
+        // Hide ray after collecting the orb
+        SetLeftHandRay(false);
+    }
+
+    void HandleMouthConsume()
+    {
+        // Stop if there is no held orb or no mouth trigger
+        if (heldOrb == null || mouthTrigger == null)
+        {
+            return;
+        }
+
+        // Check whether the held orb is close enough to the mouth trigger
         Vector3 closestPoint = mouthTrigger.ClosestPoint(heldOrb.transform.position);
-
         float distance = Vector3.Distance(heldOrb.transform.position, closestPoint);
 
-        if (distance <= 0.01f)
+        if (distance <= consumeDistance)
         {
-            int healAmount = heldOrb.healAmount;
+            ConsumeHeldOrbForHealth();
+        }
+    }
 
-            if (playerHealth != null)
-            {
-                playerHealth.Heal(healAmount);
-            }
+    void ConsumeHeldOrbForHealth()
+    {
+        if (heldOrb == null)
+        {
+            return;
+        }
 
-            
+        int healAmount = heldOrb.healAmount;
 
-            Destroy(heldOrb.gameObject);
-            heldOrb = null;
+        // Restore health only
+        if (playerHealth != null)
+        {
+            playerHealth.healHealth(healAmount);
+        }
+
+        // Spawn healing feedback text
+        SpawnFloatingText(
+            healTextPrefab,
+            healTextPoint,
+            "+" + healAmount + " HP"
+        );
+
+        Destroy(heldOrb.gameObject);
+        heldOrb = null;
+    }
+
+    void CrushHeldOrbForMana()
+    {
+        if (heldOrb == null)
+        {
+            return;
+        }
+
+        int manaAmount = heldOrb.manaRestoreAmount;
+
+        // Restore blood mana only
+        if (bloodMana != null)
+        {
+            bloodMana.RestoreMana(manaAmount);
+        }
+
+        // Spawn mana feedback text
+        SpawnFloatingText(
+            manaTextPrefab != null ? manaTextPrefab : healTextPrefab,
+            manaTextPoint != null ? manaTextPoint : healTextPoint,
+            "+" + manaAmount + " Mana"
+        );
+
+        // Spawn crush particle effect
+        SpawnCrushEffect();
+
+        Destroy(heldOrb.gameObject);
+        heldOrb = null;
+    }
+
+    bool IsHeldOrbReady()
+    {
+        if (heldOrb == null || leftHandHoldPoint == null)
+        {
+            return false;
+        }
+
+        float distance = Vector3.Distance(
+            heldOrb.transform.position,
+            leftHandHoldPoint.position
+        );
+
+        return distance <= heldOrbReadyDistance;
+    }
+
+    void SpawnFloatingText(GameObject prefab, Transform spawnPoint, string message)
+    {
+        if (prefab == null || spawnPoint == null)
+        {
+            return;
+        }
+
+        GameObject textObj = Instantiate(
+            prefab,
+            spawnPoint.position,
+            Quaternion.identity
+        );
+
+        FloatingHealText floatingText = textObj.GetComponent<FloatingHealText>();
+
+        if (floatingText != null)
+        {
+            floatingText.SetText(message);
+        }
+    }
+
+    void SpawnCrushEffect()
+    {
+        if (crushManaEffectPrefab == null)
+        {
+            return;
+        }
+
+        Vector3 spawnPosition;
+
+        if (crushEffectPoint != null)
+        {
+            spawnPosition = crushEffectPoint.position;
+        }
+        else if (leftHandHoldPoint != null)
+        {
+            spawnPosition = leftHandHoldPoint.position;
+        }
+        else
+        {
+            spawnPosition = heldOrb.transform.position;
+        }
+
+        GameObject effect = Instantiate(
+            crushManaEffectPrefab,
+            spawnPosition,
+            Quaternion.identity
+        );
+
+        Destroy(effect, 3f);
+    }
+
+    void SetLeftHandRay(bool visible)
+    {
+        if (leftHandRayAim == null)
+        {
+            return;
+        }
+
+        if (showRayOnlyWhenTargetingOrb)
+        {
+            leftHandRayAim.SetRayVisible(visible);
+        }
+        else
+        {
+            leftHandRayAim.SetRayVisible(true);
         }
     }
 
     void ClearCurrentTarget()
     {
+        // Remove highlight from the currently selected orb
         if (currentTargetOrb != null)
         {
             currentTargetOrb.SetHighlight(false);
