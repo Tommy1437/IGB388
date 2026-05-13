@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &5769850385710420067
+--- !u!1 &7026554436784288474
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,11 +8,11 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3257341397901533513}
-  - component: {fileID: 237848181905187115}
-  - component: {fileID: 5071615160850242738}
-  - component: {fileID: 2944752912737306149}
-  - component: {fileID: 6508143826802562784}
+  - component: {fileID: 7890515252599137363}
+  - component: {fileID: 9093051261904212684}
+  - component: {fileID: 9129231774824985559}
+  - component: {fileID: 4967007361129988355}
+  - component: {fileID: 2196430102932629977}
   m_Layer: 0
   m_Name: Ritual Pentagram
   m_TagString: Untagged
@@ -20,13 +20,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3257341397901533513
+--- !u!4 &7890515252599137363
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5769850385710420067}
+  m_GameObject: {fileID: 7026554436784288474}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -0.29, y: 1.543, z: 7.412}
@@ -35,13 +35,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
---- !u!114 &237848181905187115
+--- !u!114 &9093051261904212684
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5769850385710420067}
+  m_GameObject: {fileID: 7026554436784288474}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: caddd2fd71470274d8d225ae6bd9e248, type: 3}
@@ -57,13 +57,13 @@ MonoBehaviour:
   handTransform: {fileID: 0}
   handDetectionRadius: 0.3
   handManaRate: 10
---- !u!114 &5071615160850242738
+--- !u!114 &9129231774824985559
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5769850385710420067}
+  m_GameObject: {fileID: 7026554436784288474}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 29efe997af0a491419afd2e16766fadd, type: 3}
@@ -108,13 +108,13 @@ MonoBehaviour:
   onRitualReset:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &2944752912737306149
+--- !u!114 &4967007361129988355
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5769850385710420067}
+  m_GameObject: {fileID: 7026554436784288474}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7ab3e11003d441541864dad9b155fa4e, type: 3}
@@ -130,13 +130,13 @@ MonoBehaviour:
   spawnCornerNodes: 1
   nodeRadius: 0.015
   nodeMaterial: {fileID: 0}
---- !u!135 &6508143826802562784
+--- !u!135 &2196430102932629977
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5769850385710420067}
+  m_GameObject: {fileID: 7026554436784288474}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2

@@ -5,53 +5,72 @@ using UnityEngine.InputSystem;
 public class WandGestureCaster : MonoBehaviour
 {
     // =========================
-    // REFERENCES (Assigned in Inspector)
+    // REFERENCES
     // =========================
     [Header("References")]
-    public Transform drawPoint;                 // Tip of the wand (used for drawing and casting position)
-    public Transform drawingPlaneReference;     // Reference plane for converting 3D points to 2D space
-    public LineRenderer lineRenderer;           // Renders the gesture line
-    public SpellCaster spellCaster;             // Handles spell execution
-    public SpellDisplayUI spellUI;              // Displays recognized gesture in UI
-    public GameObject aimRayObject;             // Visual aiming ray (activated when spell is ready)
+    public Transform drawPoint;                 // The wand tip used for drawing and spell casting
+    public Transform drawingPlaneReference;     // Reference plane used to convert 3D points into 2D gesture data
+    public LineRenderer lineRenderer;           // Line renderer used to draw the spell symbol
+    public SpellCaster spellCaster;             // Script responsible for spawning spells
+    public SpellDisplayUI spellUI;              // UI text that shows the recognized spell name
+    public WandRayAim wandRayAim;               // Aiming ray shown only when spell is ready to cast
 
     // =========================
-    // INPUT SETTINGS (XR Controller)
+    // INPUT
     // =========================
     [Header("Input")]
-    public InputActionProperty drawAction;      // Trigger input (used for drawing gesture)
-    public InputActionProperty castAction;      // Grip input (used for casting spell)
+    public InputActionProperty drawAction;      // Trigger input used for drawing symbols
+    public InputActionProperty castAction;      // Grip input used for casting the stored spell
 
     // =========================
     // DRAWING SETTINGS
     // =========================
     [Header("Drawing Settings")]
-    public float minPointDistance = 0.01f;      // Minimum distance between points to reduce noise
-    public int maxPoints = 200;                 // Maximum number of points allowed in a gesture
-    public float clearDelay = 0.5f;             // Delay before clearing the line after drawing
+    public float minPointDistance = 0.01f;      // Minimum distance between drawing points
+    public int maxPoints = 200;                 // Maximum amount of points stored in one gesture
+    public float clearDelay = 0.5f;             // Delay before clearing the drawn line
 
     // =========================
-    // INTERNAL STATE VARIABLES
+    // SPELL READY PARTICLE EFFECTS
     // =========================
-    private List<Vector3> worldPoints = new List<Vector3>(); // Stores drawn points in world space
-    private bool isDrawing = false;                          // Whether the user is currently drawing
-    private bool castButtonHeld = false;                     // Prevents repeated casting
+    [Header("Spell Ready Effect Point")]
+    public Transform spellEffectPoint;          // Position where the ready effect appears on the weapon
 
-    private GestureType lastRecognizedGesture = GestureType.None; // Last detected gesture
-    private bool hasStoredGesture = false;                        // Whether a valid gesture is stored
+    [Header("Spell Ready Effect Prefabs")]
+    public GameObject bloodBallReadyEffect;     // Circle gesture effect
+    public GameObject bloodWaveReadyEffect;     // W gesture effect
+    public GameObject sanguineSpikeReadyEffect; // Vertical line gesture effect
+    public GameObject bloodSlashesReadyEffect;  // Horizontal line gesture effect
+    public GameObject pulsingBloodReadyEffect;  // Upside-down U gesture effect
 
-    public WandRayAim wandRayAim;
+    // =========================
+    // INTERNAL STATE
+    // =========================
+    private List<Vector3> worldPoints = new List<Vector3>();
+
+    private bool isDrawing = false;             // True while the player is drawing
+    private bool castButtonHeld = false;        // Prevents repeated casting while holding the button
+    private bool drawingLocked = false;         // Locks drawing after a valid spell is recognized
+
+    private GestureType lastRecognizedGesture = GestureType.None;
+    private bool hasStoredGesture = false;
+
+    private GameObject activeReadyEffect;       // Current particle effect attached to the weapon
+
     // =========================
     // ENABLE INPUT
     // =========================
     private void OnEnable()
     {
-        if (drawAction.action != null) drawAction.action.Enable();
-        if (castAction.action != null) castAction.action.Enable();
+        if (drawAction.action != null)
+            drawAction.action.Enable();
 
-        // Disable aiming ray at start to avoid distraction
-        if (aimRayObject != null)
-            aimRayObject.SetActive(false);
+        if (castAction.action != null)
+            castAction.action.Enable();
+
+        // Hide ray when the game starts
+        if (wandRayAim != null)
+            wandRayAim.SetRayVisible(false);
     }
 
     // =========================
@@ -59,8 +78,16 @@ public class WandGestureCaster : MonoBehaviour
     // =========================
     private void OnDisable()
     {
-        if (drawAction.action != null) drawAction.action.Disable();
-        if (castAction.action != null) castAction.action.Disable();
+        if (drawAction.action != null)
+            drawAction.action.Disable();
+
+        if (castAction.action != null)
+            castAction.action.Disable();
+
+        if (wandRayAim != null)
+            wandRayAim.SetRayVisible(false);
+
+        ClearReadyEffect();
     }
 
     // =========================
@@ -68,16 +95,22 @@ public class WandGestureCaster : MonoBehaviour
     // =========================
     private void Update()
     {
-        HandleDrawing();   // Handle gesture drawing
-        HandleCasting();   // Handle spell casting
+        HandleDrawing();
+        HandleCasting();
     }
 
     // =========================
-    // HANDLE DRAWING INPUT
+    // HANDLE DRAWING
     // =========================
-    void HandleDrawing()
+    private void HandleDrawing()
     {
-        if (drawAction.action == null || drawPoint == null) return;
+        // If drawing is locked, the player cannot draw a new symbol
+        // until the stored spell has been cast.
+        if (drawingLocked)
+            return;
+
+        if (drawAction.action == null || drawPoint == null)
+            return;
 
         float drawValue = drawAction.action.ReadValue<float>();
 
@@ -86,12 +119,12 @@ public class WandGestureCaster : MonoBehaviour
         {
             StartDrawing();
         }
-        // Continue drawing while holding trigger
+        // Continue drawing while trigger is held
         else if (drawValue > 0.5f && isDrawing)
         {
             UpdateDrawing();
         }
-        // Stop drawing when trigger is released
+        // Stop drawing and recognize when trigger is released
         else if (drawValue <= 0.5f && isDrawing)
         {
             StopDrawingAndRecognize();
@@ -99,9 +132,9 @@ public class WandGestureCaster : MonoBehaviour
     }
 
     // =========================
-    // HANDLE CASTING INPUT
+    // HANDLE CASTING
     // =========================
-    void HandleCasting()
+    private void HandleCasting()
     {
         if (castAction.action == null || spellCaster == null || drawPoint == null)
             return;
@@ -109,6 +142,7 @@ public class WandGestureCaster : MonoBehaviour
         float castValue = castAction.action.ReadValue<float>();
         bool pressed = castValue > 0.5f;
 
+        // When player presses cast button, show aiming ray if a spell is ready
         if (pressed && !castButtonHeld)
         {
             castButtonHeld = true;
@@ -120,6 +154,7 @@ public class WandGestureCaster : MonoBehaviour
             }
         }
 
+        // When player releases cast button, cast the stored spell
         if (!pressed && castButtonHeld)
         {
             castButtonHeld = false;
@@ -132,11 +167,10 @@ public class WandGestureCaster : MonoBehaviour
                     drawPoint.forward
                 );
 
-                if (spellUI != null)
-                    spellUI.Clear();
+                Debug.Log("Cast Spell: " + lastRecognizedGesture);
 
-                hasStoredGesture = false;
-                lastRecognizedGesture = GestureType.None;
+                // After casting, clear stored spell and unlock drawing
+                ClearStoredSpell();
             }
 
             if (wandRayAim != null)
@@ -147,26 +181,28 @@ public class WandGestureCaster : MonoBehaviour
     // =========================
     // START DRAWING
     // =========================
-    void StartDrawing()
+    private void StartDrawing()
     {
         isDrawing = true;
 
         worldPoints.Clear();
-        lineRenderer.positionCount = 0;
+
+        if (lineRenderer != null)
+            lineRenderer.positionCount = 0;
 
         hasStoredGesture = false;
         lastRecognizedGesture = GestureType.None;
 
-        // Clear UI display
+        // Clear UI when starting a new drawing
         if (spellUI != null)
             spellUI.Clear();
 
-        // Hide aim ray while drawing (improves focus)
-        if (aimRayObject != null)
-            aimRayObject.SetActive(false);
-
+        // Hide ray while drawing to keep the screen clean
         if (wandRayAim != null)
             wandRayAim.SetRayVisible(false);
+
+        // Clear old spell-ready effect
+        ClearReadyEffect();
 
         AddPoint(drawPoint.position);
 
@@ -176,11 +212,10 @@ public class WandGestureCaster : MonoBehaviour
     // =========================
     // UPDATE DRAWING
     // =========================
-    void UpdateDrawing()
+    private void UpdateDrawing()
     {
         Vector3 currentPos = drawPoint.position;
 
-        // Add point only if far enough from last point
         if (worldPoints.Count == 0 ||
             Vector3.Distance(worldPoints[worldPoints.Count - 1], currentPos) >= minPointDistance)
         {
@@ -189,29 +224,26 @@ public class WandGestureCaster : MonoBehaviour
     }
 
     // =========================
-    // STOP DRAWING AND RECOGNIZE GESTURE
+    // STOP DRAWING AND RECOGNIZE
     // =========================
-    void StopDrawingAndRecognize()
+    private void StopDrawingAndRecognize()
     {
         isDrawing = false;
 
-        // Ignore very short gestures
+        // If too few points were drawn, ignore the gesture
         if (worldPoints.Count < 5)
         {
             lastRecognizedGesture = GestureType.None;
             hasStoredGesture = false;
+            drawingLocked = false;
 
             if (spellUI != null)
                 spellUI.ShowGesture(GestureType.None);
-
-            if (aimRayObject != null)
-                aimRayObject.SetActive(false);
 
             Invoke(nameof(ClearLine), clearDelay);
             return;
         }
 
-        // Convert to 2D for gesture recognition
         List<Vector2> points2D = ConvertTo2D(worldPoints);
 
         GestureType gesture = GestureRecognizer.Recognize(points2D);
@@ -219,15 +251,23 @@ public class WandGestureCaster : MonoBehaviour
         lastRecognizedGesture = gesture;
         hasStoredGesture = gesture != GestureType.None;
 
-        // Update UI with recognized gesture
         if (spellUI != null)
             spellUI.ShowGesture(gesture);
 
-        // Only show aim ray when a valid gesture exists
-        if (aimRayObject != null)
-            //aimRayObject.SetActive(hasStoredGesture);
+        Debug.Log("Recognized Gesture: " + gesture);
 
-        Debug.Log("Stored Gesture: " + gesture);
+        // If the gesture is valid, lock the drawing system
+        // and spawn the correct weapon particle effect.
+        if (hasStoredGesture)
+        {
+            drawingLocked = true;
+            SpawnReadyEffect(gesture);
+        }
+        else
+        {
+            drawingLocked = false;
+            ClearReadyEffect();
+        }
 
         Invoke(nameof(ClearLine), clearDelay);
     }
@@ -235,9 +275,13 @@ public class WandGestureCaster : MonoBehaviour
     // =========================
     // ADD POINT TO LINE
     // =========================
-    void AddPoint(Vector3 point)
+    private void AddPoint(Vector3 point)
     {
-        if (worldPoints.Count >= maxPoints) return;
+        if (lineRenderer == null)
+            return;
+
+        if (worldPoints.Count >= maxPoints)
+            return;
 
         worldPoints.Add(point);
 
@@ -248,18 +292,23 @@ public class WandGestureCaster : MonoBehaviour
     // =========================
     // CLEAR DRAWN LINE
     // =========================
-    void ClearLine()
+    private void ClearLine()
     {
         worldPoints.Clear();
-        lineRenderer.positionCount = 0;
+
+        if (lineRenderer != null)
+            lineRenderer.positionCount = 0;
     }
 
     // =========================
-    // CONVERT 3D POINTS TO 2D SPACE
+    // CONVERT 3D POINTS TO 2D
     // =========================
-    List<Vector2> ConvertTo2D(List<Vector3> points)
+    private List<Vector2> ConvertTo2D(List<Vector3> points)
     {
         List<Vector2> result = new List<Vector2>();
+
+        if (drawingPlaneReference == null)
+            return result;
 
         foreach (Vector3 worldPoint in points)
         {
@@ -268,5 +317,86 @@ public class WandGestureCaster : MonoBehaviour
         }
 
         return result;
+    }
+
+    // =========================
+    // SPAWN READY PARTICLE EFFECT
+    // =========================
+    private void SpawnReadyEffect(GestureType gesture)
+    {
+        ClearReadyEffect();
+
+        GameObject prefab = GetReadyEffectPrefab(gesture);
+
+        if (prefab == null)
+            return;
+
+        Transform spawnPoint = spellEffectPoint != null ? spellEffectPoint : drawPoint;
+
+        if (spawnPoint == null)
+            return;
+
+        activeReadyEffect = Instantiate(
+            prefab,
+            spawnPoint.position,
+            spawnPoint.rotation,
+            spawnPoint
+        );
+
+        Debug.Log("Spawn Ready Effect: " + gesture);
+    }
+
+    // =========================
+    // GET EFFECT PREFAB BY GESTURE
+    // =========================
+    private GameObject GetReadyEffectPrefab(GestureType gesture)
+    {
+        switch (gesture)
+        {
+            case GestureType.Circle:
+                return bloodBallReadyEffect;
+
+            case GestureType.WShape:
+                return bloodWaveReadyEffect;
+
+            case GestureType.VerticalLine:
+                return sanguineSpikeReadyEffect;
+
+            case GestureType.HorizontalLine:
+                return bloodSlashesReadyEffect;
+
+            case GestureType.UpsideDownU:
+                return pulsingBloodReadyEffect;
+
+            default:
+                return null;
+        }
+    }
+
+    // =========================
+    // CLEAR READY EFFECT
+    // =========================
+    private void ClearReadyEffect()
+    {
+        if (activeReadyEffect != null)
+        {
+            Destroy(activeReadyEffect);
+            activeReadyEffect = null;
+        }
+    }
+
+    // =========================
+    // CLEAR STORED SPELL
+    // =========================
+    private void ClearStoredSpell()
+    {
+        hasStoredGesture = false;
+        lastRecognizedGesture = GestureType.None;
+        drawingLocked = false;
+
+        ClearReadyEffect();
+
+        if (spellUI != null)
+            spellUI.Clear();
     }
 }
