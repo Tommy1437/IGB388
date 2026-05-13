@@ -2934,15 +2934,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09e8dffb73ebdb549933d27b67509575, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WandRayAim
-  rayOrigin: {fileID: 0}
+  wandTip: {fileID: 857917574452012005}
   lineRenderer: {fileID: 853547173680484052, guid: 09d9d1f606d0cc943b60871855ef523b, type: 3}
-  hitPointVisual: {fileID: 0}
   maxDistance: 10
   hitLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  rayColor: {r: 1, g: 0, b: 0, a: 0.35}
-  rayWidth: 0.01
 --- !u!4 &8801330036263248470 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2579252210724839106, guid: cf906781cafb0c4418b4f0cae9e984f6, type: 3}
@@ -3023,10 +3020,6 @@ PrefabInstance:
     - target: {fileID: 2449787133337329437, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_IsActive
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2449787133337329438, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
-      propertyPath: m_Parameters.widthMultiplier
-      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 2449787133337329439, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       propertyPath: m_LineWidth
@@ -3264,7 +3257,6 @@ MonoBehaviour:
   mouthPoint: {fileID: 4116353936980920778}
   mouthTrigger: {fileID: 8950474639491643162}
   playerHealth: {fileID: 0}
-  bloodMana: {fileID: 0}
   collectAction:
     m_UseReference: 0
     m_Action:
@@ -3289,10 +3281,7 @@ MonoBehaviour:
   orbLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  consumeDistance: 0.05
   healTextPrefab: {fileID: 0}
-  healTextPoint: {fileID: 0}
-  leftHandRayAim: {fileID: 0}
 --- !u!114 &1960396644719240086
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3310,7 +3299,6 @@ MonoBehaviour:
   mouthPoint: {fileID: 4116353936980920778}
   mouthTrigger: {fileID: 8950474639491643162}
   playerHealth: {fileID: 0}
-  bloodMana: {fileID: 0}
   collectAction:
     m_UseReference: 0
     m_Action:
@@ -3335,10 +3323,7 @@ MonoBehaviour:
   orbLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  consumeDistance: 0.05
   healTextPrefab: {fileID: 0}
-  healTextPoint: {fileID: 0}
-  leftHandRayAim: {fileID: 0}
 --- !u!4 &6642690788573711414 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 202364688, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
