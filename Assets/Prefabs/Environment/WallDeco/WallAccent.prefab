@@ -58,8 +58,8 @@ MonoBehaviour:
       m_FlipV: 0
       m_SwapUV: 0
       m_Fill: 1
-      m_Scale: {x: 1, y: 1}
-      m_Offset: {x: -378.35733, y: 6.714813}
+      m_Scale: {x: 0.3, y: 0.3}
+      m_Offset: {x: 0, y: -0.15}
       m_Rotation: 0
       m_Anchor: 0
     m_Material: {fileID: 0}
@@ -188,10 +188,10 @@ MonoBehaviour:
   - {x: -13, y: -0.5, z: 0.25}
   - {x: 13, y: -0.5, z: 0.25}
   m_Textures0:
-  - {x: 404.35733, y: -6.714813}
-  - {x: 378.35733, y: -6.714813}
-  - {x: 404.35733, y: -5.714813}
-  - {x: 378.35733, y: -5.714813}
+  - {x: 7.8, y: 0.85}
+  - {x: 0, y: 0.85}
+  - {x: 7.8, y: 1.15}
+  - {x: 0, y: 1.15}
   - {x: 0.5, y: 0}
   - {x: 0, y: 0}
   - {x: 0.5, y: 1}
@@ -248,7 +248,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 901
+  m_VersionIndex: 915
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -315,7 +315,7 @@ MeshRenderer:
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
+  m_SelectedEditorRenderState: 2
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
