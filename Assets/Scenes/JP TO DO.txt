@@ -1,0 +1,38 @@
+TO DO 
+
+
+Tutorials
+- let player drop sword - cant ("I cant do this" or "I don't want to do this" drop to continue idk)
+- REDUCE RUMBLE!!!
+- MAKE SFX IN SPACE - player can tell where it  comes from
+- remove text make into diagetic or action
+- TEST rays, is it possible to change to be invisible or not (look down)
+- Enable spell UI to show spell - REMOVE other spells or make tutorials for other spells
+
+still need to add tutorials for:
+- grab orb and eat to heal
+- how to CAST the spell 
+
+- cursed blood tutorial (damages player) - crush it to discard it safetly
+
+STILL WAITING ON
+- basic attack
+- other spells
+- enemies
+- Enemy attack and dodge
+- Ritual completion
+
+
+
+mistress mechanic
+- laugh -taunt
+- appear nearby and laugh - player must stab or hit with spell or else she will deal damage?
+
+ideas
+- tower defense type stuff
+- LOW SCOPE, REUSE OTHER MECHANICS IF POSSIBLE
+
+
+-environmental mechanics 
+- shoot lever to drop chandelier damaging enemies?
+- shoot ___ to drop oil, slowing enemies or create fire

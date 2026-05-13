@@ -111,7 +111,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 2
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &2149332935408233931
 MonoBehaviour:
@@ -126,9 +126,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BloodOrb
   healAmount: 20
+  manaRestoreAmount: 20
   orbRenderer: {fileID: 6221353597850480596}
   normalMaterial: {fileID: 2100000, guid: fd16499e2599fc84394e0c4f3c490d3d, type: 2}
   highlightMaterial: {fileID: 2100000, guid: b4088e31ff2b8bb4e985dec5d60828e1, type: 2}
   moveSpeed: 6
-  isSelected: 0
-  isMovingToHand: 0
