@@ -2443,11 +2443,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &409253892 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4626226765988938673, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
-  m_PrefabInstance: {fileID: 2422133806679913839}
-  m_PrefabAsset: {fileID: 0}
 --- !u!43 &452169164
 Mesh:
   m_ObjectHideFlags: 0
@@ -11233,11 +11228,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &1786096367 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 774492798397376948, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
-  m_PrefabInstance: {fileID: 2422133806679913839}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1810079754
 GameObject:
   m_ObjectHideFlags: 0
@@ -14436,7 +14426,7 @@ PrefabInstance:
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodWavePrefab
       value: 
-      objectReference: {fileID: 7666611877484744202, guid: ecbf6d1d3a7091b4bbdbc934b3c89fb9, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodSlashesCost
       value: 1
@@ -14452,15 +14442,15 @@ PrefabInstance:
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodSlashesPrefab
       value: 
-      objectReference: {fileID: 409253892}
+      objectReference: {fileID: 0}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: pulsingBloodPrefab
       value: 
-      objectReference: {fileID: 7601446227866951603, guid: a172555ee9192d6409ef25cb3f65ae3b, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: sanguineSpikePrefab
       value: 
-      objectReference: {fileID: 1786096367}
+      objectReference: {fileID: 0}
     - target: {fileID: 5279652030798308789, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: wandRayAim
       value: 
@@ -14477,6 +14467,10 @@ PrefabInstance:
       propertyPath: bloodBallReadyEffect
       value: 
       objectReference: {fileID: 7317416170367842076, guid: 5ee9ee0f50c1d184a91184bc8bd9521c, type: 3}
+    - target: {fileID: 5279652030798308789, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: bloodWaveReadyEffect
+      value: 
+      objectReference: {fileID: 7317416170367842076, guid: 241d1d2e072e16d44ad68cb07a454de7, type: 3}
     - target: {fileID: 5474391985210307848, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.07846
