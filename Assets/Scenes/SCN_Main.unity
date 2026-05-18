@@ -24274,6 +24274,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 692896517}
+    - target: {fileID: 3342357422218113071, guid: abc94ec07ec3a9943bb9a7914e26dda3, type: 3}
+      propertyPath: m_Intensity
+      value: 300
+      objectReference: {fileID: 0}
     - target: {fileID: 3446750261919378571, guid: abc94ec07ec3a9943bb9a7914e26dda3, type: 3}
       propertyPath: m_Mesh
       value: 
