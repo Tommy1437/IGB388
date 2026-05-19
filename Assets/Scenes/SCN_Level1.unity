@@ -6842,6 +6842,67 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1001 &1059623592
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6376418324675334494, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.11547
+      objectReference: {fileID: 0}
+    - target: {fileID: 6376418324675334494, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.483
+      objectReference: {fileID: 0}
+    - target: {fileID: 6376418324675334494, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.51441
+      objectReference: {fileID: 0}
+    - target: {fileID: 6376418324675334494, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6376418324675334494, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6376418324675334494, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6376418324675334494, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6376418324675334494, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6376418324675334494, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6376418324675334494, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7987464724685493370, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_Name
+      value: FX_SwordT_Line
+      objectReference: {fileID: 0}
+    - target: {fileID: 7987464724685493370, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d4fd88de3e5a0db42a6612cee30a17a9, type: 3}
 --- !u!1 &1061783230
 GameObject:
   m_ObjectHideFlags: 0
@@ -14767,11 +14828,11 @@ PrefabInstance:
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodBallPrefab
       value: 
-      objectReference: {fileID: 4862777658642177734, guid: f1623110b02ec684bbaeedb53ed3e4ae, type: 3}
+      objectReference: {fileID: 8491383568682137266, guid: dcb1ae62338bf6d4f9ad65b2c3a4a279, type: 3}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodWavePrefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2428399808613932292, guid: a61d4136549c4b647881e6334b3c3d27, type: 3}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodSlashesCost
       value: 1
@@ -14787,7 +14848,7 @@ PrefabInstance:
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodSlashesPrefab
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 8447214122985224816, guid: 63ca655ebb3f4304ba1d35e9fcde358c, type: 3}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: pulsingBloodPrefab
       value: 
@@ -14795,6 +14856,30 @@ PrefabInstance:
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: sanguineSpikePrefab
       value: 
+      objectReference: {fileID: 4225493455465124977, guid: 5312b13e9a82faa4092bee8958f644d5, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: bloodWaveRotationOffset.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: bloodWaveRotationOffset.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: bloodSlashesRotationOffset.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: bloodSlashesRotationOffset.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: bloodSlashesRotationOffset.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: sanguineSpikeRotationOffset.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5279652030798308789, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: wandRayAim
@@ -14815,11 +14900,11 @@ PrefabInstance:
     - target: {fileID: 5279652030798308789, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodWaveReadyEffect
       value: 
-      objectReference: {fileID: 6888569473508135898, guid: 1d9b2ea1faa865841b8b5cf6c25e25d8, type: 3}
+      objectReference: {fileID: 4473924555544934221, guid: 05e84fa58126d0a4581d67c804659a2a, type: 3}
     - target: {fileID: 5279652030798308789, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodSlashesReadyEffect
       value: 
-      objectReference: {fileID: 4473924555544934221, guid: 05e84fa58126d0a4581d67c804659a2a, type: 3}
+      objectReference: {fileID: 6888569473508135898, guid: 1d9b2ea1faa865841b8b5cf6c25e25d8, type: 3}
     - target: {fileID: 5279652030798308789, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: pulsingBloodReadyEffect
       value: 
@@ -15367,3 +15452,4 @@ SceneRoots:
   - {fileID: 1951623686}
   - {fileID: 1473971197}
   - {fileID: 1538591504}
+  - {fileID: 1059623592}
