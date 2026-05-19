@@ -3327,6 +3327,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5393356357646227215, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_Color.b
+      value: 0.18431373
+      objectReference: {fileID: 0}
+    - target: {fileID: 5393356357646227215, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_Color.g
+      value: 0.23921569
+      objectReference: {fileID: 0}
+    - target: {fileID: 5393356357646227215, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_Color.r
+      value: 0.28235295
+      objectReference: {fileID: 0}
     - target: {fileID: 5826720996635199410, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
       propertyPath: m_fontAsset
       value: 
@@ -15525,6 +15537,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 537423950733811193, guid: ba9242a1b951a9542969391094e44e12, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 3.182
+      objectReference: {fileID: 0}
+    - target: {fileID: 537423950733811193, guid: ba9242a1b951a9542969391094e44e12, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 2.709
+      objectReference: {fileID: 0}
     - target: {fileID: 784204191112509520, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_Name
       value: 'BloodMana '
@@ -15595,7 +15615,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.294
+      value: 0.38
       objectReference: {fileID: 0}
     - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
