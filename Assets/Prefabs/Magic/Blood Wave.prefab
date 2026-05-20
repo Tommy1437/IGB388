@@ -19421,9 +19421,9 @@ GameObject:
   - component: {fileID: 3700790139682641122}
   - component: {fileID: 8487544045977059003}
   - component: {fileID: 3319095931232528205}
-  - component: {fileID: 4611409920501572033}
+  - component: {fileID: -7797348190498681866}
   m_Layer: 0
-  m_Name: 'Blood Wave '
+  m_Name: Blood Wave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24298,11 +24298,11 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &4611409920501572033
+--- !u!114 &-7797348190498681866
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -24311,12 +24311,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 2428399808613932292}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 266f821294fcd6a4a9fd53369b61ff6e, type: 3}
+  m_Script: {fileID: 11500000, guid: ea8db6c5819e4f24594d403a28a9eb37, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectileSpell
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalSpellProjectile
+  spellName: 'Blood Wave '
+  effectType: 0
+  damageAmount: 0
   speed: 12
   lifetime: 3
-  bloodImpactEffect: {fileID: 0}
+  aoeRadius: 2
+  knockbackForce: 5
+  homingTarget: {fileID: 0}
+  homingTurnSpeed: 8
+  beamDuration: 4
+  beamRange: 8
+  beamTickRate: 0.5
+  beamLine: {fileID: 0}
+  enemyLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  hitEffectPrefab: {fileID: 0}
 --- !u!1 &2963176847615134596
 GameObject:
   m_ObjectHideFlags: 0

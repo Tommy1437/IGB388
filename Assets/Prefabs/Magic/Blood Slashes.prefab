@@ -4847,7 +4847,7 @@ GameObject:
   - component: {fileID: 4357320563590230729}
   - component: {fileID: 9010263967389308673}
   - component: {fileID: 8810210300278364333}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: smallstar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9695,7 +9695,7 @@ GameObject:
   - component: {fileID: 6015344214294280578}
   - component: {fileID: 3939603466003395500}
   - component: {fileID: 4514225577138885697}
-  m_Layer: 1
+  m_Layer: 0
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19367,7 +19367,7 @@ GameObject:
   - component: {fileID: 5079950306099833769}
   - component: {fileID: 6461930981589202569}
   - component: {fileID: 769275508465929184}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24273,7 +24273,7 @@ GameObject:
   - component: {fileID: 1024471687917905287}
   - component: {fileID: 3951595775799353309}
   - component: {fileID: 4849388844908224005}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: glow_up
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29109,7 +29109,7 @@ GameObject:
   - component: {fileID: 3637633266543351707}
   - component: {fileID: 6530843561259585685}
   - component: {fileID: 1285212147023952141}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: shock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33957,7 +33957,7 @@ GameObject:
   - component: {fileID: 7737788003122235840}
   - component: {fileID: 1371514082797430303}
   - component: {fileID: 6316251412678027596}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: ring
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38805,7 +38805,7 @@ GameObject:
   - component: {fileID: 3729881364007200387}
   - component: {fileID: 7496739563633610740}
   - component: {fileID: 5551893658665563458}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: Star
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43663,7 +43663,7 @@ GameObject:
   - component: {fileID: 8920286410461429918}
   - component: {fileID: 8428807123861940423}
   - component: {fileID: 4661893390007185262}
-  m_Layer: 1
+  m_Layer: 0
   m_Name: Glow_R
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48501,8 +48501,8 @@ GameObject:
   - component: {fileID: 713410450666841882}
   - component: {fileID: 7140306680026966869}
   - component: {fileID: 819788011148051892}
-  - component: {fileID: 6243127957086619838}
-  m_Layer: 5
+  - component: {fileID: -2541192137363537563}
+  m_Layer: 0
   m_Name: Blood Slashes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53347,7 +53347,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.35, y: 1.03, z: 0.16}
+  m_Size: {x: 0.35, y: 0.61, z: 0.16}
   m_Center: {x: -1.12, y: 0, z: 0}
 --- !u!54 &819788011148051892
 Rigidbody:
@@ -53372,11 +53372,11 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &6243127957086619838
+--- !u!114 &-2541192137363537563
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -53385,12 +53385,26 @@ MonoBehaviour:
   m_GameObject: {fileID: 8447214122985224816}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 266f821294fcd6a4a9fd53369b61ff6e, type: 3}
+  m_Script: {fileID: 11500000, guid: ea8db6c5819e4f24594d403a28a9eb37, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectileSpell
-  speed: 12
-  lifetime: 3
-  bloodImpactEffect: {fileID: 4557523189600554052, guid: 835f8728c7612f447b978bd0c5a62941, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalSpellProjectile
+  spellName: Blood Slashes
+  effectType: 3
+  damageAmount: 45
+  speed: 14
+  lifetime: 4
+  aoeRadius: 0
+  knockbackForce: 0
+  homingTarget: {fileID: 0}
+  homingTurnSpeed: 8
+  beamDuration: 4
+  beamRange: 8
+  beamTickRate: 0.5
+  beamLine: {fileID: 0}
+  enemyLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  hitEffectPrefab: {fileID: 0}
 --- !u!1 &8828510500994111777
 GameObject:
   m_ObjectHideFlags: 0
@@ -53402,7 +53416,7 @@ GameObject:
   - component: {fileID: 1251752571608354196}
   - component: {fileID: 2517249570214253064}
   - component: {fileID: 4820000138308253747}
-  m_Layer: 5
+  m_Layer: 0
   m_Name: glow_down
   m_TagString: Untagged
   m_Icon: {fileID: 0}
