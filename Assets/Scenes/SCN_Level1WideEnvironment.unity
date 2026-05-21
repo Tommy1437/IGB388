@@ -28935,6 +28935,37 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
+--- !u!1 &1963330149
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1963330150}
+  m_Layer: 0
+  m_Name: Projectile Spawn Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1963330150
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1963330149}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2422133806679913842}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1967100965
 Mesh:
   m_ObjectHideFlags: 0
@@ -31877,11 +31908,77 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6642690788573711414, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2043811105}
+    - targetCorrespondingSourceObject: {fileID: 6642690787038710999, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1963330150}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5474391985210307851, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1127579485}
+    - targetCorrespondingSourceObject: {fileID: 6642690787038710998, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2422133806679913843}
   m_SourcePrefab: {fileID: 100100000, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+--- !u!1 &2422133806679913840 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6642690787038710998, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+  m_PrefabInstance: {fileID: 2422133806679913839}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2422133806679913841 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5279652030798308789, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+  m_PrefabInstance: {fileID: 2422133806679913839}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 004ea627320dff04a8a0d4bbf496d729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WandGestureCaster
+--- !u!4 &2422133806679913842 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6642690787038710999, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+  m_PrefabInstance: {fileID: 2422133806679913839}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2422133806679913843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2422133806679913840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22aa91153b002b44497e09d25de35f8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
+  projectilePrefab: {fileID: 4862777658642177734, guid: f1623110b02ec684bbaeedb53ed3e4ae, type: 3}
+  gestureCaster: {fileID: 2422133806679913841}
+  spawnPoint: {fileID: 1963330150}
+  gripAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Grip
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 979c9906-4ce8-4f6f-b5be-c24a6edbb979
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 83edae23-9586-49d7-b7a9-efad8cb80ada
+        m_Path: <XRController>{RightHand}/{Grip}
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Grip
+        m_Flags: 0
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  projectileSpeed: 15
+  fireCooldown: 0.3
+  hapticAmplitude: 0.4
+  hapticDuration: 0.08
 --- !u!1001 &5420194740731193217
 PrefabInstance:
   m_ObjectHideFlags: 0

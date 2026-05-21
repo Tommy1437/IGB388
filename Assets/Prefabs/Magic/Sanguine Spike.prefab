@@ -14404,8 +14404,8 @@ GameObject:
   - component: {fileID: 8510736069088127218}
   - component: {fileID: 8195165529389021133}
   - component: {fileID: 6447435623172905872}
-  - component: {fileID: -8984365203992521375}
   - component: {fileID: 3804380566966293250}
+  - component: {fileID: 8367953575019368220}
   m_Layer: 5
   m_Name: Sanguine Spike
   m_TagString: Untagged
@@ -19284,25 +19284,10 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &-8984365203992521375
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4225493455465124977}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 266f821294fcd6a4a9fd53369b61ff6e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ProjectileSpell
-  speed: 12
-  lifetime: 3
-  bloodImpactEffect: {fileID: 0}
 --- !u!135 &3804380566966293250
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -19324,6 +19309,35 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.23
   m_Center: {x: 0, y: 0, z: 0.18}
+--- !u!114 &8367953575019368220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4225493455465124977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8db6c5819e4f24594d403a28a9eb37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UniversalSpellProjectile
+  spellName: Sanguine Spike
+  effectType: 0
+  damageAmount: 0
+  speed: 12
+  lifetime: 3
+  aoeRadius: 2
+  knockbackForce: 5
+  homingTarget: {fileID: 0}
+  homingTurnSpeed: 8
+  beamDuration: 4
+  beamRange: 8
+  beamTickRate: 0.5
+  beamLine: {fileID: 0}
+  enemyLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  hitEffectPrefab: {fileID: 0}
 --- !u!1 &7279225599873552785
 GameObject:
   m_ObjectHideFlags: 0
