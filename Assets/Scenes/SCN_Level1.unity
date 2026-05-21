@@ -857,6 +857,8 @@ MonoBehaviour:
   bloodOrbPrefab: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
   spawnPoint: {fileID: 0}
   orbHealAmount: 1
+  currentHealth: 100
+  destroyOnAnySpellHit: 0
 --- !u!114 &185781444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2609,6 +2611,8 @@ MonoBehaviour:
   bloodOrbPrefab: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
   spawnPoint: {fileID: 0}
   orbHealAmount: 20
+  currentHealth: 100
+  destroyOnAnySpellHit: 0
 --- !u!114 &420983023
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4222,6 +4226,7 @@ GameObject:
   - component: {fileID: 560222170}
   - component: {fileID: 560222173}
   - component: {fileID: 560222172}
+  - component: {fileID: 560222174}
   m_Layer: 6
   m_Name: SlimeSummoner
   m_TagString: Enemy
@@ -4319,6 +4324,23 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &560222174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 560222169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6e7bf63ae826149975500500d156f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
+  bloodOrbPrefab: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
+  spawnPoint: {fileID: 0}
+  orbHealAmount: 20
+  currentHealth: 100
+  destroyOnAnySpellHit: 0
 --- !u!4 &573114689 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4047972025199878, guid: 928a1377c1cd4515b208fef3a396b8ea, type: 3}
@@ -5900,31 +5922,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6caabd3ce12dff443b9978d0a72e3b5d, type: 3}
---- !u!1 &880760624 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1953271650171834, guid: dbf7a0c9d76b77a40af3104feac0641d, type: 3}
-  m_PrefabInstance: {fileID: 1250785792}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &880760625 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4063552230360950, guid: dbf7a0c9d76b77a40af3104feac0641d, type: 3}
   m_PrefabInstance: {fileID: 1250785792}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &880760626
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 880760624}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b6e7bf63ae826149975500500d156f8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
-  bloodOrbPrefab: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
-  spawnPoint: {fileID: 0}
-  orbHealAmount: 1
 --- !u!1 &925402554
 GameObject:
   m_ObjectHideFlags: 0
@@ -9736,10 +9738,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1953271650171834, guid: dbf7a0c9d76b77a40af3104feac0641d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 880760626}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dbf7a0c9d76b77a40af3104feac0641d, type: 3}
 --- !u!1 &1261730620
 GameObject:
@@ -16381,18 +16380,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
-      propertyPath: spellSettings.Array.data[1].pushDuration
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
-      propertyPath: spellSettings.Array.data[1].knockbackForce
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
-      propertyPath: spellSettings.Array.data[3].homingSearchRadius
-      value: 20
-      objectReference: {fileID: 0}
     - target: {fileID: 4758818981813889244, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.07846

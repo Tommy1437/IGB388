@@ -68,7 +68,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fd16499e2599fc84394e0c4f3c490d3d, type: 2}
+  - {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -128,6 +128,6 @@ MonoBehaviour:
   healAmount: 20
   manaRestoreAmount: 20
   orbRenderer: {fileID: 6221353597850480596}
-  normalMaterial: {fileID: 2100000, guid: fd16499e2599fc84394e0c4f3c490d3d, type: 2}
+  normalMaterial: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
   highlightMaterial: {fileID: 2100000, guid: b4088e31ff2b8bb4e985dec5d60828e1, type: 2}
   moveSpeed: 6

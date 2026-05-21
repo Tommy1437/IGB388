@@ -319,20 +319,32 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4782898400002001372, guid: c67e4956018a01346ab9ed68515ec68c, type: 3}
       propertyPath: commonEnemies.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 4782898400002001372, guid: c67e4956018a01346ab9ed68515ec68c, type: 3}
-      propertyPath: uncommonEnemies.Array.size
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4782898400002001372, guid: c67e4956018a01346ab9ed68515ec68c, type: 3}
-      propertyPath: 'commonEnemies.Array.data[2]'
+      propertyPath: uncommonEnemies.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4782898400002001372, guid: c67e4956018a01346ab9ed68515ec68c, type: 3}
+      propertyPath: 'commonEnemies.Array.data[0]'
       value: 
       objectReference: {fileID: 4189201078792279696, guid: d8b0260a1d8b8cd4d8ac0b64c8d187c8, type: 3}
+    - target: {fileID: 4782898400002001372, guid: c67e4956018a01346ab9ed68515ec68c, type: 3}
+      propertyPath: 'commonEnemies.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1983113237626461419, guid: 7416c334908ce2c44b6507e00162ee2c, type: 3}
+    - target: {fileID: 4782898400002001372, guid: c67e4956018a01346ab9ed68515ec68c, type: 3}
+      propertyPath: 'commonEnemies.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1983113237626461419, guid: 7416c334908ce2c44b6507e00162ee2c, type: 3}
     - target: {fileID: 4782898400002001372, guid: c67e4956018a01346ab9ed68515ec68c, type: 3}
       propertyPath: 'commonEnemies.Array.data[3]'
       value: 
       objectReference: {fileID: 1983113237626461419, guid: 7416c334908ce2c44b6507e00162ee2c, type: 3}
+    - target: {fileID: 4782898400002001372, guid: c67e4956018a01346ab9ed68515ec68c, type: 3}
+      propertyPath: 'uncommonEnemies.Array.data[0]'
+      value: 
+      objectReference: {fileID: 5939151762012669852, guid: 376298551336c35478d8662ad5812f44, type: 3}
     - target: {fileID: 4782898400002001372, guid: c67e4956018a01346ab9ed68515ec68c, type: 3}
       propertyPath: 'uncommonEnemies.Array.data[1]'
       value: 
@@ -8536,6 +8548,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1361010964}
+    - target: {fileID: 638435946040172799, guid: 748c145ae4d44224492a1e9b8cb39e86, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 652690535596233006, guid: 748c145ae4d44224492a1e9b8cb39e86, type: 3}
       propertyPath: m_Mesh
       value: 

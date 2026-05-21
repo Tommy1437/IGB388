@@ -4048,7 +4048,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7793493159384794896, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
       propertyPath: spellSettings.Array.data[2].damageAmount
-      value: 75
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 7793493159384794896, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
       propertyPath: spellSettings.Array.data[3].damageAmount
@@ -4068,7 +4068,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7793493159384794896, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
       propertyPath: spellSettings.Array.data[1].knockbackForce
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7793493159384794896, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
       propertyPath: spellSettings.Array.data[0].hitEffectPrefab
@@ -4120,7 +4120,7 @@ PrefabInstance:
       objectReference: {fileID: 2666395867818056942, guid: 68238e34e7a75bb46b94e473787622fa, type: 3}
     - target: {fileID: 7793493159384794896, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
       propertyPath: spellSettings.Array.data[3].homingSearchRadius
-      value: 8
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 7793493159384794896, guid: 16e5b3620808d66458d5a5ed1e32c63a, type: 3}
       propertyPath: spellSettings.Array.data[0].enemyEffectDuration
