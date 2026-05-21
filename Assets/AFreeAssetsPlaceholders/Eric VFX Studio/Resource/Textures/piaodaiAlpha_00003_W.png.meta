@@ -22,7 +22,7 @@ TextureImporter:
     normalMapFilter: 0
     flipGreenChannel: 0
   isReadable: 0
-  streamingMipmaps: 0
+  streamingMipmaps: 1
   streamingMipmapsPriority: 0
   vTOnly: 0
   ignoreMipmapLimit: 0
@@ -127,8 +127,8 @@ TextureImporter:
   assetBundleVariant: 
 AssetOrigin:
   serializedVersion: 1
-  productId: 345212
-  packageName: Free Game VFX Collection(URP)
-  packageVersion: 1.02
-  assetPath: Assets/Eric VFX Studio/Resource/Textures/piaodaiAlpha_00003_W.png
-  uploadId: 845446
+  productId: 343964
+  packageName: Game VFX - Sword Trails
+  packageVersion: 1.01
+  assetPath: Assets/AFreeAssetsPlaceholders/Eric VFX Studio/Resource/Textures/piaodaiAlpha_00003_W.png
+  uploadId: 844690
