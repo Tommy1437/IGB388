@@ -2665,6 +2665,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!224 &413113706 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
+  m_PrefabInstance: {fileID: 9066033094038687739}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &452169164
 Mesh:
   m_ObjectHideFlags: 0
@@ -3382,30 +3387,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 401739597796479237, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 494696346}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
---- !u!1 &494696345 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 401739597796479237, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
-  m_PrefabInstance: {fileID: 494696344}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &494696346
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 494696345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e1657d6e6dce4914897651ad83df7821, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuController
-  menuPanel: {fileID: 494696345}
-  openMenuAction: {fileID: 4314173298143038724, guid: 3df08b5f4f214e841aa361e669958682, type: 3}
 --- !u!1 &503969180
 GameObject:
   m_ObjectHideFlags: 0
@@ -4272,6 +4255,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!4 &538207850 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6642690788573711414, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+  m_PrefabInstance: {fileID: 2422133806679913839}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &641883675
 GameObject:
   m_ObjectHideFlags: 0
@@ -15047,6 +15035,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4930913496582026091, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodMana
       value: 
@@ -15059,6 +15051,10 @@ PrefabInstance:
       propertyPath: bloodWaveCost
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: beamStartPoint
+      value: 
+      objectReference: {fileID: 2422133806679913842}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodBallPrefab
       value: 
@@ -15092,6 +15088,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4225493455465124977, guid: 5312b13e9a82faa4092bee8958f644d5, type: 3}
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: bloodWaveRotationOffset.x
       value: 90
       objectReference: {fileID: 0}
@@ -15114,6 +15114,286 @@ PrefabInstance:
     - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: sanguineSpikeRotationOffset.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].speed
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].speed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[2].speed
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].speed
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].enemyTag
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].lifetime
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].manaCost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].enemyTag
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].lifetime
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].manaCost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[2].enemyTag
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[2].lifetime
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[2].manaCost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].enemyTag
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].lifetime
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].manaCost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].enemyTag
+      value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].lifetime
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].manaCost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].aoeRadius
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].spellName
+      value: Blood-Ball
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].spellName
+      value: Blood Wave
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[2].spellName
+      value: Sanguine Spike
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].spellName
+      value: Blood Slashes
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].beamRange
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].spellName
+      value: Pulsing Blood
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].effectType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].effectType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].effectType
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].effectType
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].gestureType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].spellPrefab
+      value: 
+      objectReference: {fileID: 8491383568682137266, guid: dcb1ae62338bf6d4f9ad65b2c3a4a279, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].gestureType
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].spellPrefab
+      value: 
+      objectReference: {fileID: 2428399808613932292, guid: 3bc1f4b71beaa704381f5ed2aca90164, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[2].gestureType
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[2].spellPrefab
+      value: 
+      objectReference: {fileID: 4225493455465124977, guid: 5312b13e9a82faa4092bee8958f644d5, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].gestureType
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].spellPrefab
+      value: 
+      objectReference: {fileID: 8447214122985224816, guid: 63ca655ebb3f4304ba1d35e9fcde358c, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].gestureType
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].spellPrefab
+      value: 
+      objectReference: {fileID: 343020648775937596, guid: 7e99d7b3fc2f5a94892f931611176709, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].damageAmount
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].damageAmount
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[2].damageAmount
+      value: 75
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].damageAmount
+      value: 45
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].beamDuration
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].beamTickRate
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].damageAmount
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].knockbackForce
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].hitEffectPrefab
+      value: 
+      objectReference: {fileID: 5036327068130737856, guid: 57fbba8dee83fe54ca72f9ca0b7f17ca, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[2].hitEffectPrefab
+      value: 
+      objectReference: {fileID: 5036327068130737856, guid: 57fbba8dee83fe54ca72f9ca0b7f17ca, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].homingTurnSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].rotationOffset.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].rotationOffset.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].rotationOffset.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].rotationOffset.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].enemyEffectPrefab
+      value: 
+      objectReference: {fileID: 7383342777819853757, guid: b5286f8d8352d18458faea9ea06491fd, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].enemyEffectPrefab
+      value: 
+      objectReference: {fileID: 2584662613553974176, guid: 6435baa9744396f458596c8ec6563686, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].enemyEffectPrefab
+      value: 
+      objectReference: {fileID: 3044917387977549867, guid: 8d272f06b3e76c648877a247ca6b75ce, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].homingTargetCount
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].enemyEffectPrefab
+      value: 
+      objectReference: {fileID: 2666395867818056942, guid: 68238e34e7a75bb46b94e473787622fa, type: 3}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].homingSearchRadius
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].enemyEffectDuration
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].enemyEffectDuration
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].enemyEffectDuration
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].enemyEffectDuration
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[0].enemyLayerMask.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[1].enemyLayerMask.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[2].enemyLayerMask.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[3].enemyLayerMask.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 5201668930585288835, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      propertyPath: spellSettings.Array.data[4].enemyLayerMask.m_Bits
+      value: 64
       objectReference: {fileID: 0}
     - target: {fileID: 5279652030798308789, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       propertyPath: wandRayAim
@@ -15252,6 +15532,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6642690786882808916, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2097605262}
+    - targetCorrespondingSourceObject: {fileID: 6642690788573711414, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 413113706}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5474391985210307851, guid: fd936be21f2b69346bb10e52148c0f03, type: 3}
       insertIndex: -1
@@ -15535,7 +15818,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 538207850}
     m_Modifications:
     - target: {fileID: 537423950733811193, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -15582,6 +15865,18 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -15591,15 +15886,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -14.25
+      value: -0.159
       objectReference: {fileID: 0}
     - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.7071068
       objectReference: {fileID: 0}
     - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_LocalRotation.y
@@ -15611,15 +15906,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0.27
+      value: -0.293
       objectReference: {fileID: 0}
     - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.38
+      value: 1.069
       objectReference: {fileID: 0}
     - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -15656,7 +15951,6 @@ SceneRoots:
   - {fileID: 2092139010}
   - {fileID: 1125715151}
   - {fileID: 756192408}
-  - {fileID: 9066033094038687739}
   - {fileID: 2422133806679913839}
   - {fileID: 1454570637}
   - {fileID: 1249617921}
