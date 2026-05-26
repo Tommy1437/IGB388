@@ -1,18 +1,19 @@
 using UnityEngine;
 
-public enum waveLevel
+public enum WaveLevel
 {
-    Paused,
     Common,
     Uncommon,
     Rare,
-    Legendary
+    Legendary,
+    Paused
 }
 
 public class WaveWatcher : MonoBehaviour
 {
     [Header("Settings")]
     [SerializeField] private float _volume = 1.0f; // this should be replaced with SFXManager when its done
+    [SerializeField] private bool showCommonOnStart = false;
 
     [Header("MUST BE ASSIGNED")]
     [SerializeField] private AudioClip difficultyIncreaseSFX;
@@ -20,11 +21,12 @@ public class WaveWatcher : MonoBehaviour
     [Header("Auto assign")]
     [SerializeField] private WaveHandlerScript waveHandler;
     [SerializeField] private AudioSource audioSource;
+    private WaveFeedback waveFeedback;
 
-    [SerializeField] private waveLevel currentWaveLevel;
+    [SerializeField] private WaveLevel currentWaveLevel;
 
     //For pausing
-    private waveLevel holdWaveLevel;
+    private WaveLevel holdWaveLevel;
 
     void Awake()
     {
@@ -36,20 +38,39 @@ public class WaveWatcher : MonoBehaviour
         }
         if (audioSource == null)
             audioSource = gameObject.GetComponent<AudioSource>();
+
+        if (waveFeedback == null)
+            waveFeedback = gameObject.GetComponent<WaveFeedback>();
     }
 
-    public void nextWaveLevel()
+    private void Start()
     {
-        //stop here if paused or legendary
-        if (currentWaveLevel == waveLevel.Legendary || currentWaveLevel == waveLevel.Paused)
-            return;
+        // show the starting difficulty to players
+        if (showCommonOnStart == true)
+            waveFeedback.activateWaveFeedback(WaveLevel.Common);
+    }
+
+    public void GoToWaveLevel(WaveLevel waveLevel)
+    {
+        currentWaveLevel = waveLevel;
+        Debug.Log("waveLevel entered = " + waveLevel);
+
+        ////stop here if paused
+        //if (currentWaveLevel == WaveLevel.Paused)
+        //    return;
 
         // insert SFX here
         audioSource.PlayOneShot(difficultyIncreaseSFX, _volume);
 
-        currentWaveLevel++;
+        //show difficulty increase feedback
+        waveFeedback.activateWaveFeedback(waveLevel);
+
+        ////stop here if legendary
+        //if (currentWaveLevel == WaveLevel.Legendary)
+        //    return;
+
     }
-    public waveLevel getCurrentWaveLevel()
+    public WaveLevel getCurrentWaveLevel()
     {
         return currentWaveLevel;
     }
@@ -58,7 +79,7 @@ public class WaveWatcher : MonoBehaviour
     {
         holdWaveLevel = currentWaveLevel;
 
-        currentWaveLevel = waveLevel.Paused;
+        currentWaveLevel = WaveLevel.Paused;
     }
 
     public void resumeWave()

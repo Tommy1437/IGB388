@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2048022355998492438}
   - component: {fileID: 4661323328514853753}
   - component: {fileID: 2811766483644048569}
+  - component: {fileID: 6698614357051729377}
   - component: {fileID: 4820337493335413012}
   m_Layer: 0
   m_Name: WaveHandleObject
@@ -65,6 +66,7 @@ MonoBehaviour:
   uncommonSpawnTime: {x: 5, y: 10}
   rareSpawnTime: {x: 5, y: 10}
   legendarySpawnTime: {x: 5, y: 10}
+  waveWatcher: {fileID: 0}
 --- !u!114 &2811766483644048569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78,10 +80,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveWatcher
   _volume: 1
+  showCommonOnStart: 1
   difficultyIncreaseSFX: {fileID: 8300000, guid: 14adc5cea11eee64582d1c5e5e680a74, type: 3}
   waveHandler: {fileID: 0}
   audioSource: {fileID: 0}
   currentWaveLevel: 0
+--- !u!114 &6698614357051729377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1887281488375141919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a46eb8db75054e24f9a761e53aa5c015, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveFeedback
+  deactiveDelay: 3
+  feedbackText:
+  - I
+  - II
+  - III
+  - IV
+  waveFeedbackObject: {fileID: 0}
 --- !u!82 &4820337493335413012
 AudioSource:
   m_ObjectHideFlags: 0

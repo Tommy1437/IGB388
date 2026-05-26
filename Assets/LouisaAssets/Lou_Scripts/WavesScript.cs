@@ -46,12 +46,23 @@ public class WaveHandlerScript : MonoBehaviour
     private float nextRareSpawn;
     private float nextLegendarySpawn;
 
+    [Header("WaveWatcher")]
+    [SerializeField] private WaveWatcher waveWatcher;
+    private bool hasCalledUncommon = false;
+    private bool hasCalledRare = false;
+    private bool hasCalledLegendary = false;
+
+
     void Start()
     {
         nextCommonSpawn = GetSpawnTime(commonSpawnTime, 0);
         nextUncommonSpawn = GetSpawnTime(uncommonSpawnTime, 1);
         nextRareSpawn = GetSpawnTime(rareSpawnTime, 2);
         nextLegendarySpawn = GetSpawnTime(legendarySpawnTime, 3);
+
+        //auto assign
+        if (waveWatcher == null)
+            waveWatcher = gameObject.GetComponent<WaveWatcher>();
     }
 
     void Update()
@@ -61,13 +72,38 @@ public class WaveHandlerScript : MonoBehaviour
         HandleCommonSpawning();
 
         if (gameTimer >= uncommonStartsAfterMinutes * 60f)
+        {
+            // Save current wave level once
+            if (!hasCalledUncommon)
+            {
+                waveWatcher.GoToWaveLevel(WaveLevel.Uncommon);
+                hasCalledUncommon = true;
+            }
+
             HandleUncommonSpawning();
+        }
 
         if (gameTimer >= rareStartsAfterMinutes * 60f)
+        {
+            if (!hasCalledRare)
+            {
+                waveWatcher.GoToWaveLevel(WaveLevel.Rare);
+                hasCalledRare = true;
+            }
+
             HandleRareSpawning();
+        }
 
         if (gameTimer >= legendaryStartsAfterMinutes * 60f)
+        {
+            if (!hasCalledLegendary)
+            {
+                waveWatcher.GoToWaveLevel(WaveLevel.Legendary);
+                hasCalledLegendary = true;
+            }
+
             HandleLegendarySpawning();
+        }
     }
 
     void HandleCommonSpawning()
