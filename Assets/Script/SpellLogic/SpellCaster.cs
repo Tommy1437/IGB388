@@ -44,9 +44,15 @@ public class SpellSetting
     public float beamTickRate = 0.5f;
 
     [Header("Visual")]
-    public GameObject hitEffectPrefab;        // World impact effect, such as Blood-Ball explosion
-    public GameObject enemyEffectPrefab;      // Effect attached to enemies when hit
+    public GameObject hitEffectPrefab;        // World impact effect, such as Blood-Ball explosion.
+    public GameObject enemyEffectPrefab;      // Effect attached to enemies when hit.
     public float enemyEffectDuration = 2f;
+
+    [Header("Audio")]
+    public AudioClip castSound;               // Sound played when this spell is cast.
+    public AudioClip hitSound;                // Sound played when this spell hits an enemy.
+    public float castVolume = 1f;
+    public float hitVolume = 1f;
 
     [Header("Spawn / Rotation")]
     public Vector3 spawnOffset = new Vector3(0f, 0f, 0.15f);
@@ -62,10 +68,15 @@ public class SpellCaster : MonoBehaviour
     [Header("Blood Mana")]
     public BloodMana bloodMana;
 
+    [Header("Audio")]
+    public AudioSource audioSource;
+    // Add an AudioSource to SpellManager and drag it here.
+    // This is used for spell casting sounds.
+
     [Header("Beam Origin")]
     public Transform beamStartPoint;
     // Drag WandTip here.
-    // Pulsing Blood will start from this point and follow the wand.
+    // Pulsing Blood starts from this point and follows the wand.
 
     [Header("Spell Settings")]
     public List<SpellSetting> spellSettings = new List<SpellSetting>();
@@ -87,26 +98,28 @@ public class SpellCaster : MonoBehaviour
             return;
         }
 
-        // Blood Slashes needs special logic because it searches for nearby enemies.
+        // Play the casting sound once when the spell is released.
+        PlayCastSound(setting, position);
+
+        // Blood Slashes searches for nearby enemies before spawning.
         if (setting.effectType == SpellEffectType.HomingSlashes)
         {
             CastBloodSlashes(setting, position, direction);
             return;
         }
 
-        // Pulsing Blood needs special logic because it must start from WandTip
-        // and follow the player's hand.
+        // Pulsing Blood must be attached to WandTip.
         if (setting.effectType == SpellEffectType.Beam)
         {
-            CastPulsingBlood(setting, position, direction);
+            CastPulsingBlood(setting);
             return;
         }
 
-        // Other spells use normal projectile spawning.
+        // Normal projectile spell.
         SpawnConfiguredSpell(setting, position, direction, null, null);
     }
 
-    // Find the spell setting that matches the recognized gesture.
+    // Find the SpellSetting that matches the recognized gesture.
     SpellSetting GetSpellSetting(GestureType gesture)
     {
         foreach (SpellSetting setting in spellSettings)
@@ -120,7 +133,7 @@ public class SpellCaster : MonoBehaviour
         return null;
     }
 
-    // Spend blood mana if a mana system is assigned.
+    // Spend blood mana if a mana system exists.
     bool SpendMana(int cost)
     {
         if (bloodMana == null)
@@ -164,12 +177,10 @@ public class SpellCaster : MonoBehaviour
     }
 
     // Pulsing Blood:
-    // Spawns the beam from beamStartPoint, usually WandTip.
-    void CastPulsingBlood(SpellSetting setting, Vector3 position, Vector3 direction)
+    // Spawns the beam from WandTip and parents it to WandTip.
+    void CastPulsingBlood(SpellSetting setting)
     {
-        Transform origin = beamStartPoint;
-
-        if (origin == null)
+        if (beamStartPoint == null)
         {
             Debug.LogWarning("Beam Start Point is missing. Assign WandTip to SpellCaster.");
             return;
@@ -177,15 +188,15 @@ public class SpellCaster : MonoBehaviour
 
         SpawnConfiguredSpell(
             setting,
-            origin.position,
-            origin.forward,
+            beamStartPoint.position,
+            beamStartPoint.forward,
             null,
-            origin
+            beamStartPoint
         );
     }
 
     // General spell spawning function.
-    // Works for normal projectiles, homing slashes, AOE spells, knockback waves, and beam spells.
+    // Works for normal projectiles, homing slashes, AOE spells, knockback waves, and beams.
     void SpawnConfiguredSpell(
         SpellSetting setting,
         Vector3 position,
@@ -200,22 +211,18 @@ public class SpellCaster : MonoBehaviour
             return;
         }
 
-        // Spawn position for normal projectiles.
         Vector3 spawnPos =
             position +
             direction.normalized * setting.spawnOffset.z +
             Vector3.up * setting.spawnOffset.y +
             Vector3.right * setting.spawnOffset.x;
 
-        // Rotation offset is declared once here.
-        // This avoids duplicate variable declaration errors.
         Quaternion offsetRotation = Quaternion.Euler(setting.rotationOffset);
 
         GameObject obj;
 
         // Beam spell:
-        // It is parented to WandTip, so it moves with the player's hand.
-        // Rotation Offset works because we set localRotation to offsetRotation.
+        // Parent it to WandTip so it moves with the player's hand.
         if (setting.effectType == SpellEffectType.Beam && beamOrigin != null)
         {
             obj = Instantiate(
@@ -225,16 +232,14 @@ public class SpellCaster : MonoBehaviour
                 beamOrigin
             );
 
-            // Keep the beam exactly at WandTip.
+            // Keep the beam exactly at the WandTip.
             obj.transform.localPosition = Vector3.zero;
 
-            // Apply beam direction offset locally.
+            // Allow Rotation Offset to control the beam direction.
             obj.transform.localRotation = offsetRotation;
         }
         else
         {
-            // Normal projectile:
-            // Face the cast direction, then apply custom rotation offset.
             Quaternion baseRotation = Quaternion.LookRotation(direction);
             Quaternion finalRotation = baseRotation * offsetRotation;
 
@@ -262,7 +267,7 @@ public class SpellCaster : MonoBehaviour
     }
 
     // Finds closest enemies by tag.
-    // This is mainly used by Blood Slashes.
+    // Mainly used by Blood Slashes.
     List<Transform> FindClosestEnemiesByTag(
         Vector3 origin,
         string enemyTag,
@@ -306,5 +311,27 @@ public class SpellCaster : MonoBehaviour
         }
 
         return result;
+    }
+
+    // Plays spell cast sound.
+    void PlayCastSound(SpellSetting setting, Vector3 castPosition)
+    {
+        if (setting == null || setting.castSound == null)
+        {
+            return;
+        }
+
+        if (audioSource != null)
+        {
+            audioSource.PlayOneShot(setting.castSound, setting.castVolume);
+        }
+        else
+        {
+            AudioSource.PlayClipAtPoint(
+                setting.castSound,
+                castPosition,
+                setting.castVolume
+            );
+        }
     }
 }

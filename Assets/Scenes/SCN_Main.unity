@@ -16679,6 +16679,13 @@ MonoBehaviour:
   manaTextPoint: {fileID: 0}
   crushManaEffectPrefab: {fileID: 6361997728236094490, guid: fd25cbdb7c54fa4478d443fd2bea4ef1, type: 3}
   crushEffectPoint: {fileID: 1026768523384133600}
+  audioSource: {fileID: 0}
+  collectOrbSound: {fileID: 8300000, guid: 9d51e4950a7ecc849b1565e266795d5e, type: 3}
+  healSound: {fileID: 8300000, guid: 5e92aa3d80b0ccb42a394c663eac9b15, type: 3}
+  manaRestoreSound: {fileID: 8300000, guid: 33e7b3b746e4e7742baa233272c6798d, type: 3}
+  collectOrbVolume: 0.8
+  healVolume: 1
+  manaRestoreVolume: 1
 --- !u!4 &1125715151
 Transform:
   m_ObjectHideFlags: 0
@@ -34532,6 +34539,86 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[0].hitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: cdfae31f0b58546d3ac1015effc38f01, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[1].hitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 81dbc2b345d4a4d8aa98f60aa04e5145, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[2].hitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 89001e92ca492453599bb2bc49326e85, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[3].hitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 304d546b80cae47fb872be812b98b2c8, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[4].hitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 68a4d3b8869e442398b2fae15bc7c50b, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[0].castSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 076c674d9627d49d7bc9428ecb754613, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[0].hitVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[1].castSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a15c0f3fe74004cf89b51cfd5604f582, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[1].hitVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[2].castSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 2b26cbea232414fcfab41a84fc7a1c55, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[2].hitVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[3].castSound
+      value: 
+      objectReference: {fileID: 8300000, guid: a27ae245f760b4bf191c0234d3b43918, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[3].hitVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[4].castSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5dc0d27bde15c4bb7bafcde9f394bc12, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[4].hitVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[0].castVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[1].castVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[2].castVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[3].castVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[4].castVolume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: spellSettings.Array.data[1].spellPrefab
       value: 
       objectReference: {fileID: 2428399808613932292, guid: 3bc1f4b71beaa704381f5ed2aca90164, type: 3}
@@ -34539,6 +34626,10 @@ PrefabInstance:
       propertyPath: spellSettings.Array.data[1].pushDuration
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[2].hitEffectPrefab
+      value: 
+      objectReference: {fileID: 3219290925068771025, guid: c2e47fa9dcd11aa41a8edc0a180b2812, type: 3}
     - target: {fileID: 4758818981813889244, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.07846
@@ -34595,6 +34686,22 @@ PrefabInstance:
       propertyPath: lineRenderer
       value: 
       objectReference: {fileID: 2030909652}
+    - target: {fileID: 8782922691799594809, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: gestureFailSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 137af7e0b4b27d9439438ec088140ef9, type: 3}
+    - target: {fileID: 8782922691799594809, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: gestureFailVolume
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8782922691799594809, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: gestureSuccessSound
+      value: 
+      objectReference: {fileID: 8300000, guid: f07deffb4540373459e0ddaf08311c8a, type: 3}
+    - target: {fileID: 8782922691799594809, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: gestureSuccessVolume
+      value: 0.5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
