@@ -1783,7 +1783,7 @@ GameObject:
   - component: {fileID: 36016639072554719}
   - component: {fileID: 4813654628438146972}
   m_Layer: 0
-  m_Name: BloodWizardAlt
+  m_Name: NOTINUSE
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

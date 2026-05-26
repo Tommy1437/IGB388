@@ -18,7 +18,7 @@ public class PlayerBloodHealth : MonoBehaviour
     public void takeDamage(int amount)
     {
         currentHealth -= amount;
-        if(currentHealth < 0)
+        if (currentHealth <= 0)
         {
             //deathUI.SetActive(true);
 
