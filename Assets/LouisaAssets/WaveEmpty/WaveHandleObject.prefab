@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &7107604850946427025
+--- !u!1 &1887281488375141919
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,8 +8,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 6171831420810186626}
-  - component: {fileID: 4782898400002001372}
+  - component: {fileID: 2048022355998492438}
+  - component: {fileID: 4661323328514853753}
+  - component: {fileID: 2811766483644048569}
   m_Layer: 0
   m_Name: WaveHandleObject
   m_TagString: Untagged
@@ -17,43 +18,43 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &6171831420810186626
+--- !u!4 &2048022355998492438
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7107604850946427025}
+  m_GameObject: {fileID: 1887281488375141919}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.68, y: -0, z: -40}
+  m_LocalPosition: {x: -7.59092, y: -0, z: 19.50591}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4782898400002001372
+--- !u!114 &4661323328514853753
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7107604850946427025}
+  m_GameObject: {fileID: 1887281488375141919}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fcbf57400db18bf47a1a8cc4d1e9f8bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveHandlerScript
   commonEnemies:
-  - {fileID: 3290933629389947326, guid: 64159d48213739f468b20266e3e56cb3, type: 3}
-  - {fileID: 7884715988444485360, guid: d79920ce56b82254e9bd28f6040c7962, type: 3}
+  - {fileID: 4189201078792279696, guid: d8b0260a1d8b8cd4d8ac0b64c8d187c8, type: 3}
+  - {fileID: 1983113237626461419, guid: 7416c334908ce2c44b6507e00162ee2c, type: 3}
   uncommonEnemies:
-  - {fileID: 1196702711840135317, guid: 5b3bc51797d0b184fa90a99f17bc4228, type: 3}
+  - {fileID: 5939151762012669852, guid: 376298551336c35478d8662ad5812f44, type: 3}
   rareEnemies: []
   legendaryEnemies: []
-  spawnZ: -40
-  minSpawnX: -7
-  maxSpawnX: 7
+  spawnZ: -96
+  minSpawnX: -20
+  maxSpawnX: 20
   spawnY: 0
   uncommonStartsAfterMinutes: 2
   rareStartsAfterMinutes: 4
@@ -63,3 +64,20 @@ MonoBehaviour:
   uncommonSpawnTime: {x: 5, y: 10}
   rareSpawnTime: {x: 5, y: 10}
   legendarySpawnTime: {x: 5, y: 10}
+--- !u!114 &2811766483644048569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1887281488375141919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee838ac262f5c6540963f9c25c761f7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveWatcher
+  _volume: 1
+  audioSource: {fileID: 0}
+  difficultyIncreaseSFX: {fileID: 0}
+  waveHandler: {fileID: 0}
+  currentWaveLevel: 0
