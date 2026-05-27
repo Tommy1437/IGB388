@@ -61,10 +61,10 @@ public class WandGestureCaster : MonoBehaviour
     // BASIC ATTACK INTEGRATION
     // BasicAttack reads these to know whether grip is owned by the spell system.
     //
-    // IsDrawing        — true while trigger is held and gesture is being drawn
-    // HasStoredGesture — true after a valid gesture is recognised, until cast or cleared
-    // DrawingLocked    — true after a valid gesture locks the draw system until cast
-    // JustCastSpell    — true for one frame when a spell is fired on grip release,
+    // IsDrawing        ï¿½ true while trigger is held and gesture is being drawn
+    // HasStoredGesture ï¿½ true after a valid gesture is recognised, until cast or cleared
+    // DrawingLocked    ï¿½ true after a valid gesture locks the draw system until cast
+    // JustCastSpell    ï¿½ true for one frame when a spell is fired on grip release,
     //                    preventing BasicAttack from firing on that same release
     // =========================
     public bool IsDrawing => isDrawing;
@@ -140,7 +140,7 @@ public class WandGestureCaster : MonoBehaviour
     // =========================
     // HANDLE CASTING
     // Spell fires on grip RELEASE (not press).
-    // BasicAttack also fires on grip release — JustCastSpell blocks it
+    // BasicAttack also fires on grip release ï¿½ JustCastSpell blocks it
     // on the same frame a spell is cast.
     // =========================
     private void HandleCasting()
@@ -151,7 +151,7 @@ public class WandGestureCaster : MonoBehaviour
         float castValue = castAction.action.ReadValue<float>();
         bool pressed = castValue > 0.5f;
 
-        // Grip pressed — show aiming ray if spell is ready
+        // Grip pressed ï¿½ show aiming ray if spell is ready
         if (pressed && !castButtonHeld)
         {
             castButtonHeld = true;
@@ -163,13 +163,14 @@ public class WandGestureCaster : MonoBehaviour
             }
         }
 
-        // Grip released — cast the stored spell
+        // Grip released ï¿½ cast the stored spell
         if (!pressed && castButtonHeld)
         {
             castButtonHeld = false;
 
             if (hasStoredGesture && lastRecognizedGesture != GestureType.None)
             {
+                SFXManager.Instance.Play(SFXManager.Instance.spellCastClip);
                 spellCaster.CastSpell(
                     lastRecognizedGesture,
                     drawPoint.position,

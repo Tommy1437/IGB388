@@ -196,6 +196,7 @@ public class LeftHandOrbCollector : MonoBehaviour
             return;
         }
 
+        SFXManager.Instance.Play(SFXManager.Instance.orbCollectClip);
         int healAmount = heldOrb.healAmount;
 
         // Restore health only
@@ -222,6 +223,7 @@ public class LeftHandOrbCollector : MonoBehaviour
             return;
         }
 
+        SFXManager.Instance.Play(SFXManager.Instance.orbCrushClip);
         int manaAmount = heldOrb.manaRestoreAmount;
 
         // Restore blood mana only

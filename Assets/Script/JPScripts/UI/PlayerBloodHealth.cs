@@ -17,6 +17,7 @@ public class PlayerBloodHealth : MonoBehaviour
 
     public void takeDamage(int amount)
     {
+        SFXManager.Instance.Play(SFXManager.Instance.playerDamagedClip);
         currentHealth -= amount;
         if(currentHealth < 0)
         {

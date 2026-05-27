@@ -8,6 +8,7 @@ public class EnemyTarget : MonoBehaviour
 
     public void OnHit()
     {
+        SFXManager.Instance.Play(SFXManager.Instance.spellHitClip);
         Vector3 spawnPos = spawnPoint != null ? spawnPoint.position : transform.position;
 
         if (bloodOrbPrefab != null)
