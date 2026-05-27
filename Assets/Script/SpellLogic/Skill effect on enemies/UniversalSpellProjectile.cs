@@ -43,6 +43,10 @@ public class UniversalSpellProjectile : MonoBehaviour
     public GameObject enemyEffectPrefab;
     public float enemyEffectDuration = 2f;
 
+    [Header("Audio")]
+    public AudioClip hitSound;
+    public float hitVolume = 1f;
+
     private Vector3 moveDirection;
     private float timer;
     private float beamTickTimer;
@@ -52,6 +56,7 @@ public class UniversalSpellProjectile : MonoBehaviour
     private HashSet<Transform> alreadyHitEnemies = new HashSet<Transform>();
     private Dictionary<Transform, GameObject> activeBeamEffects = new Dictionary<Transform, GameObject>();
 
+    // Initialize this projectile using data from SpellCaster.
     public void Initialize(
         SpellSetting setting,
         Vector3 direction,
@@ -89,13 +94,18 @@ public class UniversalSpellProjectile : MonoBehaviour
         enemyEffectPrefab = setting.enemyEffectPrefab;
         enemyEffectDuration = setting.enemyEffectDuration;
 
+        hitSound = setting.hitSound;
+        hitVolume = setting.hitVolume;
+
         moveDirection = direction.normalized;
         timer = effectType == SpellEffectType.Beam ? beamDuration : lifetime;
 
         initialized = true;
 
         if (beamLine == null)
+        {
             beamLine = GetComponent<LineRenderer>();
+        }
 
         if (effectType != SpellEffectType.Beam)
         {
@@ -106,7 +116,9 @@ public class UniversalSpellProjectile : MonoBehaviour
     void Update()
     {
         if (!initialized)
+        {
             return;
+        }
 
         switch (effectType)
         {
@@ -126,18 +138,25 @@ public class UniversalSpellProjectile : MonoBehaviour
         }
     }
 
+    // Normal projectile movement.
     void MoveForward()
     {
         if (hasHit)
+        {
             return;
+        }
 
         transform.position += moveDirection * speed * Time.deltaTime;
     }
 
+    // Blood Slashes movement.
+    // It moves directly toward the target.
     void MoveToTargetStraight()
     {
         if (hasHit)
+        {
             return;
+        }
 
         if (homingTarget != null)
         {
@@ -148,6 +167,8 @@ public class UniversalSpellProjectile : MonoBehaviour
         transform.position += moveDirection * speed * Time.deltaTime;
     }
 
+    // Pulsing Blood beam logic.
+    // The beam follows the wand because the beam object is parented to WandTip.
     void UpdateBeam()
     {
         timer -= Time.deltaTime;
@@ -158,8 +179,6 @@ public class UniversalSpellProjectile : MonoBehaviour
             return;
         }
 
-        // Use this beam object's transform instead of beamOrigin.forward.
-        // This allows Rotation Offset to control the beam direction.
         Vector3 start = transform.position;
         Vector3 direction = transform.forward;
         Vector3 end = start + direction * beamRange;
@@ -169,28 +188,43 @@ public class UniversalSpellProjectile : MonoBehaviour
 
         HashSet<Transform> enemiesHitThisFrame = new HashSet<Transform>();
 
+        beamTickTimer -= Time.deltaTime;
+        bool shouldTickDamage = beamTickTimer <= 0f;
+        bool playedHitSoundThisTick = false;
+
         foreach (RaycastHit hit in hits)
         {
             Transform enemyRoot = GetEnemyRoot(hit.collider);
 
             if (enemyRoot == null)
+            {
                 continue;
+            }
 
             enemiesHitThisFrame.Add(enemyRoot);
 
+            // Create or update the enemy effect while the beam is touching the enemy.
             EnsureBeamEffectOnEnemy(enemyRoot, hit.point);
 
-            beamTickTimer -= Time.deltaTime;
-
-            if (beamTickTimer <= 0f)
+            if (shouldTickDamage)
             {
                 SendSpellHit(hit.collider, hit.point, direction);
+
+                // Avoid playing too many sounds in the same frame.
+                if (!playedHitSoundThisTick)
+                {
+                    PlayHitSound(hit.point);
+                    playedHitSoundThisTick = true;
+                }
             }
         }
 
-        if (beamTickTimer <= 0f)
+        if (shouldTickDamage)
+        {
             beamTickTimer = beamTickRate;
+        }
 
+        // Remove beam effects from enemies that are no longer hit.
         RemoveBeamEffectsNoLongerHit(enemiesHitThisFrame);
 
         if (beamLine != null)
@@ -209,34 +243,49 @@ public class UniversalSpellProjectile : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         if (!initialized || hasHit)
+        {
             return;
+        }
 
         if (effectType == SpellEffectType.Beam)
+        {
             return;
+        }
 
         if (!IsEnemy(other))
+        {
             return;
+        }
 
         Transform enemyRoot = GetEnemyRoot(other);
 
         if (enemyRoot == null)
+        {
             return;
+        }
 
+        // Blood-Ball AOE:
+        // When it hits an enemy, it creates an AOE and affects enemies inside the radius.
         if (effectType == SpellEffectType.AOE)
         {
             hasHit = true;
 
             SpawnWorldEffect(transform.position);
+            PlayHitSound(transform.position);
             ApplyAOE(transform.position);
 
             Destroy(gameObject);
             return;
         }
 
+        // Blood Wave:
+        // It passes through enemies, pushes them, slows them, and plays effects.
         if (effectType == SpellEffectType.KnockbackWave)
         {
             if (alreadyHitEnemies.Contains(enemyRoot))
+            {
                 return;
+            }
 
             alreadyHitEnemies.Add(enemyRoot);
 
@@ -249,10 +298,14 @@ public class UniversalSpellProjectile : MonoBehaviour
                 true
             );
 
-            // Blood Wave passes through enemies, so it is not destroyed here.
+            PlayHitSound(transform.position);
+
+            // Blood Wave is not destroyed here because it should pass through enemies.
             return;
         }
 
+        // Sanguine Spike and Blood Slashes:
+        // Single hit, enemy effect, hit sound, then destroy projectile.
         if (effectType == SpellEffectType.SingleTarget ||
             effectType == SpellEffectType.HomingSlashes)
         {
@@ -268,11 +321,13 @@ public class UniversalSpellProjectile : MonoBehaviour
             );
 
             SpawnWorldEffect(transform.position);
+            PlayHitSound(transform.position);
 
             Destroy(gameObject);
         }
     }
 
+    // Apply Blood-Ball AOE.
     void ApplyAOE(Vector3 center)
     {
         Collider[] hits = Physics.OverlapSphere(
@@ -284,12 +339,16 @@ public class UniversalSpellProjectile : MonoBehaviour
         foreach (Collider hit in hits)
         {
             if (!IsEnemy(hit))
+            {
                 continue;
+            }
 
             Transform enemyRoot = GetEnemyRoot(hit);
 
             if (enemyRoot == null)
+            {
                 continue;
+            }
 
             Vector3 direction = (enemyRoot.position - center).normalized;
 
@@ -304,6 +363,7 @@ public class UniversalSpellProjectile : MonoBehaviour
         }
     }
 
+    // Attach enemy particle effect and optional push / slow effect.
     void AttachTimedEffectAndStatus(
         Transform enemyRoot,
         Vector3 direction,
@@ -315,7 +375,9 @@ public class UniversalSpellProjectile : MonoBehaviour
             enemyRoot.GetComponent<SpellEnemyTemporaryEffect>();
 
         if (effect == null)
+        {
             effect = enemyRoot.gameObject.AddComponent<SpellEnemyTemporaryEffect>();
+        }
 
         effect.PlayEffect(
             enemyEffectPrefab,
@@ -330,15 +392,21 @@ public class UniversalSpellProjectile : MonoBehaviour
         );
     }
 
+    // Beam enemy effect:
+    // If the beam is still touching the enemy, keep the effect on the enemy.
     void EnsureBeamEffectOnEnemy(Transform enemyRoot, Vector3 hitPoint)
     {
         if (enemyEffectPrefab == null)
+        {
             return;
+        }
 
         if (activeBeamEffects.ContainsKey(enemyRoot))
         {
             if (activeBeamEffects[enemyRoot] != null)
+            {
                 activeBeamEffects[enemyRoot].transform.position = hitPoint;
+            }
 
             return;
         }
@@ -353,6 +421,7 @@ public class UniversalSpellProjectile : MonoBehaviour
         activeBeamEffects.Add(enemyRoot, effect);
     }
 
+    // Remove beam effects when the beam is no longer touching enemies.
     void RemoveBeamEffectsNoLongerHit(HashSet<Transform> enemiesHitThisFrame)
     {
         List<Transform> toRemove = new List<Transform>();
@@ -362,7 +431,9 @@ public class UniversalSpellProjectile : MonoBehaviour
             if (!enemiesHitThisFrame.Contains(pair.Key))
             {
                 if (pair.Value != null)
+                {
                     Destroy(pair.Value);
+                }
 
                 toRemove.Add(pair.Key);
             }
@@ -374,6 +445,8 @@ public class UniversalSpellProjectile : MonoBehaviour
         }
     }
 
+    // Send hit data to enemy.
+    // Damage teammate can receive this with OnSpellHit(SpellHitData data).
     void SendSpellHit(Collider other, Vector3 hitPoint, Vector3 hitDirection)
     {
         SpellHitData data = new SpellHitData(
@@ -391,10 +464,13 @@ public class UniversalSpellProjectile : MonoBehaviour
         );
     }
 
+    // Spawn world impact effect, such as explosion or slash impact.
     void SpawnWorldEffect(Vector3 position)
     {
         if (hitEffectPrefab == null)
+        {
             return;
+        }
 
         Instantiate(
             hitEffectPrefab,
@@ -403,26 +479,51 @@ public class UniversalSpellProjectile : MonoBehaviour
         );
     }
 
+    // Play hit sound at hit position.
+    void PlayHitSound(Vector3 position)
+    {
+        if (hitSound == null)
+        {
+            return;
+        }
+
+        AudioSource.PlayClipAtPoint(
+            hitSound,
+            position,
+            hitVolume
+        );
+    }
+
+    // Check whether the collider belongs to an enemy.
     bool IsEnemy(Collider col)
     {
         if (col == null)
+        {
             return false;
+        }
 
         Transform enemyRoot = GetEnemyRoot(col);
 
         if (enemyRoot == null)
+        {
             return false;
+        }
 
         if (!string.IsNullOrEmpty(enemyTag) && enemyRoot.CompareTag(enemyTag))
+        {
             return true;
+        }
 
         return IsInLayerMask(col.gameObject, enemyLayerMask);
     }
 
+    // Find the enemy root by searching parent objects for the enemy tag.
     Transform GetEnemyRoot(Collider col)
     {
         if (col == null)
+        {
             return null;
+        }
 
         if (!string.IsNullOrEmpty(enemyTag))
         {
@@ -431,7 +532,9 @@ public class UniversalSpellProjectile : MonoBehaviour
             while (current != null)
             {
                 if (current.CompareTag(enemyTag))
+                {
                     return current;
+                }
 
                 current = current.parent;
             }
@@ -450,7 +553,9 @@ public class UniversalSpellProjectile : MonoBehaviour
         foreach (var pair in activeBeamEffects)
         {
             if (pair.Value != null)
+            {
                 Destroy(pair.Value);
+            }
         }
 
         activeBeamEffects.Clear();
@@ -469,7 +574,10 @@ public class UniversalSpellProjectile : MonoBehaviour
             Gizmos.color = Color.red;
 
             Transform origin = beamOrigin != null ? beamOrigin : transform;
-            Gizmos.DrawLine(origin.position, origin.position + origin.forward * beamRange);
+            Gizmos.DrawLine(
+                origin.position,
+                origin.position + origin.forward * beamRange
+            );
         }
     }
 }

@@ -34,19 +34,30 @@ public class LeftHandOrbCollector : MonoBehaviour
     public GameObject crushManaEffectPrefab;    // Particle effect played when orb is crushed for mana
     public Transform crushEffectPoint;          // Position where the crush effect appears
 
+    [Header("Audio")]
+    public AudioSource audioSource;             // AudioSource used to play orb interaction sounds
+
+    public AudioClip collectOrbSound;           // Sound played when the orb is pulled to the left hand
+    public AudioClip healSound;                 // Sound played when the orb restores health
+    public AudioClip manaRestoreSound;          // Sound played when the orb is crushed to restore mana
+
+    public float collectOrbVolume = 0.8f;
+    public float healVolume = 1f;
+    public float manaRestoreVolume = 1f;
+
     private BloodOrb currentTargetOrb;          // The Blood Orb currently aimed at by the left hand
     private BloodOrb heldOrb;                   // The Blood Orb currently moving to or held by the left hand
     private bool collectPressedLastFrame = false;
 
     void OnEnable()
     {
-        // Enable input action when this script becomes active
+        // Enable input action when this script becomes active.
         if (collectAction.action != null)
         {
             collectAction.action.Enable();
         }
 
-        // Hide the ray at the start
+        // Hide the ray at the start.
         if (leftHandRayAim != null)
         {
             leftHandRayAim.SetRayVisible(false);
@@ -55,13 +66,13 @@ public class LeftHandOrbCollector : MonoBehaviour
 
     void OnDisable()
     {
-        // Disable input action when this script becomes inactive
+        // Disable input action when this script becomes inactive.
         if (collectAction.action != null)
         {
             collectAction.action.Disable();
         }
 
-        // Hide the ray when disabled
+        // Hide the ray when disabled.
         if (leftHandRayAim != null)
         {
             leftHandRayAim.SetRayVisible(false);
@@ -77,7 +88,7 @@ public class LeftHandOrbCollector : MonoBehaviour
 
     void UpdateSelection()
     {
-        // If the player is already holding an orb, do not select another orb
+        // If the player is already holding an orb, do not select another orb.
         if (heldOrb != null)
         {
             ClearCurrentTarget();
@@ -85,7 +96,7 @@ public class LeftHandOrbCollector : MonoBehaviour
             return;
         }
 
-        // Stop if the aim point is missing
+        // Stop if the aim point is missing.
         if (leftHandAimPoint == null)
         {
             SetLeftHandRay(false);
@@ -94,12 +105,12 @@ public class LeftHandOrbCollector : MonoBehaviour
 
         Ray ray = new Ray(leftHandAimPoint.position, leftHandAimPoint.forward);
 
-        // Raycast from the left hand aim point
+        // Raycast from the left hand aim point.
         if (Physics.Raycast(ray, out RaycastHit hit, maxSelectDistance, orbLayerMask))
         {
             BloodOrb orb = hit.collider.GetComponent<BloodOrb>();
 
-            // If the ray hits a Blood Orb, highlight it and show the ray
+            // If the ray hits a Blood Orb, highlight it and show the ray.
             if (orb != null)
             {
                 if (currentTargetOrb != orb)
@@ -114,7 +125,7 @@ public class LeftHandOrbCollector : MonoBehaviour
             }
         }
 
-        // If no Blood Orb is aimed at, clear highlight and hide ray
+        // If no Blood Orb is aimed at, clear highlight and hide ray.
         ClearCurrentTarget();
         SetLeftHandRay(false);
     }
@@ -129,10 +140,10 @@ public class LeftHandOrbCollector : MonoBehaviour
         float value = collectAction.action.ReadValue<float>();
         bool pressed = value > 0.5f;
 
-        // Only trigger once per button press
+        // Only trigger once per button press.
         if (pressed && !collectPressedLastFrame)
         {
-            // If the player is already holding an orb, pressing trigger crushes it for mana
+            // If the player is already holding an orb, pressing trigger crushes it for mana.
             if (heldOrb != null)
             {
                 if (IsHeldOrbReady())
@@ -140,7 +151,7 @@ public class LeftHandOrbCollector : MonoBehaviour
                     CrushHeldOrbForMana();
                 }
             }
-            // If the player is aiming at an orb, pressing trigger pulls it to the hand
+            // If the player is aiming at an orb, pressing trigger pulls it to the hand.
             else if (currentTargetOrb != null)
             {
                 CollectTargetOrb();
@@ -159,27 +170,34 @@ public class LeftHandOrbCollector : MonoBehaviour
 
         heldOrb = currentTargetOrb;
 
-        // Remove highlight after collection
+        // Remove highlight after collection.
         heldOrb.SetHighlight(false);
 
-        // Move the orb to the left hand
+        // Move the orb to the left hand.
         heldOrb.MoveToHand(leftHandHoldPoint);
+
+        // Play collect sound when the orb starts moving to the hand.
+        PlaySound(
+            collectOrbSound,
+            collectOrbVolume,
+            heldOrb.transform.position
+        );
 
         currentTargetOrb = null;
 
-        // Hide ray after collecting the orb
+        // Hide ray after collecting the orb.
         SetLeftHandRay(false);
     }
 
     void HandleMouthConsume()
     {
-        // Stop if there is no held orb or no mouth trigger
+        // Stop if there is no held orb or no mouth trigger.
         if (heldOrb == null || mouthTrigger == null)
         {
             return;
         }
 
-        // Check whether the held orb is close enough to the mouth trigger
+        // Check whether the held orb is close enough to the mouth trigger.
         Vector3 closestPoint = mouthTrigger.ClosestPoint(heldOrb.transform.position);
         float distance = Vector3.Distance(heldOrb.transform.position, closestPoint);
 
@@ -198,14 +216,22 @@ public class LeftHandOrbCollector : MonoBehaviour
 
         SFXManager.Instance.Play(SFXManager.Instance.orbCollectClip);
         int healAmount = heldOrb.healAmount;
+        Vector3 soundPosition = heldOrb.transform.position;
 
-        // Restore health only
+        // Restore health only.
         if (playerHealth != null)
         {
             playerHealth.healHealth(healAmount);
+
+            // Play health restore sound.
+            PlaySound(
+                healSound,
+                healVolume,
+                soundPosition
+            );
         }
 
-        // Spawn healing feedback text
+        // Spawn healing feedback text.
         SpawnFloatingText(
             healTextPrefab,
             healTextPoint,
@@ -225,21 +251,29 @@ public class LeftHandOrbCollector : MonoBehaviour
 
         SFXManager.Instance.Play(SFXManager.Instance.orbCrushClip);
         int manaAmount = heldOrb.manaRestoreAmount;
+        Vector3 soundPosition = heldOrb.transform.position;
 
-        // Restore blood mana only
+        // Restore blood mana only.
         if (bloodMana != null)
         {
             bloodMana.RestoreMana(manaAmount);
+
+            // Play mana restore / crush sound.
+            PlaySound(
+                manaRestoreSound,
+                manaRestoreVolume,
+                soundPosition
+            );
         }
 
-        // Spawn mana feedback text
+        // Spawn mana feedback text.
         SpawnFloatingText(
             manaTextPrefab != null ? manaTextPrefab : healTextPrefab,
             manaTextPoint != null ? manaTextPoint : healTextPoint,
             "+" + manaAmount + " Mana"
         );
 
-        // Spawn crush particle effect
+        // Spawn crush particle effect.
         SpawnCrushEffect();
 
         Destroy(heldOrb.gameObject);
@@ -332,11 +366,35 @@ public class LeftHandOrbCollector : MonoBehaviour
 
     void ClearCurrentTarget()
     {
-        // Remove highlight from the currently selected orb
+        // Remove highlight from the currently selected orb.
         if (currentTargetOrb != null)
         {
             currentTargetOrb.SetHighlight(false);
             currentTargetOrb = null;
+        }
+    }
+
+    void PlaySound(AudioClip clip, float volume, Vector3 position)
+    {
+        if (clip == null)
+        {
+            return;
+        }
+
+        // If an AudioSource is assigned, play through that AudioSource.
+        // This is good for player-centered UI/interaction sounds.
+        if (audioSource != null)
+        {
+            audioSource.PlayOneShot(clip, volume);
+        }
+        else
+        {
+            // If no AudioSource is assigned, play the sound at the orb position.
+            AudioSource.PlayClipAtPoint(
+                clip,
+                position,
+                volume
+            );
         }
     }
 }

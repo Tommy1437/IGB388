@@ -20,7 +20,7 @@ public class PlayerBloodHealth : MonoBehaviour
         SFXManager.Instance.Play(SFXManager.Instance.playerDamagedClip);
         DamageVignette.Instance.TriggerFlash();
         currentHealth -= amount;
-        if(currentHealth < 0)
+        if (currentHealth <= 0)
         {
             //deathUI.SetActive(true);
 
