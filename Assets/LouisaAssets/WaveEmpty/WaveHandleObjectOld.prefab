@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7107604850946427025
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6171831420810186626}
+  - component: {fileID: 4782898400002001372}
+  m_Layer: 0
+  m_Name: WaveHandleObjectOld
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6171831420810186626
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7107604850946427025}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.68, y: -0, z: -40}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4782898400002001372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7107604850946427025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcbf57400db18bf47a1a8cc4d1e9f8bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveHandlerScript
+  commonEnemies:
+  - {fileID: 3290933629389947326, guid: 64159d48213739f468b20266e3e56cb3, type: 3}
+  - {fileID: 7884715988444485360, guid: d79920ce56b82254e9bd28f6040c7962, type: 3}
+  uncommonEnemies:
+  - {fileID: 1196702711840135317, guid: 5b3bc51797d0b184fa90a99f17bc4228, type: 3}
+  rareEnemies: []
+  legendaryEnemies: []
+  spawnZ: -40
+  minSpawnX: -7
+  maxSpawnX: 7
+  spawnY: 0
+  uncommonStartsAfterMinutes: 2
+  rareStartsAfterMinutes: 4
+  legendaryStartsAfterMinutes: 6
+  spawnDecrease: 0.5
+  commonSpawnTime: {x: 3, y: 6}
+  uncommonSpawnTime: {x: 5, y: 10}
+  rareSpawnTime: {x: 5, y: 10}
+  legendarySpawnTime: {x: 5, y: 10}
