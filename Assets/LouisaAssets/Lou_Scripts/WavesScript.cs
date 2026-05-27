@@ -8,6 +8,8 @@ public class WaveHandlerScript : MonoBehaviour
     public GameObject[] rareEnemies;
     public GameObject[] legendaryEnemies;
 
+
+
     [Header("Spawn Position")]
     public float spawnZ = -40f;
     public float minSpawnX = -7f;
@@ -34,7 +36,7 @@ public class WaveHandlerScript : MonoBehaviour
     [Header("Legendary Spawn Time Range")]
     public Vector2 legendarySpawnTime = new Vector2(5f, 10f);
 
-    private float gameTimer = 0f;
+    public static float gameTimer = 0f;
 
     private float commonTimer = 0f;
     private float uncommonTimer = 0f;
@@ -55,6 +57,7 @@ public class WaveHandlerScript : MonoBehaviour
 
     void Start()
     {
+        gameTimer = 0f;
         nextCommonSpawn = GetSpawnTime(commonSpawnTime, 0);
         nextUncommonSpawn = GetSpawnTime(uncommonSpawnTime, 1);
         nextRareSpawn = GetSpawnTime(rareSpawnTime, 2);
