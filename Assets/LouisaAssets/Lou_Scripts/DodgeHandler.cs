@@ -11,7 +11,7 @@ public class DodgeProvider : MonoBehaviour
     public float dodgeDepth = .3f;
 
     [Header("Physical Crouch Dodge")]
-    public float crouchYThreshold = 1.6f;
+    public float crouchYThreshold = 1f;
 
     public static bool Dodge = false;
 
