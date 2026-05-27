@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TutorialManager : MonoBehaviour
 {
@@ -14,6 +15,12 @@ public class TutorialManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // for skipping tutorials
+        if (Keyboard.current.lKey.wasPressedThisFrame == true)
+        {
+            NextTutorial();
+        }
+
         for (int i = 0; i < tutorials.Length; i++) //ensures only current tutorial is active
         {
             if(i == currentTutorialNumber) //is current tutorial number correct?

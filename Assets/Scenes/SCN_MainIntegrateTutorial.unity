@@ -27356,6 +27356,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1612461453
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1612461454}
+  m_Layer: 0
+  m_Name: Tutorial0_EMPTY
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1612461454
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1612461453}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.05432, y: 1.07031, z: -5.51446}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 239269207330722195}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1628972586
 Mesh:
   m_ObjectHideFlags: 0
@@ -35132,6 +35163,7 @@ Transform:
   - {fileID: 6346912249863718583}
   - {fileID: 7624420240728101528}
   - {fileID: 4434644296870970838}
+  - {fileID: 1612461454}
   - {fileID: 3585514325626446960}
   - {fileID: 7804611130949985271}
   - {fileID: 6822256357604358423}
@@ -41752,6 +41784,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialManager
   tutorials:
+  - {fileID: 1612461453}
   - {fileID: 985096024577780970}
   - {fileID: 7662422426367732179}
   - {fileID: 1381098487504037468}
@@ -42865,29 +42898,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!136 &855474407717751620
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8933907706359189155}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!224 &856352444254103291
 RectTransform:
   m_ObjectHideFlags: 0
@@ -60855,7 +60865,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!33 &3295577748090453876
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -60895,7 +60905,7 @@ GameObject:
   - component: {fileID: 6773335100229255684}
   - component: {fileID: 1852407093}
   - component: {fileID: 1852407098}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Mistress
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106960,6 +106970,7 @@ GameObject:
   - component: {fileID: 636807394908342807}
   - component: {fileID: 293363908}
   - component: {fileID: 293363907}
+  - component: {fileID: 5801037911633807392}
   m_Layer: 0
   m_Name: Mistress
   m_TagString: Untagged
@@ -106967,6 +106978,29 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!136 &5801037911633807392
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5801037911633807391}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 2.02
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!224 &5810862071031746022
 RectTransform:
   m_ObjectHideFlags: 0
@@ -120869,7 +120903,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -128583,11 +128617,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f070a5bdacadf94eae1eafc9bf832b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BloodOrb
-  healAmount: 20
-  manaRestoreAmount: 100
+  healAmount: 1
+  manaRestoreAmount: -100
   orbRenderer: {fileID: 3287236879433228684}
-  normalMaterial: {fileID: 2100000, guid: fd16499e2599fc84394e0c4f3c490d3d, type: 2}
-  highlightMaterial: {fileID: 2100000, guid: b4088e31ff2b8bb4e985dec5d60828e1, type: 2}
+  normalMaterial: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
+  highlightMaterial: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
   moveSpeed: 6
 --- !u!136 &7358792902050186349
 CapsuleCollider:
@@ -129174,7 +129208,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Aim and Grab
+  m_text: 'Aim and Grab
+
+    Bring to your mouth'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4d6f1f417b3b4d44b8864d91f8e373be, type: 2}
   m_sharedMaterial: {fileID: -210531219367974890, guid: 4d6f1f417b3b4d44b8864d91f8e373be, type: 2}
@@ -129201,8 +129237,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 116.4
-  m_fontSizeBase: 116.4
+  m_fontSize: 67.5
+  m_fontSizeBase: 67.5
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -136906,7 +136942,6 @@ GameObject:
   - component: {fileID: 2698331757597599662}
   - component: {fileID: 5611923893385048655}
   - component: {fileID: 1034451597546309831}
-  - component: {fileID: 855474407717751620}
   m_Layer: 0
   m_Name: Mistress
   m_TagString: Untagged
