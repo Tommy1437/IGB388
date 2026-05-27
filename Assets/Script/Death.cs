@@ -18,23 +18,22 @@ public class Death : MonoBehaviour
     public TextMeshProUGUI deathTime;
     public float textFadeDelay = 2f;
     public float textFadeSpeed = 1f;
+    public float textStayDuration = 2f;
 
     [Header("Restart Button")]
     public CanvasGroup restartButtonCanvasGroup;
-    public float restartButtonDelay = 4f;
+    public float restartButtonFadeSpeed = 1f;
 
     private float finalSurvivalTime;
     private bool hasDied = false;
 
     public void Die()
     {
-        // Prevent death logic running multiple times
         if (hasDied)
             return;
 
         hasDied = true;
 
-        // Record survival time before disabling the wave handler
         finalSurvivalTime = WaveHandlerScript.gameTimer;
 
         Debug.Log("Player died");
@@ -43,9 +42,7 @@ public class Death : MonoBehaviour
         DeleteAllEnemies();
 
         StartCoroutine(FadeToBlack());
-        StartCoroutine(FadeInDeathText());
-        StartCoroutine(FadeInDeathTime());
-        StartCoroutine(ShowRestartButton());
+        StartCoroutine(DeathSequence());
     }
 
     void StopWaves()
@@ -77,6 +74,19 @@ public class Death : MonoBehaviour
         blackScreen.color = color;
     }
 
+    IEnumerator DeathSequence()
+    {
+        yield return StartCoroutine(FadeInDeathText());
+        yield return StartCoroutine(FadeInDeathTime());
+
+        yield return new WaitForSeconds(textStayDuration);
+
+        yield return StartCoroutine(FadeOutText(deathText));
+        yield return StartCoroutine(FadeOutText(deathTime));
+
+        yield return StartCoroutine(FadeInRestartButton());
+    }
+
     IEnumerator FadeInDeathText()
     {
         yield return new WaitForSeconds(textFadeDelay);
@@ -96,7 +106,7 @@ public class Death : MonoBehaviour
 
     IEnumerator FadeInDeathTime()
     {
-        yield return new WaitForSeconds(textFadeDelay + 1.5f);
+        yield return new WaitForSeconds(1.5f);
 
         int minutes = Mathf.FloorToInt(finalSurvivalTime / 60f);
         int seconds = Mathf.FloorToInt(finalSurvivalTime % 60f);
@@ -124,13 +134,33 @@ public class Death : MonoBehaviour
         deathTime.color = color;
     }
 
-    IEnumerator ShowRestartButton()
+    IEnumerator FadeOutText(TextMeshProUGUI text)
     {
-        yield return new WaitForSeconds(restartButtonDelay);
+        Color color = text.color;
 
-        restartButtonCanvasGroup.alpha = 1f;
+        while (color.a > 0f)
+        {
+            color.a -= Time.deltaTime * textFadeSpeed;
+            text.color = color;
+            yield return null;
+        }
+
+        color.a = 0f;
+        text.color = color;
+    }
+
+    IEnumerator FadeInRestartButton()
+    {
         restartButtonCanvasGroup.interactable = true;
         restartButtonCanvasGroup.blocksRaycasts = true;
+
+        while (restartButtonCanvasGroup.alpha < 1f)
+        {
+            restartButtonCanvasGroup.alpha += Time.deltaTime * restartButtonFadeSpeed;
+            yield return null;
+        }
+
+        restartButtonCanvasGroup.alpha = 1f;
     }
 
     public void RestartScene()
@@ -141,7 +171,6 @@ public class Death : MonoBehaviour
     IEnumerator RestartSceneRoutine()
     {
         yield return new WaitForSeconds(0.2f);
-
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
