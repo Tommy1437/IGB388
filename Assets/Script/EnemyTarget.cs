@@ -15,7 +15,8 @@ public class EnemyTarget : MonoBehaviour
     // If old projectile scripts call OnHit(), this still works.
     public void OnHit()
     {
-        SFXManager.Instance.Play(SFXManager.Instance.spellHitClip);
+        if (SFXManager.Instance != null)
+            SFXManager.Instance.Play(SFXManager.Instance.spellHitClip);
         DropBloodOrb();
         Destroy(gameObject);
     }
