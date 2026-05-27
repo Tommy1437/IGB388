@@ -20,6 +20,7 @@ public class MenuController : MonoBehaviour
     }
     private void ToggleMenu(InputAction.CallbackContext context)
     {
+        SFXManager.Instance.Play(SFXManager.Instance.menuOpenClip);
         menuPanel.SetActive(!menuPanel.activeSelf);
     }
 

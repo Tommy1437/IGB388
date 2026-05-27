@@ -214,6 +214,7 @@ public class LeftHandOrbCollector : MonoBehaviour
             return;
         }
 
+        SFXManager.Instance.Play(SFXManager.Instance.orbCollectClip);
         int healAmount = heldOrb.healAmount;
         Vector3 soundPosition = heldOrb.transform.position;
 
@@ -248,6 +249,7 @@ public class LeftHandOrbCollector : MonoBehaviour
             return;
         }
 
+        SFXManager.Instance.Play(SFXManager.Instance.orbCrushClip);
         int manaAmount = heldOrb.manaRestoreAmount;
         Vector3 soundPosition = heldOrb.transform.position;
 
