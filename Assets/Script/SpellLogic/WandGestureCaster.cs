@@ -8,54 +8,79 @@ public class WandGestureCaster : MonoBehaviour
     // REFERENCES
     // =========================
     [Header("References")]
-    public Transform drawPoint;                 // The wand tip used for drawing and spell casting
-    public Transform drawingPlaneReference;     // Reference plane used to convert 3D points into 2D gesture data
-    public LineRenderer lineRenderer;           // Line renderer used to draw the spell symbol
-    public SpellCaster spellCaster;             // Script responsible for spawning spells
-    public SpellDisplayUI spellUI;              // UI text that shows the recognized spell name
-    public WandRayAim wandRayAim;               // Aiming ray shown only when spell is ready to cast
+    public Transform drawPoint;
+    public Transform drawingPlaneReference;
+    public LineRenderer lineRenderer;
+    public SpellCaster spellCaster;
+    public SpellDisplayUI spellUI;
+    public WandRayAim wandRayAim;
 
     // =========================
     // INPUT
     // =========================
     [Header("Input")]
-    public InputActionProperty drawAction;      // Trigger input used for drawing symbols
-    public InputActionProperty castAction;      // Grip input used for casting the stored spell
+    public InputActionProperty drawAction;
+    public InputActionProperty castAction;
 
     // =========================
     // DRAWING SETTINGS
     // =========================
     [Header("Drawing Settings")]
-    public float minPointDistance = 0.01f;      // Minimum distance between drawing points
-    public int maxPoints = 200;                 // Maximum amount of points stored in one gesture
-    public float clearDelay = 0.5f;             // Delay before clearing the drawn line
+    public float minPointDistance = 0.01f;
+    public int maxPoints = 200;
+    public float clearDelay = 0.5f;
+
+    // =========================
+    // AUDIO SETTINGS
+    // =========================
+    [Header("Gesture Audio")]
+    public AudioSource audioSource;                 // AudioSource used to play gesture sounds
+    public AudioClip gestureSuccessSound;           // Played when a valid gesture is recognized
+    public AudioClip gestureFailSound;              // Played when the gesture is invalid
+    public float gestureSuccessVolume = 1f;
+    public float gestureFailVolume = 0.7f;
 
     // =========================
     // SPELL READY PARTICLE EFFECTS
     // =========================
     [Header("Spell Ready Effect Point")]
-    public Transform spellEffectPoint;          // Position where the ready effect appears on the weapon
+    public Transform spellEffectPoint;
 
     [Header("Spell Ready Effect Prefabs")]
-    public GameObject bloodBallReadyEffect;     // Circle gesture effect
-    public GameObject bloodWaveReadyEffect;     // W gesture effect
-    public GameObject sanguineSpikeReadyEffect; // Vertical line gesture effect
-    public GameObject bloodSlashesReadyEffect;  // Horizontal line gesture effect
-    public GameObject pulsingBloodReadyEffect;  // Upside-down U gesture effect
+    public GameObject bloodBallReadyEffect;
+    public GameObject bloodWaveReadyEffect;
+    public GameObject sanguineSpikeReadyEffect;
+    public GameObject bloodSlashesReadyEffect;
+    public GameObject pulsingBloodReadyEffect;
 
     // =========================
     // INTERNAL STATE
     // =========================
     private List<Vector3> worldPoints = new List<Vector3>();
 
-    private bool isDrawing = false;             // True while the player is drawing
-    private bool castButtonHeld = false;        // Prevents repeated casting while holding the button
-    private bool drawingLocked = false;         // Locks drawing after a valid spell is recognized
+    private bool isDrawing = false;
+    private bool castButtonHeld = false;
+    private bool drawingLocked = false;
 
     private GestureType lastRecognizedGesture = GestureType.None;
     private bool hasStoredGesture = false;
 
-    private GameObject activeReadyEffect;       // Current particle effect attached to the weapon
+    private GameObject activeReadyEffect;
+
+    // =========================
+    // BASIC ATTACK INTEGRATION
+    // BasicAttack reads these to know whether grip is owned by the spell system.
+    //
+    // IsDrawing         ¡ª true while trigger is held and gesture is being drawn
+    // HasStoredGesture ¡ª true after a valid gesture is recognised, until cast or cleared
+    // DrawingLocked    ¡ª true after a valid gesture locks the draw system until cast
+    // JustCastSpell    ¡ª true for one frame when a spell is fired on grip release,
+    //                    preventing BasicAttack from firing on that same release
+    // =========================
+    public bool IsDrawing => isDrawing;
+    public bool HasStoredGesture => hasStoredGesture;
+    public bool DrawingLocked => drawingLocked;
+    public bool JustCastSpell { get; private set; }
 
     // =========================
     // ENABLE INPUT
@@ -68,7 +93,6 @@ public class WandGestureCaster : MonoBehaviour
         if (castAction.action != null)
             castAction.action.Enable();
 
-        // Hide ray when the game starts
         if (wandRayAim != null)
             wandRayAim.SetRayVisible(false);
     }
@@ -95,6 +119,9 @@ public class WandGestureCaster : MonoBehaviour
     // =========================
     private void Update()
     {
+        // Clear the one-frame flag at the start of each frame.
+        JustCastSpell = false;
+
         HandleDrawing();
         HandleCasting();
     }
@@ -104,7 +131,7 @@ public class WandGestureCaster : MonoBehaviour
     // =========================
     private void HandleDrawing()
     {
-        // If drawing is locked, the player cannot draw a new symbol
+        // If a valid spell is already stored, do not allow drawing again
         // until the stored spell has been cast.
         if (drawingLocked)
             return;
@@ -114,25 +141,19 @@ public class WandGestureCaster : MonoBehaviour
 
         float drawValue = drawAction.action.ReadValue<float>();
 
-        // Start drawing when trigger is pressed
         if (drawValue > 0.5f && !isDrawing)
-        {
             StartDrawing();
-        }
-        // Continue drawing while trigger is held
         else if (drawValue > 0.5f && isDrawing)
-        {
             UpdateDrawing();
-        }
-        // Stop drawing and recognize when trigger is released
         else if (drawValue <= 0.5f && isDrawing)
-        {
             StopDrawingAndRecognize();
-        }
     }
 
     // =========================
     // HANDLE CASTING
+    // Spell fires on grip RELEASE, not press.
+    // BasicAttack also fires on grip release ¡ª JustCastSpell blocks it
+    // on the same frame a spell is cast.
     // =========================
     private void HandleCasting()
     {
@@ -142,7 +163,7 @@ public class WandGestureCaster : MonoBehaviour
         float castValue = castAction.action.ReadValue<float>();
         bool pressed = castValue > 0.5f;
 
-        // When player presses cast button, show aiming ray if a spell is ready
+        // Grip pressed ¡ª show aiming ray if a spell is ready.
         if (pressed && !castButtonHeld)
         {
             castButtonHeld = true;
@@ -154,22 +175,31 @@ public class WandGestureCaster : MonoBehaviour
             }
         }
 
-        // When player releases cast button, cast the stored spell
+        // Grip released ¡ª cast the stored spell.
         if (!pressed && castButtonHeld)
         {
             castButtonHeld = false;
 
             if (hasStoredGesture && lastRecognizedGesture != GestureType.None)
             {
+                if (SFXManager.Instance == null)
+                    Debug.Log("No SFXManager found");
+
+                if (SFXManager.Instance != null)
+                    SFXManager.Instance.Play(SFXManager.Instance.spellCastClip);
+
                 spellCaster.CastSpell(
                     lastRecognizedGesture,
                     drawPoint.position,
                     drawPoint.forward
                 );
 
+                // Set for one frame so BasicAttack knows this grip release
+                // was used for a spell and should not also fire a projectile.
+                JustCastSpell = true;
+
                 Debug.Log("Cast Spell: " + lastRecognizedGesture);
 
-                // After casting, clear stored spell and unlock drawing
                 ClearStoredSpell();
             }
 
@@ -184,7 +214,6 @@ public class WandGestureCaster : MonoBehaviour
     private void StartDrawing()
     {
         isDrawing = true;
-
         worldPoints.Clear();
 
         if (lineRenderer != null)
@@ -193,15 +222,12 @@ public class WandGestureCaster : MonoBehaviour
         hasStoredGesture = false;
         lastRecognizedGesture = GestureType.None;
 
-        // Clear UI when starting a new drawing
         if (spellUI != null)
             spellUI.Clear();
 
-        // Hide ray while drawing to keep the screen clean
         if (wandRayAim != null)
             wandRayAim.SetRayVisible(false);
 
-        // Clear old spell-ready effect
         ClearReadyEffect();
 
         AddPoint(drawPoint.position);
@@ -225,12 +251,13 @@ public class WandGestureCaster : MonoBehaviour
 
     // =========================
     // STOP DRAWING AND RECOGNIZE
+    // This is where the "finished drawing" sound is played.
     // =========================
     private void StopDrawingAndRecognize()
     {
         isDrawing = false;
 
-        // If too few points were drawn, ignore the gesture
+        // If too few points were drawn, treat it as an invalid gesture.
         if (worldPoints.Count < 5)
         {
             lastRecognizedGesture = GestureType.None;
@@ -240,12 +267,13 @@ public class WandGestureCaster : MonoBehaviour
             if (spellUI != null)
                 spellUI.ShowGesture(GestureType.None);
 
+            PlayGestureFailSound();
+
             Invoke(nameof(ClearLine), clearDelay);
             return;
         }
 
         List<Vector2> points2D = ConvertTo2D(worldPoints);
-
         GestureType gesture = GestureRecognizer.Recognize(points2D);
 
         lastRecognizedGesture = gesture;
@@ -256,16 +284,24 @@ public class WandGestureCaster : MonoBehaviour
 
         Debug.Log("Recognized Gesture: " + gesture);
 
-        // If the gesture is valid, lock the drawing system
-        // and spawn the correct weapon particle effect.
         if (hasStoredGesture)
         {
+            // Valid gesture:
+            // Lock drawing, play success sound, and spawn the matching ready effect.
             drawingLocked = true;
+
+            PlayGestureSuccessSound();
+
             SpawnReadyEffect(gesture);
         }
         else
         {
+            // Invalid gesture:
+            // Do not lock drawing. Player can draw again.
             drawingLocked = false;
+
+            PlayGestureFailSound();
+
             ClearReadyEffect();
         }
 
@@ -398,5 +434,46 @@ public class WandGestureCaster : MonoBehaviour
 
         if (spellUI != null)
             spellUI.Clear();
+    }
+
+    // =========================
+    // GESTURE AUDIO
+    // =========================
+    private void PlayGestureSuccessSound()
+    {
+        if (gestureSuccessSound == null)
+            return;
+
+        if (audioSource != null)
+        {
+            audioSource.PlayOneShot(gestureSuccessSound, gestureSuccessVolume);
+        }
+        else
+        {
+            AudioSource.PlayClipAtPoint(
+                gestureSuccessSound,
+                drawPoint != null ? drawPoint.position : transform.position,
+                gestureSuccessVolume
+            );
+        }
+    }
+
+    private void PlayGestureFailSound()
+    {
+        if (gestureFailSound == null)
+            return;
+
+        if (audioSource != null)
+        {
+            audioSource.PlayOneShot(gestureFailSound, gestureFailVolume);
+        }
+        else
+        {
+            AudioSource.PlayClipAtPoint(
+                gestureFailSound,
+                drawPoint != null ? drawPoint.position : transform.position,
+                gestureFailVolume
+            );
+        }
     }
 }

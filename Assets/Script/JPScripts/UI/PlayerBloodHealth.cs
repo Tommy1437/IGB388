@@ -17,8 +17,14 @@ public class PlayerBloodHealth : MonoBehaviour
 
     public void takeDamage(int amount)
     {
+        if (SFXManager.Instance != null)
+            SFXManager.Instance.Play(SFXManager.Instance.playerDamagedClip);
+
+        if (DamageVignette.Instance != null)
+            DamageVignette.Instance.TriggerFlash();
+
         currentHealth -= amount;
-        if(currentHealth < 0)
+        if (currentHealth <= 0)
         {
             //deathUI.SetActive(true);
 
@@ -40,6 +46,11 @@ public class PlayerBloodHealth : MonoBehaviour
 
     public void hurtHealth(int amount)
     {
+        if (SFXManager.Instance != null)
+            SFXManager.Instance.Play(SFXManager.Instance.playerDamagedClip);
+        if(DamageVignette.Instance != null)
+            DamageVignette.Instance.TriggerFlash();
+
         currentHealth -= amount;
         if (currentHealth <= 0)
             Debug.Log("Player Died");

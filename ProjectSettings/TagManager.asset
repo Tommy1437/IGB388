@@ -14,6 +14,7 @@ TagManager:
   - Water
   - UI
   - Enemy
+  - Ground
   - 
   - 
   - 
@@ -36,8 +37,7 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - 
+  - XR Simulation
   - 
   m_SortingLayers:
   - name: Default
