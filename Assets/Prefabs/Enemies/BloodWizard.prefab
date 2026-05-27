@@ -2425,12 +2425,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3741583117780213023}
-  - component: {fileID: 3091045423956763080}
   - component: {fileID: -3929348597674533606}
   - component: {fileID: -928860388435325400}
   - component: {fileID: -5272265680312399111}
-  - component: {fileID: 6223639299752032772}
   - component: {fileID: -227258107341055190}
+  - component: {fileID: 6353965807909196132}
   m_Layer: 6
   m_Name: BloodWizard
   m_TagString: Enemy
@@ -2458,31 +2457,6 @@ Transform:
   - {fileID: 353378418333189728}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3091045423956763080
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5939151762012669852}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 71badf534f44df54895cb30cbc10fb00, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RangedAttacker
-  moveSpeed: 3
-  damage: 10
-  health: 100
-  player: {fileID: 0}
-  projectilePrefab: {fileID: 1975933076358630467, guid: 5b3bc51797d0b184fa90a99f17bc4228, type: 3}
-  projectileSpeed: 5
-  attackCooldown: 4
-  attackStartTime: 0.8
-  attackMaintainTime: 1
-  movementAudioSource: {fileID: 4529317240712611891, guid: 5b3bc51797d0b184fa90a99f17bc4228, type: 3}
-  attackAudioSource: {fileID: 565732227322879252, guid: 5b3bc51797d0b184fa90a99f17bc4228, type: 3}
-  Footsteps: {fileID: 8300000, guid: 4aaff620a8c4c4d49a8b671e7648a359, type: 3}
-  MagicSpell: {fileID: 8300000, guid: ec25db5f100354a4fa7089a0d9e32f68, type: 3}
 --- !u!65 &-3929348597674533606
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2548,31 +2522,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &6223639299752032772
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5939151762012669852}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cdb542a7d1a3645409490e0d03e63440, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GroundedEnemyAgent
-  player: {fileID: 0}
-  moveSpeed: 2.5
-  stoppingDistance: 1.5
-  attackCooldown: 2
-  waitBeforeFirstAttack: 1
-  animator: {fileID: 0}
-  idleAnimation: IdleNormal
-  moveAnimation: BattleWalkForward
-  attackAnimation: Attack01
-  movementAudioSource: {fileID: 0}
-  attackAudioSource: {fileID: 0}
-  movementClip: {fileID: 0}
-  attackClip: {fileID: 0}
 --- !u!195 &-227258107341055190
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -2595,6 +2544,34 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &6353965807909196132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5939151762012669852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1a9b2c82b278c643b6ab2215740d100, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WizardAttacker
+  moveSpeed: 3
+  damage: 10
+  health: 100
+  player: {fileID: 0}
+  stopDistance: 9
+  personalOffsetAmount: 1.5
+  attackRange: 12
+  projectilePrefab: {fileID: 5369136086055036728}
+  projectileSpeed: 5
+  attackCooldown: 4
+  attackStartTime: 0.8
+  attackMaintainTime: 1
+  movementAudioSource: {fileID: 739429668629215547}
+  attackAudioSource: {fileID: 8601548586926210224}
+  Footsteps: {fileID: 8300000, guid: 4aaff620a8c4c4d49a8b671e7648a359, type: 3}
+  MagicSpell: {fileID: 8300000, guid: ec25db5f100354a4fa7089a0d9e32f68, type: 3}
 --- !u!1 &5962652200853423773
 GameObject:
   m_ObjectHideFlags: 0

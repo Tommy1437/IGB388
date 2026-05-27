@@ -690,18 +690,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GroundedEnemyAgent
   player: {fileID: 0}
-  moveSpeed: 2.5
-  stoppingDistance: 1.5
-  attackCooldown: 2
+  jumpDistance: 1.2
+  jumpHeight: 0.8
+  jumpDuration: 0.9
+  waitBetweenJumps: 0.7
+  meleeZPosition: -2.5
+  stopDistance: 1
   waitBeforeFirstAttack: 1
-  animator: {fileID: 0}
+  attackCooldown: 2
+  bounceAudioSource: {fileID: 81364010730593196}
+  attackAudioSource: {fileID: 3464427783567911727}
+  SlimeBounce: {fileID: 8300000, guid: 8d28c069950b2ed46824801daa404469, type: 3}
+  SlimeAttack: {fileID: 8300000, guid: 1eda4a87525d61942a025e70c003ed1c, type: 3}
+  Dodge: {fileID: 8300000, guid: bc311a896b4166048bfacaa1aecc7116, type: 3}
+  anim: {fileID: 0}
   idleAnimation: IdleNormal
-  moveAnimation: BattleWalkForward
   attackAnimation: Attack01
-  movementAudioSource: {fileID: 0}
-  attackAudioSource: {fileID: 0}
-  movementClip: {fileID: 0}
-  attackClip: {fileID: 0}
 --- !u!1 &4241191117796632937
 GameObject:
   m_ObjectHideFlags: 0
