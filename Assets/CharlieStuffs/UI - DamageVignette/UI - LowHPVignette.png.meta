@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 8e2e480fea5f0fe49aedbd0f6b19eb9e
+guid: 93aa5ba6cee453d4e8950bcd20c5c88c
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -97,13 +97,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 1 Fang (25%) _0
+      name: UI - LowHPVignette_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
         width: 185
-        height: 120
+        height: 79
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -112,8 +112,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 466d2c7ac722c4e46b4e7966cd4b3ac1
-      internalID: 66251066
+      spriteID: ac1810be7ab1c274b85fca821bef4ca4
+      internalID: 688005651
       vertices: []
       indices: 
       edges: []
@@ -122,7 +122,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: aece09b315943934d84881d14daabf77
+    spriteID: b3f17e50558c88742a317874f16e76df
     internalID: 0
     vertices: []
     indices: 
@@ -132,7 +132,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      1 Fang (25%) _0: 66251066
+      UI - LowHPVignette_0: 688005651
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
