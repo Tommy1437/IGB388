@@ -182,7 +182,12 @@ public class WandGestureCaster : MonoBehaviour
 
             if (hasStoredGesture && lastRecognizedGesture != GestureType.None)
             {
-                SFXManager.Instance.Play(SFXManager.Instance.spellCastClip);
+                if (SFXManager.Instance == null)
+                    Debug.Log("No SFXManager found");
+
+                if (SFXManager.Instance != null)
+                    SFXManager.Instance.Play(SFXManager.Instance.spellCastClip);
+
                 spellCaster.CastSpell(
                     lastRecognizedGesture,
                     drawPoint.position,
