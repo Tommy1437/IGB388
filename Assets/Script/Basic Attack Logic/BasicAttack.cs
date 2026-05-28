@@ -161,6 +161,11 @@ public class BasicAttack : MonoBehaviour
 
         _cooldownTimer = fireCooldown;
         TryHaptic();
+
+        // Play fire sound through SFXManager
+        if (SFXManager.Instance != null)
+            SFXManager.Instance.Play(SFXManager.Instance.basicAttackFireClip);
+
         Debug.Log("[BasicAttack] Fired.");
     }
 

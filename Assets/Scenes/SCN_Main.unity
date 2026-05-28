@@ -10849,6 +10849,71 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6187345780517073280, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
   m_PrefabInstance: {fileID: 8513598631135091489}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &735067161
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: playerDamagedClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 85a0ffc78b27cbf45bfcc85ee21a4a0c, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: basicAttackFireClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2f677742c688fae46a75c7cc40a27bc4, type: 3}
+    - target: {fileID: 1757201595064418307, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: m_Name
+      value: SFXManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 6425037504134681404, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 6425037504134681404, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.17
+      objectReference: {fileID: 0}
+    - target: {fileID: 6425037504134681404, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.22517
+      objectReference: {fileID: 0}
+    - target: {fileID: 6425037504134681404, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6425037504134681404, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6425037504134681404, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6425037504134681404, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6425037504134681404, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6425037504134681404, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6425037504134681404, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
 --- !u!43 &740491287
 Mesh:
   m_ObjectHideFlags: 0
@@ -35716,7 +35781,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22aa91153b002b44497e09d25de35f8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 4862777658642177734, guid: f1623110b02ec684bbaeedb53ed3e4ae, type: 3}
   gestureCaster: {fileID: 8513598631135091490}
   spawnPoint: {fileID: 4091575332401976362}
   gripAction:
@@ -35728,11 +35793,21 @@ MonoBehaviour:
       m_Id: 2afd70de-668c-4d50-91c2-2f437f0074c5
       m_Processors: 
       m_Interactions: 
-      m_SingletonActionBindings: []
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 5be06739-4b55-4c56-bc71-126ef66cbd67
+        m_Path: <XRController>{RightHand}/{Grip}
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Grip
+        m_Flags: 0
       m_Flags: 0
     m_Reference: {fileID: 0}
   projectileSpeed: 15
   fireCooldown: 0.3
+  damageAmount: 10
+  attackName: Basic Attack
   hapticAmplitude: 0.4
   hapticDuration: 0.08
 --- !u!1660057539 &9223372036854775807
@@ -35761,3 +35836,4 @@ SceneRoots:
   - {fileID: 1261730624}
   - {fileID: 320047062}
   - {fileID: 626119724}
+  - {fileID: 735067161}
