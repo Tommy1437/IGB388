@@ -22,7 +22,16 @@ public class DamageVignette : MonoBehaviour
 
     void Awake() 
     { 
-        Instance = this; 
+        Instance = this;
+
+        if (damageCanvasGroup == null)
+        {
+            damageCanvasGroup = transform.Find("Canvas/VignetteDamage").GetComponent<CanvasGroup>();
+        }
+        if (lowHealthCanvasGroup == null)
+        {
+            lowHealthCanvasGroup = transform.Find("Canvas/VignetteLowHealth").GetComponent<CanvasGroup>();
+        }
     }
 
     void Update()
