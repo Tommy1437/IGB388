@@ -2343,7 +2343,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75e1cd3d7f92835419419bb6402b47b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuLevers
-  sceneNumber: 2
+  sceneNumber: 1
   loadDelay: 6
 --- !u!82 &154293546 stripped
 AudioSource:

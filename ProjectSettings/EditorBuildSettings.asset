@@ -5,21 +5,12 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Scenes/TommyScenes/BasicScene.unity
-    guid: 4e9fef26e6adb88479ad1b9834a32d94
-  - enabled: 0
-    path: Assets/Scenes/TommyScenes/SampleScene.unity
-    guid: 55daccc09a3b69647bbab145b54a3ab3
   - enabled: 1
     path: Assets/Scenes/SCN_MainMenu.unity
     guid: 9e74fba9ed9091b42b1be13c23db5469
   - enabled: 1
-    path: Assets/Scenes/SCN_Tutorial.unity
-    guid: 3f5910983c124a041abe809e2a86e3de
-  - enabled: 1
-    path: Assets/Scenes/SCN_Level1.unity
-    guid: b1bbaf2a189d18842bb924b33bac6fd1
+    path: Assets/Scenes/SCN_MainIntegrateTutorialsssss.unity
+    guid: 802fbfd517f5c0047a2cd077edaaf016
   m_configObjects:
     Unity.XR.Oculus.Settings: {fileID: 11400000, guid: bfa1182bd221b4ca89619141f66f1260, type: 2}
     Unity.XR.WindowsMR.Settings: {fileID: 11400000, guid: dc5a169419fa04987b057f65238cf3ba, type: 2}
