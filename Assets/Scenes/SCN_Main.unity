@@ -35684,7 +35684,57 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3737434736828090028, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6187345780628541698, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      insertIndex: 4
+      addedObject: {fileID: 8513598631135091492}
   m_SourcePrefab: {fileID: 100100000, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+--- !u!114 &8513598631135091490 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8782922691799594809, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+  m_PrefabInstance: {fileID: 8513598631135091489}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 004ea627320dff04a8a0d4bbf496d729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WandGestureCaster
+--- !u!1 &8513598631135091491 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6187345780628541698, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+  m_PrefabInstance: {fileID: 8513598631135091489}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8513598631135091492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8513598631135091491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22aa91153b002b44497e09d25de35f8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
+  projectilePrefab: {fileID: 0}
+  gestureCaster: {fileID: 8513598631135091490}
+  spawnPoint: {fileID: 4091575332401976362}
+  gripAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Grip
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: 2afd70de-668c-4d50-91c2-2f437f0074c5
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  projectileSpeed: 15
+  fireCooldown: 0.3
+  hapticAmplitude: 0.4
+  hapticDuration: 0.08
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
