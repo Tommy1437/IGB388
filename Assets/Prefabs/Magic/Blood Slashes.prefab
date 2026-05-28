@@ -48517,14 +48517,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8447214122985224816}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: -3.835, y: 0.834, z: -2.23725}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3729881364007200387}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!198 &5889118713338022905
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -53395,16 +53395,25 @@ MonoBehaviour:
   lifetime: 4
   aoeRadius: 0
   knockbackForce: 0
+  pushDuration: 1.5
+  slowMultiplier: 0.5
+  slowDuration: 2
   homingTarget: {fileID: 0}
   homingTurnSpeed: 8
+  beamOrigin: {fileID: 0}
   beamDuration: 4
   beamRange: 8
   beamTickRate: 0.5
   beamLine: {fileID: 0}
+  enemyTag: Enemy
   enemyLayerMask:
     serializedVersion: 2
     m_Bits: 4294967295
   hitEffectPrefab: {fileID: 0}
+  enemyEffectPrefab: {fileID: 0}
+  enemyEffectDuration: 2
+  hitSound: {fileID: 0}
+  hitVolume: 1
 --- !u!1 &8828510500994111777
 GameObject:
   m_ObjectHideFlags: 0
