@@ -9293,8 +9293,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1231810185}
     - target: {fileID: 5145677410264006118, guid: 748c145ae4d44224492a1e9b8cb39e86, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 5.0329
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145677410264006118, guid: 748c145ae4d44224492a1e9b8cb39e86, type: 3}
       propertyPath: m_LocalPosition.y
       value: 2.926
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145677410264006118, guid: 748c145ae4d44224492a1e9b8cb39e86, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.085
       objectReference: {fileID: 0}
     - target: {fileID: 5267801363787566549, guid: 748c145ae4d44224492a1e9b8cb39e86, type: 3}
       propertyPath: m_Mesh
