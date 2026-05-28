@@ -626,7 +626,7 @@ MonoBehaviour:
   bloodOrbPrefab: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
   spawnPoint: {fileID: 0}
   orbHealAmount: 20
-  currentHealth: 100
+  currentHealth: 50
   destroyOnAnySpellHit: 0
 --- !u!54 &-7990119404073677392
 Rigidbody:
@@ -694,8 +694,11 @@ MonoBehaviour:
   jumpHeight: 0.8
   jumpDuration: 0.9
   waitBetweenJumps: 0.7
-  meleeZPosition: -2.5
   stopDistance: 1
+  attackRange: 1.8
+  agentRadius: 0.25
+  agentHeight: 0.8
+  personalOffsetAmount: 0.8
   waitBeforeFirstAttack: 1
   attackCooldown: 2
   bounceAudioSource: {fileID: 81364010730593196}

@@ -1,22 +1,27 @@
 using UnityEngine;
 using UnityEngine.XR;
 
-public class DodgeProvider : MonoBehaviour //retry
+public class DodgeProvider : MonoBehaviour
 {
+    [Header("References")]
     public Transform xrOrigin;
-    public float dodgeDepth = .3f;  // change public
+    public Transform mainCamera;
+
+    [Header("Manual Dodge")]
+    public float dodgeDepth = .3f;
+
+    [Header("Physical Crouch Dodge")]
+    public float crouchYThreshold = 1f;
 
     public static bool Dodge = false;
 
     private Vector3 originalPosition;
-    private InputDevice leftController;  //assuming we are using the Xnode??
+    private InputDevice leftController;
 
     void Start()
     {
         if (xrOrigin != null)
-        {
             originalPosition = xrOrigin.position;
-        }
 
         leftController = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
     }
@@ -24,25 +29,30 @@ public class DodgeProvider : MonoBehaviour //retry
     void Update()
     {
         if (!leftController.isValid)
-        {
             leftController = InputDevices.GetDeviceAtXRNode(XRNode.LeftHand);
-            
-        }
 
         bool xPressed = false;
-
         leftController.TryGetFeatureValue(CommonUsages.primaryButton, out xPressed);
 
+        bool physicallyCrouching = false;
 
+        if (mainCamera != null)
+        {
+            // If the player's headset/main camera is below this height, count as dodging
+            physicallyCrouching = mainCamera.position.y < crouchYThreshold;
+        }
 
-                               //console debugging
-        if (xPressed)
+        bool shouldDodge = xPressed || physicallyCrouching;
+
+        if (shouldDodge)
         {
             if (!Dodge)
             {
                 Dodge = true;
 
-                if (xrOrigin != null)
+                // Only move the XR Origin down if using button dodge.
+                // Physical crouch already moves the headset down naturally.
+                if (xPressed && !physicallyCrouching && xrOrigin != null)
                 {
                     xrOrigin.position = new Vector3(
                         xrOrigin.position.x,
