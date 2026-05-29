@@ -7,33 +7,34 @@ public class EnemyTarget : MonoBehaviour
     public Transform spawnPoint;
     public int orbHealAmount = 20;
 
-    [Header("Damage Placeholder")]
+    [Header("Damage")]
     public int currentHealth = 100;
     public bool destroyOnAnySpellHit = false;
 
-    // Old method support.
-    // If old projectile scripts call OnHit(), this still works.
+    [Tooltip("Used by SFXManager to pick the right hit sound. " +
+             "Set to 'TurtleSlime' or 'BloodSlime' to match your enemy type.")]
+    public string enemyType = "Enemy";
+
+    // Legacy support — old projectile scripts call this
     public void OnHit()
     {
+        // Use generic enemy hit sound since we no longer have spellHitClip
         if (SFXManager.Instance != null)
-            SFXManager.Instance.Play(SFXManager.Instance.spellHitClip);
+            SFXManager.Instance.PlayEnemyHitSound(enemyType);
+
         DropBloodOrb();
         Destroy(gameObject);
     }
 
-    // New method support.
-    // UniversalSpellProjectile sends SpellHitData here.
+    // New method — UniversalSpellProjectile and ProjectileSpell send SpellHitData here
     public void OnSpellHit(SpellHitData data)
     {
-        Debug.Log(
-            "Enemy hit by spell: " +
-            data.spellName +
-            " | Damage Placeholder: " +
-            data.damageAmount
-        );
+        Debug.Log("Enemy hit by: " + data.spellName + " | Damage: " + data.damageAmount);
 
-        // This is the placeholder for your teammate's damage system.
-        // If your teammate handles damage, they can replace this part.
+        // Play enemy-specific hit sound
+        if (SFXManager.Instance != null)
+            SFXManager.Instance.PlayEnemyHitSound(enemyType);
+
         currentHealth -= data.damageAmount;
 
         if (destroyOnAnySpellHit)
@@ -56,18 +57,11 @@ public class EnemyTarget : MonoBehaviour
 
         if (bloodOrbPrefab != null)
         {
-            GameObject orb = Instantiate(
-                bloodOrbPrefab,
-                spawnPos,
-                Quaternion.identity
-            );
+            GameObject orb = Instantiate(bloodOrbPrefab, spawnPos, Quaternion.identity);
 
             BloodOrb bloodOrb = orb.GetComponent<BloodOrb>();
-
             if (bloodOrb != null)
-            {
                 bloodOrb.healAmount = orbHealAmount;
-            }
         }
     }
 }

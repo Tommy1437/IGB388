@@ -316,20 +316,22 @@ public class SpellCaster : MonoBehaviour
     // Plays spell cast sound.
     void PlayCastSound(SpellSetting setting, Vector3 castPosition)
     {
-        if (setting == null || setting.castSound == null) return;
+        if (setting == null) return;
 
-        // Use SFXManager if available, otherwise fall back to AudioSource
         if (SFXManager.Instance != null)
         {
-            SFXManager.Instance.Play(setting.castSound);
+            SFXManager.Instance.PlaySpellFireSound(
+                setting.spellName,
+                setting.castSound,
+                castPosition
+            );
         }
-        else if (audioSource != null)
+        else if (setting.castSound != null)
         {
-            audioSource.PlayOneShot(setting.castSound, setting.castVolume);
-        }
-        else
-        {
-            AudioSource.PlayClipAtPoint(setting.castSound, castPosition, setting.castVolume);
+            if (audioSource != null)
+                audioSource.PlayOneShot(setting.castSound, setting.castVolume);
+            else
+                AudioSource.PlayClipAtPoint(setting.castSound, castPosition, setting.castVolume);
         }
     }
 }

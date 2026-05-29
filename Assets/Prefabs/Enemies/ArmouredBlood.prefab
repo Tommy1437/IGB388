@@ -457,6 +457,7 @@ MonoBehaviour:
   orbHealAmount: 20
   currentHealth: 50
   destroyOnAnySpellHit: 0
+  enemyType: TurtleSlime
 --- !u!54 &9000116419001730520
 Rigidbody:
   m_ObjectHideFlags: 0

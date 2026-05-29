@@ -10858,13 +10858,73 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: BloodBall
+      value: 
+      objectReference: {fileID: 8300000, guid: 0f870638a5ac842409fba335e96d3226, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: BloodWave
+      value: 
+      objectReference: {fileID: 8300000, guid: 99ab9617be74f0e4fb7084e837957cc3, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: SanguineSpike
+      value: 
+      objectReference: {fileID: 8300000, guid: 2ae1cda618c20b94988635e82056b653, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: spellFireClip
+      value: 
+      objectReference: {fileID: 8300000, guid: bc8f26ada864a824f8214af85dfeebf2, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: bloodBallCastClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0f870638a5ac842409fba335e96d3226, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: bloodBallFireClip
+      value: 
+      objectReference: {fileID: 8300000, guid: bc8f26ada864a824f8214af85dfeebf2, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: bloodSlimeHitClip
+      value: 
+      objectReference: {fileID: 8300000, guid: d219c14f597babc4a9307c5396f23829, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: bloodWaveCastClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 99ab9617be74f0e4fb7084e837957cc3, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: bloodWaveFireClip
+      value: 
+      objectReference: {fileID: 8300000, guid: bc8f26ada864a824f8214af85dfeebf2, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
       propertyPath: playerDamagedClip
       value: 
       objectReference: {fileID: 8300000, guid: 85a0ffc78b27cbf45bfcc85ee21a4a0c, type: 3}
     - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: turtleSlimeHitClip
+      value: 
+      objectReference: {fileID: 8300000, guid: d219c14f597babc4a9307c5396f23829, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
       propertyPath: basicAttackFireClip
       value: 
       objectReference: {fileID: 8300000, guid: 2f677742c688fae46a75c7cc40a27bc4, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: bloodBallPrepareClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 0f870638a5ac842409fba335e96d3226, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: bloodWavePrepareClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 99ab9617be74f0e4fb7084e837957cc3, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: sanguineSpikeCastClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2ae1cda618c20b94988635e82056b653, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: sanguineSpikeFireClip
+      value: 
+      objectReference: {fileID: 8300000, guid: bc8f26ada864a824f8214af85dfeebf2, type: 3}
+    - target: {fileID: 1748182683629834608, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
+      propertyPath: sanguineSpikePrepareClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 2ae1cda618c20b94988635e82056b653, type: 3}
     - target: {fileID: 1757201595064418307, guid: e93a5063f1aab9d4fac1e7a625bdec57, type: 3}
       propertyPath: m_Name
       value: SFXManager
@@ -35590,6 +35650,10 @@ PrefabInstance:
     - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: spellSettings.Array.data[0].hitVolume
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[0].spellName
+      value: Blood Ball
       objectReference: {fileID: 0}
     - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: spellSettings.Array.data[1].castSound
