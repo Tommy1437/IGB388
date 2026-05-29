@@ -13,23 +13,40 @@ public class BloodOrbGatherManager : MonoBehaviour
 
     void Update()
     {
-        // Find every BloodOrb currently in the scene
+        if (gatherPoint == null)
+        {
+            return;
+        }
+
         BloodOrb[] bloodOrbs = FindObjectsOfType<BloodOrb>();
 
         foreach (BloodOrb orb in bloodOrbs)
         {
             if (orb == null)
+            {
                 continue;
+            }
+
+            // Ignore orbs already collected by the player
+            if (!orb.canBeGathered)
+            {
+                continue;
+            }
 
             Transform orbTransform = orb.transform;
 
-            float distance = Vector3.Distance(
+            float distanceToGatherPoint = Vector3.Distance(
                 orbTransform.position,
                 gatherPoint.position
             );
 
-            // Stop moving once close enough
-            if (distance > stoppingDistance)
+            // Only gather nearby orbs
+            if (distanceToGatherPoint > detectionRadius)
+            {
+                continue;
+            }
+
+            if (distanceToGatherPoint > stoppingDistance)
             {
                 orbTransform.position = Vector3.MoveTowards(
                     orbTransform.position,
