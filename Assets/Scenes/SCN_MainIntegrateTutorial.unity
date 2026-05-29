@@ -22233,19 +22233,19 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 4536448442816196733}
     m_Modifications:
     - target: {fileID: 2261146794141188173, guid: 1703d60b3826ec3459343d7c9da9430b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13.249668
+      value: -13.195348
       objectReference: {fileID: 0}
     - target: {fileID: 2261146794141188173, guid: 1703d60b3826ec3459343d7c9da9430b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.083501
+      value: 4.0131907
       objectReference: {fileID: 0}
     - target: {fileID: 2261146794141188173, guid: 1703d60b3826ec3459343d7c9da9430b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -12.261446
+      value: -6.746986
       objectReference: {fileID: 0}
     - target: {fileID: 2261146794141188173, guid: 1703d60b3826ec3459343d7c9da9430b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -22279,20 +22279,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpellSigilHints
       objectReference: {fileID: 0}
-    - target: {fileID: 6019081393742954539, guid: 1703d60b3826ec3459343d7c9da9430b, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.8107294
-      objectReference: {fileID: 0}
-    - target: {fileID: 6019081393742954539, guid: 1703d60b3826ec3459343d7c9da9430b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 3.9999995
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 6362856870837958914, guid: 1703d60b3826ec3459343d7c9da9430b, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1703d60b3826ec3459343d7c9da9430b, type: 3}
+--- !u!4 &1124931428 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2261146794141188173, guid: 1703d60b3826ec3459343d7c9da9430b, type: 3}
+  m_PrefabInstance: {fileID: 1124931427}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1125715149
 GameObject:
   m_ObjectHideFlags: 0
@@ -23743,12 +23739,12 @@ GameObject:
   - component: {fileID: 1225439305}
   - component: {fileID: 1225439304}
   m_Layer: 5
-  m_Name: Text (TMP) (6)
+  m_Name: ShowAfterAttemptingToCastWhileEmpty
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1225439303
 RectTransform:
   m_ObjectHideFlags: 0
@@ -23756,16 +23752,16 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1225439302}
-  m_LocalRotation: {x: -0, y: 0.82015383, z: -0, w: 0.57214314}
-  m_LocalPosition: {x: 0, y: 0, z: -1333.3334}
+  m_LocalRotation: {x: -0, y: 0.88781667, z: -0, w: 0.46019748}
+  m_LocalPosition: {x: 0, y: 0, z: -1646.1636}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2542997834127442453}
-  m_LocalEulerAnglesHint: {x: 0, y: 110.2, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 125.2, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 1500, y: 184.00006}
+  m_AnchoredPosition: {x: 1327.3478, y: 184.00006}
   m_SizeDelta: {x: -40, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1225439304
@@ -23788,7 +23784,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: The blade grows dim and your blood reserves feel empty...
+  m_text: Your blood reserves feel empty...
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4d6f1f417b3b4d44b8864d91f8e373be, type: 2}
   m_sharedMaterial: {fileID: -210531219367974890, guid: 4d6f1f417b3b4d44b8864d91f8e373be, type: 2}
@@ -24402,6 +24398,81 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1245079356
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1245079357}
+  - component: {fileID: 1245079359}
+  - component: {fileID: 1245079358}
+  m_Layer: 5
+  m_Name: HowToBasicATK
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1245079357
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245079356}
+  m_LocalRotation: {x: -0, y: 0.88781667, z: -0, w: 0.46019748}
+  m_LocalPosition: {x: 0, y: 0, z: -1646.1637}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2542997834127442453}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 1327.3479, y: -315.99994}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1245079358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245079356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1245079359
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1245079356}
+  m_CullTransparentMesh: 1
 --- !u!1 &1247682630
 GameObject:
   m_ObjectHideFlags: 0
@@ -56328,7 +56399,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: YOU KNOW WHAT TO DO
+  m_text: The blade fizzles.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4d6f1f417b3b4d44b8864d91f8e373be, type: 2}
   m_sharedMaterial: {fileID: -210531219367974890, guid: 4d6f1f417b3b4d44b8864d91f8e373be, type: 2}
@@ -56337,8 +56408,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190215
-  m_fontColor: {r: 0.5283019, g: 0, b: 0, a: 1}
+    rgba: 4287598591
+  m_fontColor: {r: 1, g: 0.5613208, b: 0.5613208, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -57640,12 +57711,12 @@ GameObject:
   - component: {fileID: 6683191376966944294}
   - component: {fileID: 6683191376966944293}
   m_Layer: 0
-  m_Name: Tutorial2
+  m_Name: Tutorial2(DOUBLE CJECK)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &1383366624092983089
 GameObject:
   m_ObjectHideFlags: 0
@@ -68205,6 +68276,7 @@ RectTransform:
   - {fileID: 3195613323595279580}
   - {fileID: 163558489}
   - {fileID: 1225439303}
+  - {fileID: 1245079357}
   - {fileID: 5149045646965703497}
   m_Father: {fileID: 4398641972672662708}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
@@ -70000,7 +70072,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!222 &2881549968533930607
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -71065,7 +71137,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 477825957414830431}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 35f63788126849f43b49b67fc4059189, type: 3}
   m_Name: 
@@ -72109,12 +72181,12 @@ GameObject:
   - component: {fileID: 7154466355982921278}
   - component: {fileID: 7154466355982921277}
   m_Layer: 0
-  m_Name: Tutorial6
+  m_Name: Tutorial6howToBasicAttack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!33 &3295577748090453876
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -92741,6 +92813,7 @@ Transform:
   m_Children:
   - {fileID: 6618494630666905926}
   - {fileID: 4357826327608494504}
+  - {fileID: 1124931428}
   - {fileID: 5678239385538101731}
   - {fileID: 3173210785204307799}
   - {fileID: 6842830270450058071}
@@ -96638,12 +96711,12 @@ GameObject:
   - component: {fileID: 2886572513746775030}
   - component: {fileID: 1195385963947883138}
   m_Layer: 5
-  m_Name: Text (TMP) (5)
+  m_Name: idk
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!64 &5245942853372685300
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -139431,4 +139504,3 @@ SceneRoots:
   - {fileID: 1261730624}
   - {fileID: 320047062}
   - {fileID: 239269207330722195}
-  - {fileID: 1124931427}
