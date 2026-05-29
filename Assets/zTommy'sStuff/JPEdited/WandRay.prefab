@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5375140500032781838}
   - component: {fileID: 89087397486491370}
+  - component: {fileID: 2449557051189804638}
   m_Layer: 0
   m_Name: WandRay
   m_TagString: Untagged
@@ -142,3 +143,24 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &2449557051189804638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4617163872736384814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09e8dffb73ebdb549933d27b67509575, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WandRayAim
+  rayOrigin: {fileID: 0}
+  lineRenderer: {fileID: 89087397486491370}
+  hitPointVisual: {fileID: 0}
+  maxDistance: 100
+  hitLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  rayColor: {r: 1, g: 1, b: 1, a: 0.35}
+  rayWidth: 0.01
