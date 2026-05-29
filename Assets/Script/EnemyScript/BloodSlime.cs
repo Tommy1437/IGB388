@@ -26,6 +26,11 @@ public class GroundSlime : MonoBehaviour
     public float waitBeforeFirstAttack = 1.5f;
     public float attackCooldown = 2f;
 
+    [Header("External Push / Slow")]
+    public float pushResistance = 1f;           // Lower value means easier to push
+    public float pushDecaySpeed = 4f;           // How quickly the push force fades
+    public float minimumSlowMultiplier = 0.2f;  // Prevents the slime from fully stopping
+
     [Header("Audio")]
     public AudioSource bounceAudioSource;
     public AudioSource attackAudioSource;
@@ -49,6 +54,9 @@ public class GroundSlime : MonoBehaviour
 
     private float personalOffsetX;
     private float personalOffsetZ;
+
+    private Vector3 externalPushVelocity = Vector3.zero;
+    private float slowMultiplier = 1f;
 
     void Awake()
     {
@@ -97,7 +105,9 @@ public class GroundSlime : MonoBehaviour
             agent.avoidancePriority = Random.Range(20, 80);
         }
 
-        // Stops physics from fighting the NavMesh/jump movement.
+        // Stops physics from fighting the NavMesh and jump movement.
+        // Because this is kinematic, normal Rigidbody AddForce will not push it.
+        // Push is handled manually by ApplyExternalPush().
         if (rb != null)
         {
             rb.isKinematic = true;
@@ -110,6 +120,8 @@ public class GroundSlime : MonoBehaviour
 
     void Update()
     {
+        UpdateExternalPush();
+
         if (player == null || agent == null)
             return;
 
@@ -144,6 +156,33 @@ public class GroundSlime : MonoBehaviour
         }
 
         StopAndAttack();
+    }
+
+    // Applies external push movement without using Rigidbody physics.
+    void UpdateExternalPush()
+    {
+        if (externalPushVelocity.sqrMagnitude <= 0.001f)
+        {
+            externalPushVelocity = Vector3.zero;
+            return;
+        }
+
+        Vector3 nextPosition = transform.position + externalPushVelocity * Time.deltaTime;
+
+        // Keep the slime on the NavMesh after being pushed.
+        nextPosition = GetNearestNavMeshPosition(nextPosition);
+
+        transform.position = nextPosition;
+
+        if (agent != null && agent.isOnNavMesh)
+            agent.nextPosition = transform.position;
+
+        // Slowly reduce push velocity.
+        externalPushVelocity = Vector3.Lerp(
+            externalPushVelocity,
+            Vector3.zero,
+            pushDecaySpeed * Time.deltaTime
+        );
     }
 
     void StopAndAttack()
@@ -200,20 +239,24 @@ public class GroundSlime : MonoBehaviour
             direction = (targetPosition - startPos).normalized;
         }
 
-        Vector3 endPos = startPos + direction * jumpDistance;
+        // Slow affects how far and how quickly the slime jumps.
+        float adjustedJumpDistance = jumpDistance * slowMultiplier;
+        float adjustedJumpDuration = jumpDuration / Mathf.Max(slowMultiplier, minimumSlowMultiplier);
 
-        if (Vector3.Distance(startPos, targetPosition) < jumpDistance)
+        Vector3 endPos = startPos + direction * adjustedJumpDistance;
+
+        if (Vector3.Distance(startPos, targetPosition) < adjustedJumpDistance)
             endPos = targetPosition;
 
         endPos = GetNearestNavMeshPosition(endPos);
 
         float timer = 0f;
 
-        while (timer < jumpDuration)
+        while (timer < adjustedJumpDuration)
         {
             timer += Time.deltaTime;
 
-            float progress = timer / jumpDuration;
+            float progress = timer / adjustedJumpDuration;
 
             Vector3 currentPos = Vector3.Lerp(startPos, endPos, progress);
             currentPos.y += Mathf.Sin(progress * Mathf.PI) * jumpHeight;
@@ -231,7 +274,9 @@ public class GroundSlime : MonoBehaviour
         if (agent != null && agent.isOnNavMesh)
             agent.nextPosition = transform.position;
 
-        yield return new WaitForSeconds(waitBetweenJumps);
+        float adjustedWait = waitBetweenJumps / Mathf.Max(slowMultiplier, minimumSlowMultiplier);
+
+        yield return new WaitForSeconds(adjustedWait);
 
         isJumping = false;
     }
@@ -265,6 +310,39 @@ public class GroundSlime : MonoBehaviour
 
             Debug.Log("damage taken from blood slime");
         }
+    }
+
+    // Called by SpellEnemyTemporaryEffect when Blood Wave hits this enemy.
+    public void ApplyExternalPush(Vector3 direction, float force, float duration)
+    {
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude <= 0.001f)
+            return;
+
+        direction.Normalize();
+
+        float finalForce = force / Mathf.Max(pushResistance, 0.01f);
+
+        externalPushVelocity += direction * finalForce;
+
+        Debug.Log("GroundSlime pushed with force: " + finalForce);
+    }
+
+    // Called by SpellEnemyTemporaryEffect when slow effect starts.
+    public void SetSlowMultiplier(float multiplier)
+    {
+        slowMultiplier = Mathf.Clamp(multiplier, minimumSlowMultiplier, 1f);
+
+        Debug.Log("GroundSlime slow multiplier: " + slowMultiplier);
+    }
+
+    // Called by SpellEnemyTemporaryEffect when slow effect ends.
+    public void ResetSlowMultiplier()
+    {
+        slowMultiplier = 1f;
+
+        Debug.Log("GroundSlime slow reset");
     }
 
     Vector3 GetNearestNavMeshPosition(Vector3 position)

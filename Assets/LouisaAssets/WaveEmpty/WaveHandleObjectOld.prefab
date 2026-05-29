@@ -45,17 +45,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaveHandlerScript
   commonEnemies:
-  - {fileID: 3290933629389947326, guid: 64159d48213739f468b20266e3e56cb3, type: 3}
-  - {fileID: 7884715988444485360, guid: d79920ce56b82254e9bd28f6040c7962, type: 3}
+  - {fileID: 4189201078792279696, guid: d8b0260a1d8b8cd4d8ac0b64c8d187c8, type: 3}
+  - {fileID: 1983113237626461419, guid: 7416c334908ce2c44b6507e00162ee2c, type: 3}
   uncommonEnemies:
-  - {fileID: 1196702711840135317, guid: 5b3bc51797d0b184fa90a99f17bc4228, type: 3}
+  - {fileID: 5939151762012669852, guid: 376298551336c35478d8662ad5812f44, type: 3}
   rareEnemies: []
   legendaryEnemies: []
-  spawnZ: -40
-  minSpawnX: -7
-  maxSpawnX: 7
+  spawnZ: -60
+  minSpawnX: -20
+  maxSpawnX: 20
   spawnY: 0
-  uncommonStartsAfterMinutes: 2
+  uncommonStartsAfterMinutes: 0
   rareStartsAfterMinutes: 4
   legendaryStartsAfterMinutes: 6
   spawnDecrease: 0.5
@@ -63,3 +63,4 @@ MonoBehaviour:
   uncommonSpawnTime: {x: 5, y: 10}
   rareSpawnTime: {x: 5, y: 10}
   legendarySpawnTime: {x: 5, y: 10}
+  waveWatcher: {fileID: 0}
