@@ -35718,6 +35718,10 @@ PrefabInstance:
       propertyPath: gestureSuccessVolume
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 8782922691799594809, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: pulsingBloodReadyEffect
+      value: 
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

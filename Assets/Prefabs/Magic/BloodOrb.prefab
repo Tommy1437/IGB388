@@ -9800,7 +9800,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BloodOrb
   healAmount: 20
-  manaRestoreAmount: 20
+  manaRestoreAmount: 35
   orbRenderer: {fileID: 6221353597850480596}
   normalMaterial: {fileID: 2100000, guid: 76beb423f3e1b07428dc342a32823359, type: 2}
   highlightMaterial: {fileID: 2100000, guid: b4088e31ff2b8bb4e985dec5d60828e1, type: 2}
