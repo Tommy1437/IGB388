@@ -36,7 +36,6 @@ public class LeftHandOrbCollector : MonoBehaviour
 
     [Header("Audio")]
     public AudioSource audioSource;             // AudioSource used to play orb interaction sounds
-
     public AudioClip collectOrbSound;           // Sound played when the orb is pulled to the left hand
     public AudioClip healSound;                 // Sound played when the orb restores health
     public AudioClip manaRestoreSound;          // Sound played when the orb is crushed to restore mana
@@ -44,6 +43,10 @@ public class LeftHandOrbCollector : MonoBehaviour
     public float collectOrbVolume = 0.8f;
     public float healVolume = 1f;
     public float manaRestoreVolume = 1f;
+
+    [Header("Gather Point Collection")]
+    public Transform gatherPoint;               // The central point where Blood Orbs are gathered
+    public float gatherCollectRadius = 1.2f;    // Player can collect orbs within this radius around gatherPoint
 
     private BloodOrb currentTargetOrb;          // The Blood Orb currently aimed at by the left hand
     private BloodOrb heldOrb;                   // The Blood Orb currently moving to or held by the left hand
@@ -108,7 +111,14 @@ public class LeftHandOrbCollector : MonoBehaviour
         // Raycast from the left hand aim point.
         if (Physics.Raycast(ray, out RaycastHit hit, maxSelectDistance, orbLayerMask))
         {
-            BloodOrb orb = hit.collider.GetComponent<BloodOrb>();
+            // Use GetComponentInParent because the BloodOrb script may be on the root,
+            // while the collider may be on a child object.
+            BloodOrb orb = hit.collider.GetComponentInParent<BloodOrb>();
+
+            if (orb == null)
+            {
+                orb = hit.collider.GetComponentInChildren<BloodOrb>();
+            }
 
             // If the ray hits a Blood Orb, highlight it and show the ray.
             if (orb != null)
@@ -156,6 +166,11 @@ public class LeftHandOrbCollector : MonoBehaviour
             {
                 CollectTargetOrb();
             }
+            // If no orb is directly aimed at, try collecting the nearest orb from gatherPoint.
+            else
+            {
+                CollectNearestOrbFromGatherPoint();
+            }
         }
 
         collectPressedLastFrame = pressed;
@@ -187,6 +202,72 @@ public class LeftHandOrbCollector : MonoBehaviour
 
         // Hide ray after collecting the orb.
         SetLeftHandRay(false);
+
+        Debug.Log("Collected BloodOrb by aiming.");
+    }
+
+    void CollectNearestOrbFromGatherPoint()
+    {
+        if (gatherPoint == null)
+        {
+            Debug.LogWarning("Gather Point is missing on LeftHandOrbCollector.");
+            return;
+        }
+
+        if (leftHandHoldPoint == null)
+        {
+            Debug.LogWarning("Left Hand Hold Point is missing on LeftHandOrbCollector.");
+            return;
+        }
+
+        BloodOrb[] bloodOrbs = FindObjectsOfType<BloodOrb>();
+
+        BloodOrb nearestOrb = null;
+        float nearestDistance = Mathf.Infinity;
+
+        foreach (BloodOrb orb in bloodOrbs)
+        {
+            if (orb == null)
+            {
+                continue;
+            }
+
+            float distance = Vector3.Distance(
+                orb.transform.position,
+                gatherPoint.position
+            );
+
+            if (distance <= gatherCollectRadius && distance < nearestDistance)
+            {
+                nearestDistance = distance;
+                nearestOrb = orb;
+            }
+        }
+
+        if (nearestOrb == null)
+        {
+            Debug.Log("No BloodOrb found near gather point.");
+            return;
+        }
+
+        heldOrb = nearestOrb;
+
+        // Remove highlight after collection.
+        heldOrb.SetHighlight(false);
+
+        // Move the orb from gatherPoint to the player's left hand.
+        heldOrb.MoveToHand(leftHandHoldPoint);
+
+        PlaySound(
+            collectOrbSound,
+            collectOrbVolume,
+            heldOrb.transform.position
+        );
+
+        ClearCurrentTarget();
+        SetLeftHandRay(false);
+
+        Debug.Log("Collected BloodOrb from gather point.");
     }
 
     void HandleMouthConsume()
@@ -215,7 +296,9 @@ public class LeftHandOrbCollector : MonoBehaviour
         }
 
         if (SFXManager.Instance != null)
+        {
             SFXManager.Instance.Play(SFXManager.Instance.orbCollectClip);
+        }
 
         int healAmount = heldOrb.healAmount;
         Vector3 soundPosition = heldOrb.transform.position;
@@ -252,7 +335,9 @@ public class LeftHandOrbCollector : MonoBehaviour
         }
 
         if (SFXManager.Instance != null)
+        {
             SFXManager.Instance.Play(SFXManager.Instance.orbCrushClip);
+        }
 
         int manaAmount = heldOrb.manaRestoreAmount;
         Vector3 soundPosition = heldOrb.transform.position;
@@ -337,9 +422,13 @@ public class LeftHandOrbCollector : MonoBehaviour
         {
             spawnPosition = leftHandHoldPoint.position;
         }
-        else
+        else if (heldOrb != null)
         {
             spawnPosition = heldOrb.transform.position;
+        }
+        else
+        {
+            spawnPosition = transform.position;
         }
 
         GameObject effect = Instantiate(
