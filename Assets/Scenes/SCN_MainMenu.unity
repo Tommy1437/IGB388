@@ -2345,6 +2345,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuLevers
   sceneNumber: 2
   loadDelay: 6
+  playMusic: 1
+  sceneMusic: {fileID: 8300000, guid: aea313f3d7b5d1143b99c8cc1694f4d8, type: 3}
+  musicVolume: 0.5
 --- !u!82 &154293546 stripped
 AudioSource:
   m_CorrespondingSourceObject: {fileID: 6654639296805311464, guid: 36eff8b49ecdca745894efb1d2ce5f8f, type: 3}
@@ -24083,6 +24086,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuLevers
   sceneNumber: 0
   loadDelay: 0
+  playMusic: 1
+  sceneMusic: {fileID: 0}
+  musicVolume: 0.5
 --- !u!4 &1618012900
 Transform:
   m_ObjectHideFlags: 0
@@ -34239,6 +34245,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuLevers
   sceneNumber: 1
   loadDelay: 1
+  playMusic: 1
+  sceneMusic: {fileID: 0}
+  musicVolume: 0.5
 --- !u!4 &3791683652968212610
 Transform:
   m_ObjectHideFlags: 0
