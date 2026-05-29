@@ -455,7 +455,7 @@ MonoBehaviour:
   bloodOrbPrefab: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
   spawnPoint: {fileID: 0}
   orbHealAmount: 20
-  currentHealth: 100
+  currentHealth: 50
   destroyOnAnySpellHit: 0
 --- !u!54 &9000116419001730520
 Rigidbody:

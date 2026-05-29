@@ -25,6 +25,12 @@ public class TurtleSlime : MonoBehaviour
     public float attackDelay = 1.3f;
     public float attackAnimationTime = 1f;
 
+    [Header("External Push / Slow")]
+    public float pushResistance = 1f;           // Lower = easier to push
+    public float pushDecaySpeed = 4f;           // How quickly push force fades
+    public float minimumSlowMultiplier = 0.2f;  // Prevents full stop
+    public bool stopAgentWhilePushed = true;    // Prevents NavMeshAgent from instantly fighting push
+
     [Header("Audio")]
     public AudioSource movementAudioSource;
     public AudioSource attackAudioSource;
@@ -46,9 +52,9 @@ public class TurtleSlime : MonoBehaviour
     private Animator anim;
     private string currentAnim = "";
 
+    private Vector3 externalPushVelocity = Vector3.zero;
+    private float slowMultiplier = 1f;
 
-
-//set up above... 
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -75,8 +81,6 @@ public class TurtleSlime : MonoBehaviour
 
         personalOffsetX = Random.Range(-personalOffsetAmount, personalOffsetAmount);
 
-        //audio stuff below
-
         if (movementAudioSource != null)
         {
             movementAudioSource.clip = SlimeMoving;
@@ -102,7 +106,9 @@ public class TurtleSlime : MonoBehaviour
             agent.avoidancePriority = Random.Range(20, 80);
         }
 
-        // Prevent rigidbody physics from messing up the NavMeshAgent... it was causing them to act really weird
+        // Prevent Rigidbody physics from fighting the NavMeshAgent.
+        // Because this Rigidbody is kinematic, normal AddForce will not push it.
+        // External push is handled manually with ApplyExternalPush().
         if (rb != null)
         {
             rb.isKinematic = true;
@@ -113,10 +119,10 @@ public class TurtleSlime : MonoBehaviour
         PlayAnim("WalkFWD");
     }
 
-
-//moving towards the player.
     void Update()
     {
+        UpdateExternalPush();
+
         if (player == null || agent == null)
             return;
 
@@ -131,7 +137,6 @@ public class TurtleSlime : MonoBehaviour
         float distanceToPlayer = Vector3.Distance(transform.position, player.position);
 
         // Move until close enough to attack the player.
-        // This checks distance to the player, NOT the offset target point.
         if (distanceToPlayer > attackRange)
         {
             MoveTowardsPlayer(targetPosition);
@@ -139,6 +144,39 @@ public class TurtleSlime : MonoBehaviour
         }
 
         StopAndAttack();
+    }
+
+    void UpdateExternalPush()
+    {
+        if (externalPushVelocity.sqrMagnitude <= 0.001f)
+        {
+            externalPushVelocity = Vector3.zero;
+            return;
+        }
+
+        if (stopAgentWhilePushed && agent != null && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.ResetPath();
+        }
+
+        Vector3 nextPosition = transform.position + externalPushVelocity * Time.deltaTime;
+
+        // Keep pushed enemy on NavMesh.
+        nextPosition = GetNearestNavMeshPosition(nextPosition);
+
+        transform.position = nextPosition;
+
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.nextPosition = transform.position;
+        }
+
+        externalPushVelocity = Vector3.Lerp(
+            externalPushVelocity,
+            Vector3.zero,
+            pushDecaySpeed * Time.deltaTime
+        );
     }
 
     void MoveTowardsPlayer(Vector3 targetPosition)
@@ -160,12 +198,14 @@ public class TurtleSlime : MonoBehaviour
         if (agent.isOnNavMesh)
         {
             agent.isStopped = false;
+
+            // Slow affects NavMeshAgent speed.
+            agent.speed = moveSpeed * slowMultiplier;
+
             agent.SetDestination(targetPosition);
         }
     }
 
-
-//attacking logic here
     void StopAndAttack()
     {
         if (agent.isOnNavMesh)
@@ -207,8 +247,6 @@ public class TurtleSlime : MonoBehaviour
         }
     }
 
-
-//pause between attack anims 
     IEnumerator FinishWalkThenIdle()
     {
         finishingWalk = true;
@@ -228,8 +266,6 @@ public class TurtleSlime : MonoBehaviour
         PlayAnim("IdleBattle");
     }
 
-
-//damage function towards player here. 
     IEnumerator AttackRoutine()
     {
         isAttacking = true;
@@ -254,6 +290,9 @@ public class TurtleSlime : MonoBehaviour
 
             PlayerBloodHealth playerHealth = player.GetComponent<PlayerBloodHealth>();
 
+            if (playerHealth == null)
+                playerHealth = player.GetComponentInParent<PlayerBloodHealth>();
+
             if (playerHealth != null)
             {
                 playerHealth.takeDamage(1);
@@ -269,10 +308,49 @@ public class TurtleSlime : MonoBehaviour
         PlayAnim("IdleBattle");
     }
 
+    // Called by SpellEnemyTemporaryEffect when Blood Wave hits this enemy.
+    public void ApplyExternalPush(Vector3 direction, float force, float duration)
+    {
+        direction.y = 0f;
 
+        if (direction.sqrMagnitude <= 0.001f)
+            return;
 
+        direction.Normalize();
 
- //below is animation playing and extra preventables for the nav issue..
+        float finalForce = force / Mathf.Max(pushResistance, 0.01f);
+
+        externalPushVelocity += direction * finalForce;
+
+        Debug.Log("TurtleSlime pushed with force: " + finalForce);
+    }
+
+    // Called by SpellEnemyTemporaryEffect when slow starts.
+    public void SetSlowMultiplier(float multiplier)
+    {
+        slowMultiplier = Mathf.Clamp(multiplier, minimumSlowMultiplier, 1f);
+
+        if (agent != null)
+        {
+            agent.speed = moveSpeed * slowMultiplier;
+        }
+
+        Debug.Log("TurtleSlime slow multiplier: " + slowMultiplier);
+    }
+
+    // Called by SpellEnemyTemporaryEffect when slow ends.
+    public void ResetSlowMultiplier()
+    {
+        slowMultiplier = 1f;
+
+        if (agent != null)
+        {
+            agent.speed = moveSpeed;
+        }
+
+        Debug.Log("TurtleSlime slow reset");
+    }
+
     Vector3 GetNearestNavMeshPosition(Vector3 position)
     {
         NavMeshHit hit;
