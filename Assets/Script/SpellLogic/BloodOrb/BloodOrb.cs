@@ -2,8 +2,8 @@
 
 public class BloodOrb : MonoBehaviour
 {
-    public int healAmount = 20;
-    public int manaRestoreAmount = 20;
+    public int healAmount = 1;
+    public int manaRestoreAmount = 25;
 
     [Header("Gather State")]
     public bool canBeGathered = true;   // If false, GatherManager should ignore this orb
