@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/SCN_MainMenu.unity
     guid: 9e74fba9ed9091b42b1be13c23db5469
   - enabled: 1
-    path: Assets/Scenes/SCN_MainIntegrateTutorial.unity
+    path: Assets/Scenes/SCN_Tutorial.unity
     guid: 802fbfd517f5c0047a2cd077edaaf016
   - enabled: 1
     path: Assets/Scenes/SCN_Main.unity
