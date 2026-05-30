@@ -5,7 +5,7 @@ public class TutorialKillEnemyGoal : MonoBehaviour
     [SerializeField] private TutorialManager tutorialManager;
     [SerializeField] private AudioSource audioSource;
 
-    private void OnCollisionEnter(Collision collision)
+    public void OnCollisionEnter(Collision collision)
     {
         //play the laughing SFX
         audioSource.Play();

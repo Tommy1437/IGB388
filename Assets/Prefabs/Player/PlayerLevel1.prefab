@@ -5466,9 +5466,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1670256624, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
       insertIndex: 4
       addedObject: {fileID: 9039896612126015456}
-    - targetCorrespondingSourceObject: {fileID: 1670256624, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
-      insertIndex: 5
-      addedObject: {fileID: 8933629704283916952}
   m_SourcePrefab: {fileID: 100100000, guid: f6336ac4ac8b4d34bc5072418cdc62a0, type: 3}
 --- !u!4 &4758818981813889244 stripped
 Transform:
@@ -5664,7 +5661,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22aa91153b002b44497e09d25de35f8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 4862777658642177734, guid: f1623110b02ec684bbaeedb53ed3e4ae, type: 3}
   gestureCaster: {fileID: 8782922691799594809}
   spawnPoint: {fileID: 2145225040297893173}
   gripAction:
@@ -5676,42 +5673,21 @@ MonoBehaviour:
       m_Id: 2afd70de-668c-4d50-91c2-2f437f0074c5
       m_Processors: 
       m_Interactions: 
-      m_SingletonActionBindings: []
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: 8ef895f0-0d6d-4fb9-bb94-8ca3d394c95e
+        m_Path: <XRController>{RightHand}/gripButton
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Grip
+        m_Flags: 0
       m_Flags: 0
     m_Reference: {fileID: 0}
   projectileSpeed: 15
   fireCooldown: 0.3
-  hapticAmplitude: 0.4
-  hapticDuration: 0.08
---- !u!114 &8933629704283916952
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6187345780628541698}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22aa91153b002b44497e09d25de35f8c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
-  projectilePrefab: {fileID: 0}
-  gestureCaster: {fileID: 8782922691799594809}
-  spawnPoint: {fileID: 2145225040297893173}
-  gripAction:
-    m_UseReference: 0
-    m_Action:
-      m_Name: Grip
-      m_Type: 0
-      m_ExpectedControlType: 
-      m_Id: 2afd70de-668c-4d50-91c2-2f437f0074c5
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings: []
-      m_Flags: 0
-    m_Reference: {fileID: 0}
-  projectileSpeed: 15
-  fireCooldown: 0.3
+  damageAmount: 10
+  attackName: Basic Attack
   hapticAmplitude: 0.4
   hapticDuration: 0.08
 --- !u!4 &6187345780628541699 stripped
