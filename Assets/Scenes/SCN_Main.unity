@@ -8132,6 +8132,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1887281488375141919, guid: 095dfb975ad0aca41862fe6d182e5b22, type: 3}
+      propertyPath: m_Name
+      value: WaveHandleObject
+      objectReference: {fileID: 0}
     - target: {fileID: 2048022355998492438, guid: 095dfb975ad0aca41862fe6d182e5b22, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.65531
@@ -8171,10 +8175,6 @@ PrefabInstance:
     - target: {fileID: 2048022355998492438, guid: 095dfb975ad0aca41862fe6d182e5b22, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1887281488375141919, guid: 095dfb975ad0aca41862fe6d182e5b22, type: 3}
-      propertyPath: m_Name
-      value: WaveHandleObject
       objectReference: {fileID: 0}
     - target: {fileID: 4661323328514853753, guid: 095dfb975ad0aca41862fe6d182e5b22, type: 3}
       propertyPath: spawnZ
@@ -32567,6 +32567,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[0].castSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0f870638a5ac842409fba335e96d3226, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[1].castSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 99ab9617be74f0e4fb7084e837957cc3, type: 3}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[2].castSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 2ae1cda618c20b94988635e82056b653, type: 3}
     - target: {fileID: 4758818981813889244, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.07846
