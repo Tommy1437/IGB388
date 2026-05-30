@@ -55,6 +55,13 @@ public class TutorialCompletionRemember : MonoBehaviour
         //Debug.Log("hasPlayed activated!");
     }    
 
+    public void InstantRememberPlayed()
+    {
+        Debug.Log("hasPlayed activated!");
+        PlayerPrefs.SetInt("hasPlayed", 1);
+        PlayerPrefs.Save();
+    }
+
     private void SkipMistressDialogue()
     {
         mistressDialogue.SetActive(false);

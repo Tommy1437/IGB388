@@ -34129,7 +34129,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!33 &1815309332373272896
 MeshFilter:
   m_ObjectHideFlags: 0

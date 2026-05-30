@@ -10157,6 +10157,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7c70714983c805542aaa9b4d3e99c45f, type: 3}
+--- !u!114 &751397257 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4118605677101174340, guid: 7c70714983c805542aaa9b4d3e99c45f, type: 3}
+  m_PrefabInstance: {fileID: 751397256}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e75b727815706d4487f8e6931e01b0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &756192406
 GameObject:
   m_ObjectHideFlags: 0
@@ -28019,6 +28030,50 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8368299528401367453, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8368299528401367453, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8368299528401367453, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 751397257}
+    - target: {fileID: 8368299528401367453, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1780555178}
+    - target: {fileID: 8368299528401367453, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8368299528401367453, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: InstantRememberPlayed
+      objectReference: {fileID: 0}
+    - target: {fileID: 8368299528401367453, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: RestartLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 8368299528401367453, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: TutorialCompletionRemember, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8368299528401367453, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: ExamplePanelLogic, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8368299528401367453, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8368299528401367453, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8382014627406434569, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -28028,6 +28083,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+--- !u!114 &1780555178 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1874783222148112309, guid: 1f5a54fe8a7d9a549b1edeba8179d531, type: 3}
+  m_PrefabInstance: {fileID: 1780555177}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7879984f995119741a1a5c540f181e9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ExamplePanelLogic
 --- !u!43 &1782761383
 Mesh:
   m_ObjectHideFlags: 0
@@ -32681,6 +32747,50 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerLevel1
       objectReference: {fileID: 0}
+    - target: {fileID: 5291411078490505271, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5291411078490505271, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5291411078490505271, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 751397257}
+    - target: {fileID: 5291411078490505271, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 8513598631135091490}
+    - target: {fileID: 5291411078490505271, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5291411078490505271, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: InstantRememberPlayed
+      objectReference: {fileID: 0}
+    - target: {fileID: 5291411078490505271, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: RestartScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 5291411078490505271, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: TutorialCompletionRemember, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5291411078490505271, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Death, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 5291411078490505271, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5291411078490505271, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5812227175274963265, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -32738,6 +32848,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+--- !u!114 &8513598631135091490 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9076298019519937581, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+  m_PrefabInstance: {fileID: 8513598631135091489}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38cf81c7d73c7c84e834178d23693938, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Death
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

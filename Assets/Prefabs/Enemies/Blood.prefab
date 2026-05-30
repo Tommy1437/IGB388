@@ -625,7 +625,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
   bloodOrbPrefab: {fileID: 5191632513556785954, guid: c72752e0c0cd8c94887673730bdd4e5a, type: 3}
   spawnPoint: {fileID: 0}
-  orbHealAmount: 20
+  orbHealAmount: 1
   currentHealth: 50
   destroyOnAnySpellHit: 0
 --- !u!54 &-7990119404073677392
@@ -701,6 +701,9 @@ MonoBehaviour:
   personalOffsetAmount: 0.8
   waitBeforeFirstAttack: 1
   attackCooldown: 2
+  pushResistance: 1
+  pushDecaySpeed: 4
+  minimumSlowMultiplier: 0.2
   bounceAudioSource: {fileID: 81364010730593196}
   attackAudioSource: {fileID: 3464427783567911727}
   SlimeBounce: {fileID: 8300000, guid: 8d28c069950b2ed46824801daa404469, type: 3}
