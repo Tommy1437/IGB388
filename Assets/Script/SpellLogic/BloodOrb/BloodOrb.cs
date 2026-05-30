@@ -5,6 +5,9 @@ public class BloodOrb : MonoBehaviour
     public int healAmount = 20;
     public int manaRestoreAmount = 20;
 
+    [Header("Gather State")]
+    public bool canBeGathered = true;   // If false, GatherManager should ignore this orb
+
     [Header("Highlight")]
     public Renderer orbRenderer;
     public Material normalMaterial;
@@ -26,6 +29,7 @@ public class BloodOrb : MonoBehaviour
 
     public void MoveToHand(Transform handTarget)
     {
+        canBeGathered = false;      // Stop GatherManager from pulling it back
         targetHand = handTarget;
         isMovingToHand = true;
     }
