@@ -16989,7 +16989,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 612501656}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1fbfdd3c99fc9b4b971ad8139452322, type: 3}
   m_Name: 
@@ -46381,7 +46381,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22aa91153b002b44497e09d25de35f8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
-  projectilePrefab: {fileID: 4862777658642177734, guid: f1623110b02ec684bbaeedb53ed3e4ae, type: 3}
+  projectilePrefab: {fileID: 1142945344923303518, guid: 015fe25ebf525d6489f242949ae5929e, type: 3}
   gestureCaster: {fileID: 8513598631135091494}
   spawnPoint: {fileID: 1795203416}
   gripAction:
@@ -68194,7 +68194,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &1383366624092983089
 GameObject:
   m_ObjectHideFlags: 0
@@ -136800,7 +136800,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3291203907316078451}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 35f63788126849f43b49b67fc4059189, type: 3}
   m_Name: 
@@ -147326,6 +147326,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9039896612126015456, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: projectilePrefab
+      value: 
+      objectReference: {fileID: 1142945344923303518, guid: 015fe25ebf525d6489f242949ae5929e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
