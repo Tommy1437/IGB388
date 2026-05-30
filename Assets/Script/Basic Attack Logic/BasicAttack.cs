@@ -25,6 +25,11 @@ public class BasicAttack : MonoBehaviour
     public float projectileSpeed = 15f;
     public float fireCooldown = 0.3f;
 
+    [Header("Damage")]
+    [Tooltip("Damage passed to OnSpellHit() via SpellHitData on hit.")]
+    public int damageAmount = 10;
+    public string attackName = "Basic Attack";
+
     [Header("Haptics")]
     [Range(0f, 1f)]
     public float hapticAmplitude = 0.4f;
@@ -136,22 +141,31 @@ public class BasicAttack : MonoBehaviour
             Quaternion.LookRotation(origin.forward)
         );
 
-        Rigidbody rb = proj.GetComponent<Rigidbody>();
-        if (rb != null)
+        // Override damage values from BasicAttack Inspector so you can tune
+        // them here without modifying the prefab directly
+        ProjectileSpell ps = proj.GetComponent<ProjectileSpell>();
+        if (ps != null)
         {
-            rb.linearVelocity = origin.forward * projectileSpeed;
+            ps.damageAmount = damageAmount;
+            ps.attackName = attackName;
+            ps.Initialize(origin.forward * projectileSpeed);
         }
         else
         {
-            ProjectileSpell ps = proj.GetComponent<ProjectileSpell>();
-            if (ps != null)
-                ps.Initialize(origin.forward * projectileSpeed);
+            Rigidbody rb = proj.GetComponent<Rigidbody>();
+            if (rb != null)
+                rb.linearVelocity = origin.forward * projectileSpeed;
             else
                 Debug.LogWarning("[BasicAttack] Projectile has neither Rigidbody nor ProjectileSpell.");
         }
 
         _cooldownTimer = fireCooldown;
         TryHaptic();
+
+        // Play fire sound through SFXManager
+        if (SFXManager.Instance != null)
+            SFXManager.Instance.Play(SFXManager.Instance.basicAttackFireClip);
+
         Debug.Log("[BasicAttack] Fired.");
     }
 
