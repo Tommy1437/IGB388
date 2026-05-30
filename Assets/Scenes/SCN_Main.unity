@@ -8243,7 +8243,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4661323328514853753, guid: 095dfb975ad0aca41862fe6d182e5b22, type: 3}
       propertyPath: uncommonSpawnTime.y
-      value: 25
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4661323328514853753, guid: 095dfb975ad0aca41862fe6d182e5b22, type: 3}
       propertyPath: rareStartsAfterMinutes
@@ -16047,6 +16047,10 @@ PrefabInstance:
     - target: {fileID: 710800183669790225, guid: 1e29b3b829214664d9900a1fed412b52, type: 3}
       propertyPath: m_Name
       value: HitVignette
+      objectReference: {fileID: 0}
+    - target: {fileID: 710800183669790225, guid: 1e29b3b829214664d9900a1fed412b52, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1929668079917326986, guid: 1e29b3b829214664d9900a1fed412b52, type: 3}
       propertyPath: m_AnchorMax.x

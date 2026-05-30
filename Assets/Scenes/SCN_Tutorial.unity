@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: b312694762d84bc42bcd02091cd8f8c8, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 12d353fa024779e4a842e30937aec6e2, type: 2}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -65676,6 +65676,7 @@ MonoBehaviour:
   - {fileID: 612501656}
   - {fileID: 3291203907316078451}
   - {fileID: 3856757972137070747}
+  - {fileID: 638516802}
   - {fileID: 2881502026100631019}
   - {fileID: 443935831}
   currentTutorialNumber: 0
@@ -82534,6 +82535,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4057940635176284715, guid: c0b7cf46f59f1be42ac98f2ec1bff3a3, type: 3}
+      propertyPath: SizeModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4057940635176284715, guid: c0b7cf46f59f1be42ac98f2ec1bff3a3, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4057940635176284715, guid: c0b7cf46f59f1be42ac98f2ec1bff3a3, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
       value: 0
       objectReference: {fileID: 0}
@@ -82543,7 +82552,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4057940635176284715, guid: c0b7cf46f59f1be42ac98f2ec1bff3a3, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
-      value: 0.05660379
+      value: 0.4433962
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
