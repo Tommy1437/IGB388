@@ -8,7 +8,11 @@ public class WaveHandlerScript : MonoBehaviour
     public GameObject[] rareEnemies;
     public GameObject[] legendaryEnemies;
 
+    [Header("Music")]
+    public AudioClip backgroundMusic;
+    public float musicVolume = 0.5f;
 
+    private AudioSource musicSource;
 
     [Header("Spawn Position")]
     public float spawnZ = -40f;
@@ -49,14 +53,28 @@ public class WaveHandlerScript : MonoBehaviour
     private float nextLegendarySpawn;
 
     [Header("WaveWatcher")]
-    [SerializeField] private WaveWatcher waveWatcher;
+    [SerializeField]
+    private WaveWatcher waveWatcher;
     private bool hasCalledUncommon = false;
     private bool hasCalledRare = false;
     private bool hasCalledLegendary = false;
 
-
     void Start()
     {
+        EnemyTarget.enemiesKilled = 0;
+        
+
+        musicSource = gameObject.AddComponent<AudioSource>();
+        musicSource.clip = backgroundMusic;
+        musicSource.volume = musicVolume;
+        musicSource.loop = true;
+        musicSource.playOnAwake = false;
+
+        if (backgroundMusic != null)
+        {
+            musicSource.Play();
+        }
+
         gameTimer = 0f;
         nextCommonSpawn = GetSpawnTime(commonSpawnTime, 0);
         nextUncommonSpawn = GetSpawnTime(uncommonSpawnTime, 1);
@@ -205,16 +223,8 @@ public class WaveHandlerScript : MonoBehaviour
 
         float randomX = Random.Range(minSpawnX, maxSpawnX);
 
-        Vector3 spawnPosition = new Vector3(
-            randomX,
-            spawnY,
-            spawnZ
-        );
+        Vector3 spawnPosition = new Vector3(randomX, spawnY, spawnZ);
 
-        Instantiate(
-            enemyToSpawn,
-            spawnPosition,
-            enemyToSpawn.transform.rotation
-        );
+        Instantiate(enemyToSpawn, spawnPosition, enemyToSpawn.transform.rotation);
     }
 }

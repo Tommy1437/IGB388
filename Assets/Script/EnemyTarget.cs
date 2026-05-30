@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class EnemyTarget : MonoBehaviour
 {
+    public static int enemiesKilled = 0;
+
     [Header("Blood Orb Drop")]
     public GameObject bloodOrbPrefab;
     public Transform spawnPoint;
@@ -11,18 +13,14 @@ public class EnemyTarget : MonoBehaviour
     public int currentHealth = 100;
     public bool destroyOnAnySpellHit = false;
 
-    // Old method support.
-    // If old projectile scripts call OnHit(), this still works.
     public void OnHit()
     {
         if (SFXManager.Instance != null)
             SFXManager.Instance.Play(SFXManager.Instance.spellHitClip);
-        DropBloodOrb();
-        Destroy(gameObject);
+
+        KillEnemy();
     }
 
-    // New method support.
-    // UniversalSpellProjectile sends SpellHitData here.
     public void OnSpellHit(SpellHitData data)
     {
         Debug.Log(
@@ -32,22 +30,24 @@ public class EnemyTarget : MonoBehaviour
             data.damageAmount
         );
 
-        // This is the placeholder for your teammate's damage system.
-        // If your teammate handles damage, they can replace this part.
         currentHealth -= data.damageAmount;
 
-        if (destroyOnAnySpellHit)
+        if (destroyOnAnySpellHit || currentHealth <= 0)
         {
-            DropBloodOrb();
-            Destroy(gameObject);
-            return;
+            KillEnemy();
+        }
+    }
+
+    void KillEnemy()
+    {
+        if (CompareTag("Enemy"))
+        {
+            enemiesKilled++;
+            Debug.Log("Enemies killed: " + enemiesKilled);
         }
 
-        if (currentHealth <= 0)
-        {
-            DropBloodOrb();
-            Destroy(gameObject);
-        }
+        DropBloodOrb();
+        Destroy(gameObject);
     }
 
     void DropBloodOrb()
@@ -65,9 +65,7 @@ public class EnemyTarget : MonoBehaviour
             BloodOrb bloodOrb = orb.GetComponent<BloodOrb>();
 
             if (bloodOrb != null)
-            {
                 bloodOrb.healAmount = orbHealAmount;
-            }
         }
     }
 }

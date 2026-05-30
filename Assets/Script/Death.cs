@@ -16,9 +16,19 @@ public class Death : MonoBehaviour
     [Header("Death Text")]
     public TextMeshProUGUI deathText;
     public TextMeshProUGUI deathTime;
+    public TextMeshProUGUI points;
     public float textFadeDelay = 2f;
     public float textFadeSpeed = 1f;
-    public float textStayDuration = 2f;
+    public float textStayDuration = 3f;
+
+    [Header("Game Over Music")]
+    public AudioClip gameOverMusic;
+    public float gameOverMusicVolume = 0.5f;
+    public float musicFadeSpeed = 1f;
+
+    public TextMeshProUGUI killCounterPoints;
+
+    private AudioSource gameOverMusicSource;
 
     [Header("Restart Button")]
     public CanvasGroup restartButtonCanvasGroup;
@@ -38,8 +48,11 @@ public class Death : MonoBehaviour
 
         Debug.Log("Player died");
 
+        StartCoroutine(SwitchToGameOverMusic());
+
         StopWaves();
         DeleteAllEnemies();
+        killCounterPoints.gameObject.SetActive(false);
 
         StartCoroutine(FadeToBlack());
         StartCoroutine(DeathSequence());
@@ -48,7 +61,12 @@ public class Death : MonoBehaviour
     void StopWaves()
     {
         if (waveHandlerObject != null)
-            waveHandlerObject.SetActive(false);
+        {
+            WaveHandlerScript waveScript = waveHandlerObject.GetComponent<WaveHandlerScript>();
+
+            if (waveScript != null)
+                waveScript.enabled = false;
+        }
     }
 
     void DeleteAllEnemies()
@@ -78,11 +96,13 @@ public class Death : MonoBehaviour
     {
         yield return StartCoroutine(FadeInDeathText());
         yield return StartCoroutine(FadeInDeathTime());
+        yield return StartCoroutine(FadeInPoints());
 
         yield return new WaitForSeconds(textStayDuration);
 
         yield return StartCoroutine(FadeOutText(deathText));
         yield return StartCoroutine(FadeOutText(deathTime));
+        yield return StartCoroutine(FadeOutText(points));
 
         yield return StartCoroutine(FadeInRestartButton());
     }
@@ -119,7 +139,8 @@ public class Death : MonoBehaviour
         else if (seconds <= 0)
             deathTime.text = $"You survived for {minutes} {minuteText}...";
         else
-            deathTime.text = $"You survived for {minutes} {minuteText} and {seconds} {secondText}...";
+            deathTime.text =
+                $"You survived for {minutes} {minuteText} and {seconds} {secondText}...";
 
         Color color = deathTime.color;
 
@@ -132,6 +153,25 @@ public class Death : MonoBehaviour
 
         color.a = 1f;
         deathTime.color = color;
+    }
+
+    IEnumerator FadeInPoints()
+    {
+        yield return new WaitForSeconds(1.5f);
+
+        points.text = $"You killed {EnemyTarget.enemiesKilled} enemies in total...";
+
+        Color color = points.color;
+
+        while (color.a < 1f)
+        {
+            color.a += Time.deltaTime * textFadeSpeed;
+            points.color = color;
+            yield return null;
+        }
+
+        color.a = 1f;
+        points.color = color;
     }
 
     IEnumerator FadeOutText(TextMeshProUGUI text)
@@ -172,5 +212,43 @@ public class Death : MonoBehaviour
     {
         yield return new WaitForSeconds(0.2f);
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    IEnumerator SwitchToGameOverMusic()
+    {
+        AudioSource mainMusic = null;
+
+        if (waveHandlerObject != null)
+            mainMusic = waveHandlerObject.GetComponent<AudioSource>();
+
+        gameOverMusicSource = gameObject.AddComponent<AudioSource>();
+        gameOverMusicSource.clip = gameOverMusic;
+        gameOverMusicSource.volume = 0f;
+        gameOverMusicSource.loop = true;
+        gameOverMusicSource.playOnAwake = false;
+
+        if (gameOverMusic != null)
+            gameOverMusicSource.Play();
+
+        while (gameOverMusicSource.volume < gameOverMusicVolume)
+        {
+            if (mainMusic != null)
+                mainMusic.volume = Mathf.MoveTowards(
+                    mainMusic.volume,
+                    0f,
+                    Time.deltaTime * musicFadeSpeed
+                );
+
+            gameOverMusicSource.volume = Mathf.MoveTowards(
+                gameOverMusicSource.volume,
+                gameOverMusicVolume,
+                Time.deltaTime * musicFadeSpeed
+            );
+
+            yield return null;
+        }
+
+        if (mainMusic != null)
+            mainMusic.Stop();
     }
 }
