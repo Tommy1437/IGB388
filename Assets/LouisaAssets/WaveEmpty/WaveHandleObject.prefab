@@ -58,9 +58,9 @@ MonoBehaviour:
   minSpawnX: -20
   maxSpawnX: 20
   spawnY: 0
-  uncommonStartsAfterMinutes: 2
-  rareStartsAfterMinutes: 4
-  legendaryStartsAfterMinutes: 6
+  uncommonStartsAfterMinutes: 1
+  rareStartsAfterMinutes: 3
+  legendaryStartsAfterMinutes: 5
   spawnDecrease: 0.5
   commonSpawnTime: {x: 3, y: 6}
   uncommonSpawnTime: {x: 5, y: 10}

@@ -82,7 +82,7 @@ public class WaveHandlerScript : MonoBehaviour
                 if (waveWatcher != null)
                 waveWatcher.GoToWaveLevel(WaveLevel.Uncommon);
                 hasCalledUncommon = true;
-            }
+            }   
 
             HandleUncommonSpawning();
         }
