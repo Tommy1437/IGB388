@@ -18,7 +18,7 @@ public class TutorialDrainMana : MonoBehaviour
         }
         else
         {
-            playerMana.currentMana = 100;
+            playerMana.currentMana = 1000;
         }
     }
 

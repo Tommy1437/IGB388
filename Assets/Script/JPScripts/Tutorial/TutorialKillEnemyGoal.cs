@@ -11,6 +11,6 @@ public class TutorialKillEnemyGoal : MonoBehaviour
         audioSource.Play();
 
         tutorialManager.NextTutorial();
-        Destroy(gameObject);
+        //Destroy(gameObject);
     }
 }
