@@ -5264,17 +5264,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7434975218541887192, guid: ba9242a1b951a9542969391094e44e12, type: 3}
   m_PrefabInstance: {fileID: 5428162989136317706}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4716812732446648744 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 730085938098676898, guid: ba9242a1b951a9542969391094e44e12, type: 3}
-  m_PrefabInstance: {fileID: 5428162989136317706}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &5943741920423329101
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5965,7 +5954,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BloodManaDisplay
   bloodMana: {fileID: 8400107131580810559}
-  manaFillImage: {fileID: 4716812732446648744}
+  manaFillImage: {fileID: 6981126915723653722}
   manaText: {fileID: 8505440845253940849}
 --- !u!114 &5571270118512570275
 MonoBehaviour:
@@ -6069,7 +6058,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22aa91153b002b44497e09d25de35f8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BasicAttack
-  projectilePrefab: {fileID: 1142945344923303518, guid: 015fe25ebf525d6489f242949ae5929e, type: 3}
+  projectilePrefab: {fileID: 0}
   gestureCaster: {fileID: 8782922691799594809}
   spawnPoint: {fileID: 2145225040297893173}
   gripAction:
@@ -6081,21 +6070,11 @@ MonoBehaviour:
       m_Id: 2afd70de-668c-4d50-91c2-2f437f0074c5
       m_Processors: 
       m_Interactions: 
-      m_SingletonActionBindings:
-      - m_Name: 
-        m_Id: 7c0ba9dd-ff86-4ad7-a603-e98ee281fd3f
-        m_Path: <XRController>{RightHand}/{Grip}
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Grip
-        m_Flags: 0
+      m_SingletonActionBindings: []
       m_Flags: 0
     m_Reference: {fileID: 0}
   projectileSpeed: 15
   fireCooldown: 0.3
-  damageAmount: 10
-  attackName: Basic Attack
   hapticAmplitude: 0.4
   hapticDuration: 0.08
 --- !u!114 &8933629704283916952
@@ -6105,7 +6084,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6187345780628541698}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22aa91153b002b44497e09d25de35f8c, type: 3}
   m_Name: 
@@ -6127,8 +6106,6 @@ MonoBehaviour:
     m_Reference: {fileID: 0}
   projectileSpeed: 15
   fireCooldown: 0.3
-  damageAmount: 10
-  attackName: Basic Attack
   hapticAmplitude: 0.4
   hapticDuration: 0.08
 --- !u!4 &6187345780628541699 stripped
