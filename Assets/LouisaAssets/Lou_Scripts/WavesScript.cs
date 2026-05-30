@@ -97,9 +97,10 @@ public class WaveHandlerScript : MonoBehaviour
             // Save current wave level once
             if (!hasCalledUncommon)
             {
+                if (waveWatcher != null)
                 waveWatcher.GoToWaveLevel(WaveLevel.Uncommon);
                 hasCalledUncommon = true;
-            }
+            }   
 
             HandleUncommonSpawning();
         }
@@ -108,6 +109,7 @@ public class WaveHandlerScript : MonoBehaviour
         {
             if (!hasCalledRare)
             {
+                if (waveWatcher != null)
                 waveWatcher.GoToWaveLevel(WaveLevel.Rare);
                 hasCalledRare = true;
             }
@@ -119,6 +121,7 @@ public class WaveHandlerScript : MonoBehaviour
         {
             if (!hasCalledLegendary)
             {
+                if (waveWatcher != null)
                 waveWatcher.GoToWaveLevel(WaveLevel.Legendary);
                 hasCalledLegendary = true;
             }
