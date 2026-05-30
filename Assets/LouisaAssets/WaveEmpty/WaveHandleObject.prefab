@@ -56,13 +56,13 @@ MonoBehaviour:
   legendaryEnemies: []
   backgroundMusic: {fileID: 8300000, guid: 363c20ce845383b43aa7235269096232, type: 3}
   musicVolume: 0.1
-  spawnZ: -96
+  spawnZ: -80
   minSpawnX: -20
   maxSpawnX: 20
   spawnY: 0
   uncommonStartsAfterMinutes: 1
-  rareStartsAfterMinutes: 3
-  legendaryStartsAfterMinutes: 5
+  rareStartsAfterMinutes: 2
+  legendaryStartsAfterMinutes: 3
   spawnDecrease: 0.5
   commonSpawnTime: {x: 3, y: 6}
   uncommonSpawnTime: {x: 5, y: 10}
