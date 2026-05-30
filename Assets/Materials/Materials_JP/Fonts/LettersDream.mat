@@ -71,7 +71,7 @@ Material:
     m_Colors:
     - _FaceColor: {r: 0, g: 0, b: 0, a: 1}
     - _FaceUVSpeed: {r: 0, g: 0, b: 0, a: 0}
-    - _IsoPerimeter: {r: 1, g: 0.26, b: 1, a: 1}
+    - _IsoPerimeter: {r: 1, g: 0.37, b: 1, a: 1}
     - _OutlineColor1: {r: 1, g: 0.00000006556511, b: 0, a: 1}
     - _OutlineColor2: {r: 0, g: 0, b: 0, a: 1}
     - _OutlineColor3: {r: 0, g: 0, b: 0, a: 1}
