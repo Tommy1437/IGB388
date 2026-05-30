@@ -62113,6 +62113,7 @@ MonoBehaviour:
   - {fileID: 3291203907316078451}
   - {fileID: 3856757972137070747}
   - {fileID: 2881502026100631019}
+  - {fileID: 443935831}
   currentTutorialNumber: 0
 --- !u!224 &674385938298272273
 RectTransform:
@@ -62606,7 +62607,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Eat the orb
+  m_text: I can't... kill her?
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -78558,6 +78559,7 @@ GameObject:
   - component: {fileID: 4770620714960703008}
   - component: {fileID: 8144028084392916309}
   - component: {fileID: 8144028084392916310}
+  - component: {fileID: 8144028084392916311}
   m_Layer: 0
   m_Name: Tutorial8
   m_TagString: Untagged
@@ -80658,7 +80660,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!33 &3295577748090453876
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -102624,13 +102626,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2881502026100631019}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 35f63788126849f43b49b67fc4059189, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaitSecondsTillShowGameObject
   gameObjectToShow: {fileID: 4882562916932054696}
-  showDelay: 3
+  showDelay: 10
   isActive: 1
   showObject: 1
 --- !u!4 &4772684253982874321
@@ -115912,7 +115914,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 0
+      value: 0.935
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -142276,7 +142278,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!222 &8011049837722609029
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -143002,6 +143004,20 @@ MonoBehaviour:
   showDelay: 5
   isActive: 1
   showObject: 1
+--- !u!114 &8144028084392916311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2881502026100631019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24a0e919b6c71524cbabcd7cb8fb2d10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialDrainMana
+  drainMana: 0
+  playerMana: {fileID: 1127579485}
 --- !u!4 &8145015040087729356
 Transform:
   m_ObjectHideFlags: 0
