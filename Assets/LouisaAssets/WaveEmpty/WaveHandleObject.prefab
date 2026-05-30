@@ -54,6 +54,8 @@ MonoBehaviour:
   - {fileID: 5939151762012669852, guid: 376298551336c35478d8662ad5812f44, type: 3}
   rareEnemies: []
   legendaryEnemies: []
+  backgroundMusic: {fileID: 8300000, guid: 363c20ce845383b43aa7235269096232, type: 3}
+  musicVolume: 0.1
   spawnZ: -96
   minSpawnX: -20
   maxSpawnX: 20
@@ -66,7 +68,7 @@ MonoBehaviour:
   uncommonSpawnTime: {x: 5, y: 10}
   rareSpawnTime: {x: 5, y: 10}
   legendarySpawnTime: {x: 5, y: 10}
-  waveWatcher: {fileID: 0}
+  waveWatcher: {fileID: 2811766483644048569}
 --- !u!114 &2811766483644048569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -83,7 +85,7 @@ MonoBehaviour:
   showCommonOnStart: 1
   difficultyIncreaseSFX: {fileID: 8300000, guid: 14adc5cea11eee64582d1c5e5e680a74, type: 3}
   waveHandler: {fileID: 4661323328514853753}
-  audioSource: {fileID: 0}
+  audioSource: {fileID: 4820337493335413012}
   currentWaveLevel: 0
 --- !u!114 &6698614357051729377
 MonoBehaviour:
@@ -161,7 +163,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 0.704
       inSlope: 0
       outSlope: 0
       tangentMode: 0
