@@ -144691,6 +144691,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4007497370835137118, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: spellSettings.Array.data[3].castVolume
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 4758818981813889244, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.07846
@@ -144741,7 +144745,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5595077164609747840, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5812227175274963265, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: m_IsActive
@@ -144753,8 +144757,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8166796033593935192, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8453773230016132669, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+      propertyPath: manaFillImage
+      value: 
+      objectReference: {fileID: 8513598631135091492}
     - target: {fileID: 8782922691799594809, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
       propertyPath: wandRayAim
       value: 
@@ -144782,6 +144790,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7591930981024568034, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
   m_PrefabInstance: {fileID: 8513598631135091489}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8513598631135091492 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4716812732446648744, guid: afe52d2890762ba4ea7e4bcc0e8cbb01, type: 3}
+  m_PrefabInstance: {fileID: 8513598631135091489}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &8525647226922681233
 MonoBehaviour:
   m_ObjectHideFlags: 0
