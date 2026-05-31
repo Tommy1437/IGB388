@@ -95,6 +95,9 @@ public class WandGestureCaster : MonoBehaviour
 
         if (wandRayAim != null)
             wandRayAim.SetRayVisible(false);
+
+        if (audioSource != null && SFXManager.Instance != null)
+            SFXManager.Instance.RegisterSFXSource(audioSource);
     }
 
     // =========================
@@ -110,6 +113,9 @@ public class WandGestureCaster : MonoBehaviour
 
         if (wandRayAim != null)
             wandRayAim.SetRayVisible(false);
+
+        if (audioSource != null && SFXManager.Instance != null)
+            SFXManager.Instance.UnregisterSFXSource(audioSource);
 
         ClearReadyEffect();
     }

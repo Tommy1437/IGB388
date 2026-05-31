@@ -81,6 +81,12 @@ public class TurtleSlime : MonoBehaviour
 
         personalOffsetX = Random.Range(-personalOffsetAmount, personalOffsetAmount);
 
+        if (SFXManager.Instance != null)
+        {
+            SFXManager.Instance.RegisterSFXSource(movementAudioSource);
+            SFXManager.Instance.RegisterSFXSource(attackAudioSource);
+        }
+
         if (movementAudioSource != null)
         {
             movementAudioSource.clip = SlimeMoving;

@@ -64,6 +64,12 @@ public class WizardAttacker : MonoBehaviour
         personalOffsetX = Random.Range(-personalOffsetAmount, personalOffsetAmount);
         personalOffsetZ = Random.Range(-personalOffsetAmount, personalOffsetAmount);
 
+        if (SFXManager.Instance != null)
+        {
+            SFXManager.Instance.RegisterSFXSource(movementAudioSource);
+            SFXManager.Instance.RegisterSFXSource(attackAudioSource);
+        }
+
         if (movementAudioSource != null)
         {
             movementAudioSource.clip = Footsteps;

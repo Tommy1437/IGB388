@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SFXManager : MonoBehaviour
@@ -21,11 +22,27 @@ public class SFXManager : MonoBehaviour
     public AudioClip menuOpenClip;
 
     private AudioSource audioSource;
+    private float sfxVolume = 1f;
+    private readonly List<AudioSource> registeredSFXSources = new List<AudioSource>();
 
     void Awake()
     {
         Instance = this;
         audioSource = GetComponent<AudioSource>();
+    }
+
+    public void RegisterSFXSource(AudioSource source)
+    {
+        if (source != null && !registeredSFXSources.Contains(source))
+        {
+            registeredSFXSources.Add(source);
+            source.volume = sfxVolume;
+        }
+    }
+
+    public void UnregisterSFXSource(AudioSource source)
+    {
+        registeredSFXSources.Remove(source);
     }
 
     public void Play(AudioClip clip)
@@ -34,17 +51,25 @@ public class SFXManager : MonoBehaviour
             audioSource.PlayOneShot(clip);
     }
 
-    /// Play a clip at a specific world position (for spatialized hit sounds)
     public void PlayAtPoint(AudioClip clip, Vector3 position, float volume = 1f)
     {
         if (clip != null)
-            AudioSource.PlayClipAtPoint(clip, position, volume);
+            AudioSource.PlayClipAtPoint(clip, position, volume * sfxVolume);
     }
 
     public void SetSFXVolume(float volume)
     {
+        sfxVolume = volume;
         if (audioSource != null)
             audioSource.volume = volume;
+
+        for (int i = registeredSFXSources.Count - 1; i >= 0; i--)
+        {
+            if (registeredSFXSources[i] == null)
+                registeredSFXSources.RemoveAt(i);
+            else
+                registeredSFXSources[i].volume = volume;
+        }
     }
 
     public void SetMasterVolume(float volume)

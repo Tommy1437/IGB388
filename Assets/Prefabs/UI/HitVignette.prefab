@@ -65,7 +65,6 @@ GameObject:
   - component: {fileID: 1144595625147114634}
   - component: {fileID: 8106982908779706162}
   - component: {fileID: 2439178649184812235}
-  - component: {fileID: 2184170010725866577}
   m_Layer: 0
   m_Name: VignetteLowHealth
   m_TagString: Untagged
@@ -142,26 +141,7 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &2184170010725866577
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1194338118001346449}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6ce254912c820640835115c4cd3d4a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DamageVignette
-  damageCanvasGroup: {fileID: 0}
-  flashInSpeed: 10
-  holdDuration: 0.15
-  fadeOutSpeed: 2.5
-  lowHealthCanvasGroup: {fileID: 0}
-  pulseSpeed: 1.5
-  pulseMinAlpha: 0.1
-  pulseMaxAlpha: 0.5
+
 --- !u!1 &6865176338761123293
 GameObject:
   m_ObjectHideFlags: 0
@@ -174,7 +154,6 @@ GameObject:
   - component: {fileID: 8810346807664851398}
   - component: {fileID: 3227443617037909119}
   - component: {fileID: 7612033719856690861}
-  - component: {fileID: 9158919656872888830}
   m_Layer: 0
   m_Name: VignetteDamage
   m_TagString: Untagged
@@ -251,26 +230,7 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &9158919656872888830
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6865176338761123293}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d6ce254912c820640835115c4cd3d4a7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DamageVignette
-  damageCanvasGroup: {fileID: 0}
-  flashInSpeed: 10
-  holdDuration: 0.15
-  fadeOutSpeed: 2.5
-  lowHealthCanvasGroup: {fileID: 0}
-  pulseSpeed: 1.5
-  pulseMinAlpha: 0.1
-  pulseMaxAlpha: 0.5
+
 --- !u!1 &7969301808735119228
 GameObject:
   m_ObjectHideFlags: 0

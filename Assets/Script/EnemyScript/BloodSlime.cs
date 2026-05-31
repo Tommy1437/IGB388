@@ -86,6 +86,12 @@ public class GroundSlime : MonoBehaviour
         personalOffsetX = Random.Range(-personalOffsetAmount, personalOffsetAmount);
         personalOffsetZ = Random.Range(-personalOffsetAmount, personalOffsetAmount);
 
+        if (SFXManager.Instance != null)
+        {
+            SFXManager.Instance.RegisterSFXSource(bounceAudioSource);
+            SFXManager.Instance.RegisterSFXSource(attackAudioSource);
+        }
+
         if (agent != null)
         {
             agent.updatePosition = false;
